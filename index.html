@@ -262,7 +262,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:0;top:20px;font:400 28px/1 var(--body);color:var(--red)}
 details[open] summary::after{content:"−"}
 details p{padding:0 0 24px;color:var(--mu);font-size:16px;line-height:24px}
-footer{padding:64px 0 112px;border-top:1px solid var(--line)}
+footer{padding:64px 0 112px;border-top:1px solid var(--line);position:relative;z-index:2;background:#000}
 footer .wrap{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap}
 footer p{font-size:13px;line-height:20px;color:#8c8c8c;max-width:560px}
 footer a{color:#bdbdbd}
@@ -534,7 +534,8 @@ input,select{border-radius:14px}
 {
 const nav=document.getElementById('nav'),fix=document.getElementById('fix'),pren=document.getElementById('prenota');
 const onScroll=()=>{nav.classList.toggle('on',scrollY>40);const pr=pren.getBoundingClientRect();
- fix.classList.toggle('on',scrollY>innerHeight*.9&&!(pr.top<innerHeight&&pr.bottom>0));};
+ const cb=[...document.querySelectorAll('.ch .btn')].some(b=>{const r=b.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
+ fix.classList.toggle('on',scrollY>innerHeight*.9&&pr.top>innerHeight&&!cb);};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const stk=[...document.querySelectorAll('.stk,.ch')];
 let VH=document.documentElement.clientHeight,VW=innerWidth;

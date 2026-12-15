@@ -276,3 +276,9 @@ s=s.replace("Wairen in un capannone buio tra computer e telecamere scollegati, c
 s=s.replace("Wairen seduto accanto a una persona al portatile, indica lo schermo","Un'imprenditrice costruisce la sua app, Wairen dietro di lei le indica lo schermo")
 s=s.replace("Wairen collega con un cavo rosso portatile, fotocamera, telefono e una casetta","Visti dall'alto: computer, telecamera, telefono e tablet collegati in fila da un solo cavo rosso")
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 16:46 Davide: dopo le domande si vedeva il capitolo fermo dietro + due pulsanti ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("footer{padding:64px 0 112px;border-top:1px solid var(--line)}","footer{padding:64px 0 112px;border-top:1px solid var(--line);position:relative;z-index:2;background:#000}",1)
+s=s.replace("fix.classList.toggle('on',scrollY>innerHeight*.9&&!(pr.top<innerHeight&&pr.bottom>0));","const cb=[...document.querySelectorAll('.ch .btn')].some(b=>{{const r=b.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}});\n fix.classList.toggle('on',scrollY>innerHeight*.9&&pr.top>innerHeight&&!cb);",1)
+open('/tmp/w3/build7.py','w').write(s)
