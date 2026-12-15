@@ -83,6 +83,17 @@ section{padding:var(--pad) 0}
 .varr{display:flex;gap:10px;margin-top:28px}
 .varr button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--g2);color:#fff;font-size:20px;cursor:pointer}
 .varr button:hover{background:var(--red);border-color:var(--red)}
+.pin{opacity:1!important}
+.pin i{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.pin u{transform:scaleX(0);transform-origin:left center;transition:transform .35s ease}
+.pin[data-s=l] u{transform-origin:right center}
+.pin b{opacity:0;transform:translateX(-10px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.pin[data-s=l] b{transform:translateX(10px)}
+.vs.in .pin i{transform:scale(1)}.vs.in .pin u{transform:scaleX(1)}.vs.in .pin b{opacity:1;transform:none}
+.vs.in .pin:nth-of-type(1) i{transition-delay:.3s}.vs.in .pin:nth-of-type(1) u{transition-delay:.55s}.vs.in .pin:nth-of-type(1) b{transition-delay:.75s}
+.vs.in .pin:nth-of-type(2) i{transition-delay:1.1s}.vs.in .pin:nth-of-type(2) u{transition-delay:1.35s}.vs.in .pin:nth-of-type(2) b{transition-delay:1.55s}
+.vs.in .pin:nth-of-type(3) i{transition-delay:1.9s}.vs.in .pin:nth-of-type(3) u{transition-delay:2.15s}.vs.in .pin:nth-of-type(3) b{transition-delay:2.35s}
+.vs .pimg img{transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.6,.2,1)}.vs.in .pimg img,.vs.in.pimg img{transform:none}
 @media (max-width:899px){.vrow{grid-auto-columns:88%;gap:12px;margin-top:40px}.pin b{font-size:11px;padding:6px 9px}.pin u{width:16px}.pin i{width:11px;height:11px}.vt h3{font-size:21px}.vt p{font-size:15px;line-height:22px}.varr{display:none}}
 .sicg{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
 .sicl{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:24px}
@@ -91,6 +102,18 @@ section{padding:var(--pad) 0}
 .sicl h3{font:600 21px/1.15 var(--disp);letter-spacing:-.03em}
 .sicl p{margin-top:8px;font-size:16px;line-height:24px;color:var(--mu)}
 @media (max-width:899px){.sicg{grid-template-columns:1fr;gap:40px}.sicf{order:2}.sicl h3{font-size:19px}.sicl p{font-size:15px;line-height:22px}}
+.tiles,.vrow,.reel{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.sub{display:flex;align-items:baseline;gap:14px;margin:72px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.sub .n2{font:600 13px/1 var(--body);color:var(--red);letter-spacing:.04em}
+.sub h3{font:600 24px/1.1 var(--disp);letter-spacing:-.03em}
+.sub em{margin-left:auto;font:500 13px/1 var(--body);font-style:normal;color:var(--mu)}
+.sub+.reel,.sub+.cars,.sub+.extra{margin-top:24px}
+@media (min-width:900px){.sub em{display:none}}
+@media (max-width:899px){.sub{margin-top:48px}.sub h3{font-size:20px}
+ #lavori .cars{grid-template-columns:repeat(4,70%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(var(--side)*-1);padding-right:var(--side);overscroll-behavior-x:contain;gap:12px}
+ #lavori .cars::-webkit-scrollbar{display:none}#lavori .cars figure{scroll-snap-align:start}
+ #lavori .extra{grid-template-columns:1fr;position:relative}#lavori .extra .ph{position:absolute;top:20px;right:20px;width:72px;height:72px;border-radius:50%;z-index:2;border:2px solid var(--red)}#lavori .extra .note .disp{padding-right:84px}#lavori .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ #lavori .extra .note{padding:20px}#lavori .extra .note .disp{font-size:24px}}
 /* scorrimento a strati: ogni sezione si ferma e la successiva ci scivola sopra */
 .stk{position:sticky;z-index:1;background:var(--bg);box-shadow:0 -32px 64px rgba(0,0,0,.55)}
 .ch.card{background:var(--bg)}
@@ -344,8 +367,11 @@ input,select{border-radius:14px}
    <h2>Io non esisto. <em>Guarda cosa ho fatto.</em></h2>
    <p class="mu">Viso, voce, video, foto e caroselli: è tutto costruito con l'intelligenza artificiale, con lo stesso metodo che impari tu.</p>
   </div>
+  <div class="sub rv"><span class="n2">01</span><h3>Video da film</h3><em>5 video · scorri</em></div>
   <div class="reel" id="reel"><figure class="vf rv"><div class="vc"><span class="tag">Video</span><video muted loop playsinline preload="none" poster="vid/io-non-esisto.webp" aria-label="Wairen in felpa nera parla in camera, sopra la scritta Questo uomo non esiste"><source src="vid/io-non-esisto.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Io non esisto</b><span>Pubblicità parlata · 35 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><video muted loop playsinline preload="none" poster="vid/strumento.webp" aria-label="Wairen cammina nell'atrio di un palazzo di vetro"><source src="vid/strumento.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Sono solo uno strumento</b><span>Cambi scena con lo schiocco · 64 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><video muted loop playsinline preload="none" poster="vid/ragiona.webp" aria-label="Wairen parla su un palco vuoto, con le poltrone rosse dietro"><source src="vid/ragiona.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Ragiona</b><span>Monologo da teatro · 47 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><video muted loop playsinline preload="none" poster="vid/non-e-il-prezzo.webp" aria-label="Un imprenditore seduto di spalle, Wairen in piedi in fondo a un capannone"><source src="vid/non-e-il-prezzo.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Non è il prezzo</b><span>Spot da film · 50 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><video muted loop playsinline preload="none" poster="vid/telefonata.webp" aria-label="Wairen al telefono in un ufficio anni Ottanta, i colleghi lo guardano"><source src="vid/telefonata.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>La telefonata che vende</b><span>Cortometraggio · 91 s</span></figcaption></figure></div>
+  <div class="sub rv"><span class="n2">02</span><h3>Caroselli</h3><em>4 caroselli · scorri</em></div>
   <div class="cars"><figure class="rv"><div class="ph"><img src="img/c1.webp" alt="Wairen di sera davanti alla finestra, titolo Questa IA ti scrive prima lei" loading="lazy" width="720" height="900"></div><figcaption>Notizia: l'IA che ti scrive per prima</figcaption></figure><figure class="rv"><div class="ph"><img src="img/c2.webp" alt="Wairen in piedi accanto al plastico di una città, titolo La tua città in 3D" loading="lazy" width="720" height="900"></div><figcaption>Tutorial: la tua città in 3D</figcaption></figure><figure class="rv"><div class="ph"><img src="img/c3.webp" alt="Wairen alla scrivania con lo studio di montaggio, titolo Fai i video scrivendo in chat" loading="lazy" width="720" height="900"></div><figcaption>Tutorial: i video scritti in chat</figcaption></figure><figure class="rv"><div class="ph"><img src="img/c4.webp" alt="Wairen in un'aula piena di pacchi regalo, titolo Hanno regalato l'IA a 400 persone" loading="lazy" width="720" height="900"></div><figcaption>Notizia: l'IA regalata a 400 persone</figcaption></figure></div>
+  <div class="sub rv"><span class="n2">03</span><h3>Il personaggio e questo sito</h3></div>
   <div class="extra">
    <figure class="ph rv"><img src="img/profilo.webp" alt="Wairen su fondo rosso con il dito sulle labbra, la foto del suo profilo" loading="lazy" width="800" height="800"></figure>
    <div class="note rv">
@@ -485,8 +511,9 @@ const onScroll=()=>{nav.classList.toggle('on',scrollY>40);const pr=pren.getBound
  fix.classList.toggle('on',scrollY>innerHeight*.9&&!(pr.top<innerHeight&&pr.bottom>0));};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const stk=[...document.querySelectorAll('.stk,.ch')];
-const pin=()=>stk.forEach(el=>{el.style.top=Math.min(0,innerHeight-el.offsetHeight)+'px'});
-pin();addEventListener('resize',pin);addEventListener('load',pin);new ResizeObserver(pin).observe(document.body);
+let VH=document.documentElement.clientHeight,VW=innerWidth;
+const pin=()=>stk.forEach(el=>{const t=Math.min(0,VH-el.offsetHeight)+'px';if(el.style.top!==t)el.style.top=t});
+pin();addEventListener('resize',()=>{if(innerWidth!==VW){VW=innerWidth;VH=document.documentElement.clientHeight;pin()}});addEventListener('load',pin);new ResizeObserver(pin).observe(document.body);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv,.ch').forEach(s=>io.observe(s));
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.4});

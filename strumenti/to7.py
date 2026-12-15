@@ -162,6 +162,17 @@ s=s.replace("/* scorrimento a strati",""".vrow{display:grid;grid-auto-flow:colum
 .varr{display:flex;gap:10px;margin-top:28px}
 .varr button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--g2);color:#fff;font-size:20px;cursor:pointer}
 .varr button:hover{background:var(--red);border-color:var(--red)}
+.pin{opacity:1!important}
+.pin i{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.pin u{transform:scaleX(0);transform-origin:left center;transition:transform .35s ease}
+.pin[data-s=l] u{transform-origin:right center}
+.pin b{opacity:0;transform:translateX(-10px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.pin[data-s=l] b{transform:translateX(10px)}
+.vs.in .pin i{transform:scale(1)}.vs.in .pin u{transform:scaleX(1)}.vs.in .pin b{opacity:1;transform:none}
+.vs.in .pin:nth-of-type(1) i{transition-delay:.3s}.vs.in .pin:nth-of-type(1) u{transition-delay:.55s}.vs.in .pin:nth-of-type(1) b{transition-delay:.75s}
+.vs.in .pin:nth-of-type(2) i{transition-delay:1.1s}.vs.in .pin:nth-of-type(2) u{transition-delay:1.35s}.vs.in .pin:nth-of-type(2) b{transition-delay:1.55s}
+.vs.in .pin:nth-of-type(3) i{transition-delay:1.9s}.vs.in .pin:nth-of-type(3) u{transition-delay:2.15s}.vs.in .pin:nth-of-type(3) b{transition-delay:2.35s}
+.vs .pimg img{transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.6,.2,1)}.vs.in .pimg img,.vs.in.pimg img{transform:none}
 @media (max-width:899px){.vrow{grid-auto-columns:88%;gap:12px;margin-top:40px}.pin b{font-size:11px;padding:6px 9px}.pin u{width:16px}.pin i{width:11px;height:11px}.vt h3{font-size:21px}.vt p{font-size:15px;line-height:22px}.varr{display:none}}
 /* scorrimento a strati""",1)
 s=s.replace('</body>','''<script>(function(){{var r=document.querySelector('.vrow');if(!r)return;document.querySelectorAll('.varr button').forEach(function(b){{b.addEventListener('click',function(){{var w=r.querySelector('.vs').getBoundingClientRect().width+20;r.scrollBy({{left:w*+b.dataset.d,behavior:'smooth'}})}})}})}})();</script>
@@ -200,4 +211,26 @@ s=s.replace("/* scorrimento a strati",""".sicg{display:grid;grid-template-column
 @media (max-width:899px){.sicg{grid-template-columns:1fr;gap:40px}.sicf{order:2}.sicl h3{font-size:19px}.sicl p{font-size:15px;line-height:22px}}
 /* scorrimento a strati""",1)
 s=s.replace("const stk=[...document.querySelectorAll('.stk')];","const stk=[...document.querySelectorAll('.stk,.ch')];")
+
+old_pin="const pin=()=>stk.forEach(el=>{{el.style.top=Math.min(0,innerHeight-el.offsetHeight)+'px'}});\npin();addEventListener('resize',pin);addEventListener('load',pin);new ResizeObserver(pin).observe(document.body);"
+assert old_pin in s
+new_pin="let VH=document.documentElement.clientHeight,VW=innerWidth;\nconst pin=()=>stk.forEach(el=>{{const t=Math.min(0,VH-el.offsetHeight)+'px';if(el.style.top!==t)el.style.top=t}});\npin();addEventListener('resize',()=>{{if(innerWidth!==VW){{VW=innerWidth;VH=document.documentElement.clientHeight;pin()}}}});addEventListener('load',pin);new ResizeObserver(pin).observe(document.body);"
+s=s.replace(old_pin,new_pin)
+s=s.replace("/* scorrimento a strati",".tiles,.vrow,.reel{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}\n/* scorrimento a strati",1)
+
+s=s.replace('<div class="reel" id="reel">','<div class="sub rv"><span class="n2">01</span><h3>Video da film</h3><em>5 video · scorri</em></div>\n  <div class="reel" id="reel">',1)
+s=s.replace('<div class="cars">','<div class="sub rv"><span class="n2">02</span><h3>Caroselli</h3><em>4 caroselli · scorri</em></div>\n  <div class="cars">',1)
+s=s.replace('<div class="extra">','<div class="sub rv"><span class="n2">03</span><h3>Il personaggio e questo sito</h3></div>\n  <div class="extra">',1)
+s=s.replace("/* scorrimento a strati",""".sub{display:flex;align-items:baseline;gap:14px;margin:72px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.sub .n2{font:600 13px/1 var(--body);color:var(--red);letter-spacing:.04em}
+.sub h3{font:600 24px/1.1 var(--disp);letter-spacing:-.03em}
+.sub em{margin-left:auto;font:500 13px/1 var(--body);font-style:normal;color:var(--mu)}
+.sub+.reel,.sub+.cars,.sub+.extra{margin-top:24px}
+@media (min-width:900px){.sub em{display:none}}
+@media (max-width:899px){.sub{margin-top:48px}.sub h3{font-size:20px}
+ #lavori .cars{grid-template-columns:repeat(4,70%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(var(--side)*-1);padding-right:var(--side);overscroll-behavior-x:contain;gap:12px}
+ #lavori .cars::-webkit-scrollbar{display:none}#lavori .cars figure{scroll-snap-align:start}
+ #lavori .extra{grid-template-columns:1fr;position:relative}#lavori .extra .ph{position:absolute;top:20px;right:20px;width:72px;height:72px;border-radius:50%;z-index:2;border:2px solid var(--red)}#lavori .extra .note .disp{padding-right:84px}#lavori .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ #lavori .extra .note{padding:20px}#lavori .extra .note .disp{font-size:24px}}
+/* scorrimento a strati""",1)
 open('/tmp/w3/build7.py','w').write(s)
