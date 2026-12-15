@@ -164,3 +164,35 @@ s=s.replace("/* scorrimento a strati",""".vrow{display:grid;grid-auto-flow:colum
 s=s.replace('</body>','''<script>(function(){{var r=document.querySelector('.vrow');if(!r)return;document.querySelectorAll('.varr button').forEach(function(b){{b.addEventListener('click',function(){{var w=r.querySelector('.vs').getBoundingClientRect().width+20;r.scrollBy({{left:w*+b.dataset.d,behavior:'smooth'}})}})}})}})();</script>
 </body>''',1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- sezione sicurezza: fuffa, paura e urgenza ----
+SIC=_j.load(open('/tmp/w3/ind/sic.json'))
+_pts=[("Mentre costruisci, non va online niente.","Lavori in privato, sul tuo progetto. Nessuno vede niente finché non decidi tu che è pronto."),
+("Esce un pezzo alla volta, dopo le prove.","Si prova, si corregge e si riprova. Poi va online, e da lì lo migliori con il tempo."),
+("È l'IA stessa a insegnarti la sicurezza.","Le chiedi di controllare il tuo lavoro, trovare i punti deboli e spiegarti come chiuderli. Noi facciamo così ogni giorno, con prove vere prima di ogni passo.")]
+_pl=''.join(f'<li class="rv"><span class="n2">{i+1:02d}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i,(t,d) in enumerate(_pts))
+ssec=f'''<section class="alt stk" id="sicurezza">
+ <div class="wrap sicg">
+  <div class="sict">
+   <div class="head rv">
+    <h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruire.</em></h2>
+    <p class="mu">Ora ti starai chiedendo se è sicuro. Te lo chiedi perché in giro si vende soprattutto fuffa, paura e urgenza: «è pericoloso», «corri prima che sia tardi», «compra questo pezzo e sei a posto». La paura serve a farti ricomprare. La verità è molto più semplice.</p>
+   </div>
+   <ul class="sicl">{_pl}</ul>
+  </div>
+  <figure class="pimg rv vs sicf"><img src="img/{SIC["img"]}.webp" alt="Wairen lavora in una stanza privata, chiusa" loading="lazy" width="900" height="1125">{''.join(_pin(p) for p in SIC["pins"])}</figure>
+ </div>
+</section>
+'''
+s=open('/tmp/w3/build7.py').read()
+a=s.index('<section class="alt stk" id="metodo">')
+s=s[:a]+ssec+s[a:]
+s=s.replace("/* scorrimento a strati",""".sicg{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.sicl{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:24px}
+.sicl li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding-top:24px;border-top:1px solid var(--line)}
+.sicl .n2{font:600 13px/1.6 var(--body);color:var(--red);letter-spacing:.04em}
+.sicl h3{font:600 21px/1.15 var(--disp);letter-spacing:-.03em}
+.sicl p{margin-top:8px;font-size:16px;line-height:24px;color:var(--mu)}
+@media (max-width:899px){.sicg{grid-template-columns:1fr;gap:40px}.sicf{order:2}.sicl h3{font-size:19px}.sicl p{font-size:15px;line-height:22px}}
+/* scorrimento a strati""",1)
+open('/tmp/w3/build7.py','w').write(s)

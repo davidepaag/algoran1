@@ -84,6 +84,13 @@ section{padding:var(--pad) 0}
 .varr button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--g2);color:#fff;font-size:20px;cursor:pointer}
 .varr button:hover{background:var(--red);border-color:var(--red)}
 @media (max-width:899px){.vrow{grid-auto-columns:88%;gap:12px;margin-top:40px}.pin b{font-size:11px;padding:6px 9px}.pin u{width:16px}.pin i{width:11px;height:11px}.vt h3{font-size:21px}.vt p{font-size:15px;line-height:22px}.varr{display:none}}
+.sicg{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.sicl{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:24px}
+.sicl li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding-top:24px;border-top:1px solid var(--line)}
+.sicl .n2{font:600 13px/1.6 var(--body);color:var(--red);letter-spacing:.04em}
+.sicl h3{font:600 21px/1.15 var(--disp);letter-spacing:-.03em}
+.sicl p{margin-top:8px;font-size:16px;line-height:24px;color:var(--mu)}
+@media (max-width:899px){.sicg{grid-template-columns:1fr;gap:40px}.sicf{order:2}.sicl h3{font-size:19px}.sicl p{font-size:15px;line-height:22px}}
 /* scorrimento a strati: ogni sezione si ferma e la successiva ci scivola sopra */
 .stk{position:sticky;z-index:1;background:var(--bg);box-shadow:0 -32px 64px rgba(0,0,0,.55)}
 .ch.card{background:var(--bg)}
@@ -365,8 +372,20 @@ input,select{border-radius:14px}
    <h2>Guardale da vicino. <em>Funzionano così.</em></h2>
    <p class="mu">Quattro cose che puoi costruire, spiegate punto per punto. Scorri.</p>
   </div>
-  <div class="vrow"><article class="vs rv"><figure class="pimg"><img src="img/v2.webp" alt="Wairen: Un'app tutta per la tua azienda" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:54%;top:70%"><i></i><u></u><b>Prenota con un tocco</b></span><span class="pin" data-s="l" style="left:46%;top:73.5%"><i></i><u></u><b>I clienti in ordine</b></span><span class="pin" data-s="l" style="left:47%;top:81.5%"><i></i><u></u><b>Quanto incassi oggi</b></span></figure><div class="vt"><span class="n2">01 / 02</span><h3>Un'app tutta per la tua azienda</h3><p>Prenotazioni, clienti e incassi in tasca. La costruisci con l'IA e la cambi quando vuoi, senza aspettare nessuno.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v4.webp" alt="Wairen: Ricerche che fa l'IA al posto tuo" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:22%;top:71%"><i></i><u></u><b>Dove sono i concorrenti</b></span><span class="pin" data-s="l" style="left:55%;top:60%"><i></i><u></u><b>Cosa conta, già segnato</b></span><span class="pin" data-s="l" style="left:88%;top:40%"><i></i><u></u><b>Il rapporto, pronto</b></span></figure><div class="vt"><span class="n2">02 / 02</span><h3>Ricerche che fa l'IA al posto tuo</h3><p>Concorrenti, prezzi, zone: l'IA raccoglie, confronta e ti consegna un rapporto pronto da leggere.</p></div></article></div>
+  <div class="vrow"><article class="vs rv"><figure class="pimg"><img src="img/v2.webp" alt="Wairen: Un'app tutta per la tua azienda" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:54%;top:70%"><i></i><u></u><b>Prenota con un tocco</b></span><span class="pin" data-s="l" style="left:46%;top:73.5%"><i></i><u></u><b>I clienti in ordine</b></span><span class="pin" data-s="l" style="left:47%;top:81.5%"><i></i><u></u><b>Quanto incassi oggi</b></span></figure><div class="vt"><span class="n2">01 / 03</span><h3>Un'app tutta per la tua azienda</h3><p>Prenotazioni, clienti e incassi in tasca. La costruisci con l'IA e la cambi quando vuoi, senza aspettare nessuno.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v3.webp" alt="Wairen: Pubblicità che lavorano da sole" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:30%;top:15%"><i></i><u></u><b>Gli annunci girano da soli</b></span><span class="pin" data-s="l" style="left:86%;top:37%"><i></i><u></u><b>Le vendite salgono</b></span><span class="pin" data-s="r" style="left:62%;top:56%"><i></i><u></u><b>Tutto sotto controllo</b></span></figure><div class="vt"><span class="n2">02 / 03</span><h3>Pubblicità che lavorano da sole</h3><p>Gli annunci si creano, partono e si correggono da soli. Tu guardi i numeri e decidi.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v4.webp" alt="Wairen: Ricerche che fa l'IA al posto tuo" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:22%;top:71%"><i></i><u></u><b>Dove sono i concorrenti</b></span><span class="pin" data-s="l" style="left:55%;top:60%"><i></i><u></u><b>Cosa conta, già segnato</b></span><span class="pin" data-s="l" style="left:88%;top:40%"><i></i><u></u><b>Il rapporto, pronto</b></span></figure><div class="vt"><span class="n2">03 / 03</span><h3>Ricerche che fa l'IA al posto tuo</h3><p>Concorrenti, prezzi, zone: l'IA raccoglie, confronta e ti consegna un rapporto pronto da leggere.</p></div></article></div>
   <div class="varr"><button type="button" aria-label="Indietro" data-d="-1">&larr;</button><button type="button" aria-label="Avanti" data-d="1">&rarr;</button></div>
+ </div>
+</section>
+<section class="alt stk" id="sicurezza">
+ <div class="wrap sicg">
+  <div class="sict">
+   <div class="head rv">
+    <h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruire.</em></h2>
+    <p class="mu">Ora ti starai chiedendo se è sicuro. Te lo chiedi perché in giro si vende soprattutto fuffa, paura e urgenza: «è pericoloso», «corri prima che sia tardi», «compra questo pezzo e sei a posto». La paura serve a farti ricomprare. La verità è molto più semplice.</p>
+   </div>
+   <ul class="sicl"><li class="rv"><span class="n2">01</span><div><h3>Mentre costruisci, non va online niente.</h3><p>Lavori in privato, sul tuo progetto. Nessuno vede niente finché non decidi tu che è pronto.</p></div></li><li class="rv"><span class="n2">02</span><div><h3>Esce un pezzo alla volta, dopo le prove.</h3><p>Si prova, si corregge e si riprova. Poi va online, e da lì lo migliori con il tempo.</p></div></li><li class="rv"><span class="n2">03</span><div><h3>È l'IA stessa a insegnarti la sicurezza.</h3><p>Le chiedi di controllare il tuo lavoro, trovare i punti deboli e spiegarti come chiuderli. Noi facciamo così ogni giorno, con prove vere prima di ogni passo.</p></div></li></ul>
+  </div>
+  <figure class="pimg rv vs sicf"><img src="img/v5.webp" alt="Wairen lavora in una stanza privata, chiusa" loading="lazy" width="900" height="1125"><span class="pin" data-s="l" style="left:76%;top:38%"><i></i><u></u><b>Porta chiusa</b></span><span class="pin" data-s="l" style="left:95%;top:49%"><i></i><u></u><b>Online solo quando è pronto</b></span><span class="pin" data-s="l" style="left:62%;top:88%"><i></i><u></u><b>Prima si prova</b></span></figure>
  </div>
 </section>
 <section class="alt stk" id="metodo">
