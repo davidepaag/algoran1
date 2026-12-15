@@ -350,7 +350,7 @@ open('/tmp/w3/build7.py','w').write(s)
 
 # ---- 17:12 Laura/Davide: foto moderne e coerenti col testo, alt aggiornati ----
 s=open('/tmp/w3/build7.py').read()
-for a,b in [("Wairen alla scrivania di notte, sotto una lampada, con una lista scritta a mano","Wairen in un grande studio buio con un foglio in mano, dietro di lui il sito, l'app e la telecamera della sua lista in costruzione"),
+for a,b in [("Wairen alla scrivania di notte, sotto una lampada, con una lista scritta a mano","Wairen seduto a un tavolo nero con un MacBook, su fondo rosso, guarda in camera"),
  ("A sinistra una fila di persone che compra scatole grigie, a destra Wairen al banco di lavoro","Wairen in un loft luminoso, dietro di lui un sito, un'app, una telecamera e un rapporto fatti da una persona sola"),
  ("Wairen tiene una lista scritta a mano lunghissima che si srotola lungo un corridoio","Wairen mostra il telefono con la lista delle cose da fare: il sito, l'app per le prenotazioni, i video"),
  ("Wairen in poltrona mentre centinaia di scontrini gli piovono addosso","Wairen seduto tra scatole mai aperte con il cartellino del prezzo rosso e fatture per terra"),
@@ -479,9 +479,13 @@ s=open('/tmp/w3/build7.py').read()
 s=s.replace('<div class="shade"></div></div>','<video class="hv" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><div class="shade"></div></div>',1)
 s=s.replace("/* domande */",""".hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;opacity:0;transition:opacity .8s ease}
 .hero .hv.on{opacity:1}
+.hero .card2{background:#000}
+.hero picture{opacity:0;transition:opacity .6s ease}
+.hero.nov picture{opacity:1}
+.hero .hv{transition:none}
 @media (min-width:900px){.hero .hv{inset:0 auto 0 0;width:120%;object-position:50% 12%}}
-@media (max-width:899px){.hero .hv{object-position:50% 34%}}
+@media (max-width:899px){.hero .hv{object-position:50% 22%}}
 /* domande */""",1)
-s=s.replace("{{const d0=document.querySelector('#domande details');","""{{const hv=document.querySelector('.hero .hv');if(hv){{const dk=matchMedia('(min-width:900px)').matches;hv.loop=false;hv.src=dk?'vid/hero-d.mp4':'vid/hero-m.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'),{{once:true}});hv.play().catch(()=>{{}});}}}}
+s=s.replace("{{const d0=document.querySelector('#domande details');","""{{const hv=document.querySelector('.hero .hv');if(hv){{const dk=matchMedia('(min-width:900px)').matches;hv.loop=false;hv.src=dk?'vid/hero-d.mp4':'vid/hero-m.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'),{{once:true}});setTimeout(()=>{{if(!hv.classList.contains('on'))document.querySelector('.hero').classList.add('nov')}},2500);hv.play().catch(()=>{{}});}}}}
 {{const d0=document.querySelector('#domande details');""",1)
 open('/tmp/w3/build7.py','w').write(s)
