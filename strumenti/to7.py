@@ -134,7 +134,7 @@ vsec=f'''<section class="stk" id="vicino">
  <div class="wrap">
   <div class="head rv">
    <h2>Guardale da vicino. <em>Funzionano così.</em></h2>
-   <p class="mu">Quattro cose che puoi costruire, spiegate punto per punto. Scorri.</p>
+   <p class="mu">Otto cose che puoi costruire, spiegate punto per punto. Scorri di lato.</p>
   </div>
   <div class="vrow">{_sl}</div>
   <div class="varr"><button type="button" aria-label="Indietro" data-d="-1">&larr;</button><button type="button" aria-label="Avanti" data-d="1">&rarr;</button></div>

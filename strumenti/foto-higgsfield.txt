@@ -27,3 +27,7 @@ v4 6ff41b3f-5b62-4be3-a909-913cb80be1c4 ricerche sul tavolo (indicazioni)
 v3 bf14396e-e3a3-4af4-b23f-216946ed12ae sala pubblicità (indicazioni)
 v5 fe05a1ce-cb4e-40fd-aba6-925fee9be8a2 sicurezza, stanza chiusa
 v1 7cbb024e-8c6a-41d6-a44d-430ca3a5a4b7 gestionale sul muro (indicazioni)
+v6 479405dc-2409-4696-a51f-89e546641e31 sito a blocchi
+v7 5d4f3424-b036-4291-8147-cf909eebb9bc sala montaggio
+v8 df997bd3-6955-49e9-9601-df6de5a71929 muro dei post
+v9 0c509147-ed82-46c8-8dc8-a7434503b39e tutto collegato
