@@ -114,6 +114,13 @@ section{padding:var(--pad) 0}
  #lavori .cars::-webkit-scrollbar{display:none}#lavori .cars figure{scroll-snap-align:start}
  #lavori .extra{grid-template-columns:1fr;position:relative}#lavori .extra .ph{position:absolute;top:20px;right:20px;width:72px;height:72px;border-radius:50%;z-index:2;border:2px solid var(--red)}#lavori .extra .note .disp{padding-right:84px}#lavori .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
  #lavori .extra .note{padding:20px}#lavori .extra .note .disp{font-size:24px}}
+.pbig{aspect-ratio:16/9;margin-top:56px}
+.ptiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.pt .pq{aspect-ratio:4/5}
+.pt h3{margin-top:16px;font:600 20px/1.15 var(--disp);letter-spacing:-.03em}
+.pt p{margin-top:6px;font-size:15px;line-height:22px;color:var(--mu)}
+.pnote{margin-top:24px;font-size:12px;color:var(--mu)}
+@media (max-width:899px){.pbig{margin-top:36px;border-radius:18px}.ptiles{grid-template-columns:repeat(4,78%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:calc(var(--side)*-1);padding-right:var(--side);gap:12px}.ptiles::-webkit-scrollbar{display:none}.pt{scroll-snap-align:start}.pt h3{font-size:18px}.pt p{font-size:14px;line-height:20px}}
 /* scorrimento a strati: ogni sezione si ferma e la successiva ci scivola sopra */
 .stk{position:sticky;z-index:1;background:var(--bg);box-shadow:0 -32px 64px rgba(0,0,0,.55)}
 .ch.card{background:var(--bg)}
@@ -331,7 +338,7 @@ input,select{border-radius:14px}
  .ch .tx{position:static!important;transform:none!important;padding:0 6px;left:auto;right:auto}
  .ch .fr{position:relative;inset:auto;flex:1 1 auto;width:100%;height:auto;aspect-ratio:auto;min-height:0;margin-top:0;border-radius:24px}
  .ch .fr img{transform:none!important}
- .ch .fr img{object-position:50% 68%} .ch .tx{flex:none}
+ .ch .fr img{object-position:50% 68%} .ch .fr img[src*=w12],.ch .fr img[src*=w13],.ch .fr img[src*=w16]{object-position:50% 25%} .ch .tx{flex:none}
  .ch .fr::after{display:none} .ch .amb{display:none}
  .ch[data-p=c]{justify-content:center}
  .step .ph,.form .ph{aspect-ratio:9/16}
@@ -343,7 +350,7 @@ input,select{border-radius:14px}
 <body>
 <nav class="nav" id="nav"><div class="wrap">
  <a class="logo" href="#top">wairen<b>.</b></a>
- <ul class="links"><li><a href="#lavori">I lavori</a></li><li><a href="#tutto">Cosa costruisci</a></li><li><a href="#metodo">Il metodo</a></li><li><a href="#percorso">Il percorso</a></li><li><a href="#domande">Domande</a></li></ul>
+ <ul class="links"><li><a href="#lavori">I lavori</a></li><li><a href="#tutto">Cosa costruisci</a></li><li><a href="#piattaforma">La piattaforma</a></li><li><a href="#metodo">Il metodo</a></li><li><a href="#percorso">Il percorso</a></li><li><a href="#domande">Domande</a></li></ul>
  <a class="btn" href="#prenota">Prenota la chiamata</a>
 </div></nav>
 
@@ -359,8 +366,8 @@ input,select{border-radius:14px}
 <section class="ch" data-p="t"><div class="amb" style="background-image:url(img/w15.webp)"></div><div class="fr"><img src="img/w15.webp" alt="A sinistra una fila di persone che compra scatole grigie, a destra Wairen al banco di lavoro" loading="lazy"></div><div class="tx rv"><p class="disp">Le regole <em>sono cambiate.</em></p><p>Fino a ieri, per un sito, un video o un'app servivano un'agenzia, un budget e mesi di attesa. Oggi gli strumenti per costruirli esistono e costano poco.</p><p class="sign">Tu da che parte stai?</p></div></section>
 <section class="ch" data-p="t"><div class="amb" style="background-image:url(img/w03.webp)"></div><div class="fr"><img src="img/w03.webp" alt="Wairen tiene una lista scritta a mano lunghissima che si srotola lungo un corridoio" loading="lazy"></div><div class="tx rv"><p class="disp">Ce l'hai anche tu, <em>una lista così.</em></p><p>Il sito da rifare, l'app per le prenotazioni, i video che vedi fare agli altri.</p></div></section>
 <section class="ch" data-p="b"><div class="amb" style="background-image:url(img/w04.webp)"></div><div class="fr"><img src="img/w04.webp" alt="Wairen in poltrona mentre centinaia di scontrini gli piovono addosso" loading="lazy"></div><div class="tx rv"><p class="disp">Ogni anno <em>un pezzo nuovo.</em></p><p>Il corso, il programma del momento, il preventivo dell'agenzia. E la lista resta uguale.</p></div></section>
-<section class="ch card" data-p="c"><div class="tx rv"><p class="disp">Non è colpa tua. <em>È il sistema dei pezzi.</em></p><p>Chi ti vende un pezzo alla volta guadagna proprio quando torni a ricomprarne un altro.</p></div></section>
-<section class="ch" data-p="t"><div class="amb" style="background-image:url(img/w05.webp)"></div><div class="fr"><img src="img/w05.webp" alt="Wairen in un capannone buio tra computer e telecamere scollegati, con due cavi rossi in mano" loading="lazy"></div><div class="tx rv"><p class="disp">Gli strumenti ci sono. <em>Nessuno li collega.</em></p><p>Quello che manca è sapere come si ragiona con l'IA e come si mettono in fila gli strumenti, fino al lavoro finito.</p></div></section>
+<section class="ch" data-p="b"><div class="amb" style="background-image:url(img/w16.webp)"></div><div class="fr"><img src="img/w16.webp" alt="Wairen davanti a una vetrina dove ogni pezzo si vende a parte, col suo cartellino rosso" loading="lazy"></div><div class="tx rv"><p class="disp">Non è colpa tua. <em>È il sistema dei pezzi.</em></p><p>Chi ti vende un pezzo alla volta guadagna proprio quando torni a ricomprarne un altro.</p></div></section>
+<section class="ch" data-p="t"><div class="amb" style="background-image:url(img/w05.webp)"></div><div class="fr"><img src="img/w05.webp" alt="Wairen in una galleria buia tra strumenti esposti e scollegati, con un cavo rosso staccato in mano" loading="lazy"></div><div class="tx rv"><p class="disp">Gli strumenti ci sono. <em>Nessuno li collega.</em></p><p>Quello che manca è sapere come si ragiona con l'IA e come si mettono in fila gli strumenti, fino al lavoro finito.</p></div></section>
 <section class="stk" id="lavori">
  <div class="wrap">
   <div class="head rv">
@@ -403,6 +410,17 @@ input,select{border-radius:14px}
   <div class="varr"><button type="button" aria-label="Indietro" data-d="-1">&larr;</button><button type="button" aria-label="Avanti" data-d="1">&rarr;</button></div>
  </div>
 </section>
+<section class="stk" id="piattaforma">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>Ci siamo costruiti una piattaforma. <em>Con l'IA.</em></h2>
+   <p class="mu">Non l'abbiamo comprata: l'abbiamo costruita noi, con lo stesso metodo che impari. Ogni giorno prepara i contenuti, studia i concorrenti, monta i video e risponde alle domande.</p>
+  </div>
+  <figure class="pimg pbig rv vs"><img src="img/pl1.webp" alt="Tutto in un posto" loading="lazy" width="1600" height="900"><span class="pin" data-s="l" style="left:55%;top:25%"><i></i><u></u><b>Il calendario</b></span><span class="pin" data-s="r" style="left:66%;top:43%"><i></i><u></u><b>L'assistente</b></span><span class="pin" data-s="l" style="left:45%;top:63%"><i></i><u></u><b>I caroselli, già fatti</b></span></figure>
+  <div class="ptiles"><article class="pt rv"><figure class="pimg pq"><img src="img/pl2.webp" alt="Il mese, già pianificato" loading="lazy" width="900" height="1125"></figure><h3>Il mese, già pianificato</h3><p>Ogni post ha il suo giorno, con testo e immagini pronti da pubblicare.</p></article><article class="pt rv"><figure class="pimg pq"><img src="img/pl3.webp" alt="I concorrenti, sotto la lente" loading="lazy" width="900" height="1125"></figure><h3>I concorrenti, sotto la lente</h3><p>Cosa pubblicano, cosa funziona e dove puoi fare meglio di loro.</p></article><article class="pt rv"><figure class="pimg pq"><img src="img/pl4.webp" alt="Video montati e sottotitolati" loading="lazy" width="900" height="1125"></figure><h3>Video montati e sottotitolati</h3><p>Taglio, sottotitoli e formato verticale, preparati in automatico.</p></article><article class="pt rv"><figure class="pimg pq"><img src="img/pl5.webp" alt="Un assistente che conosce il lavoro" loading="lazy" width="900" height="1125"></figure><h3>Un assistente che conosce il lavoro</h3><p>Gli chiedi un numero, un carosello o un'idea, e ti risponde.</p></article></div>
+  <p class="pnote">Le immagini della piattaforma sono ricostruite con l'IA.</p>
+ </div>
+</section>
 <section class="alt stk" id="sicurezza">
  <div class="wrap sicg">
   <div class="sict">
@@ -421,7 +439,7 @@ input,select{border-radius:14px}
    <h2>Dalla lista al <em>lavoro finito.</em></h2>
    <p class="mu">Non ti diamo un altro pezzo: impari a costruire partendo da una cosa che ti serve davvero.</p>
   </div>
-  <div class="steps"><article class="step rv"><div class="ph"><img src="img/w06.webp" alt="Wairen cerchia di rosso una riga della lista appesa al muro" loading="lazy" width="1080" height="1920"></div><span class="n">01</span><h3>Scegliamo la prima voce</h3><p>Fissiamo insieme cosa saprai costruire alla fine, e lo mettiamo per iscritto.</p></article><article class="step rv"><div class="ph"><img src="img/w07.webp" alt="Wairen seduto accanto a una persona al portatile, indica lo schermo" loading="lazy" width="1080" height="1920"></div><span class="n">02</span><h3>La costruisci tu</h3><p>Impari usando l'IA sulla tua cosa vera: provi, correggi e ogni volta capisci perché.</p></article><article class="step rv"><div class="ph"><img src="img/w08.webp" alt="Wairen collega con un cavo rosso portatile, fotocamera, telefono e una casetta" loading="lazy" width="1080" height="1920"></div><span class="n">03</span><h3>Colleghiamo gli strumenti</h3><p>Li mettiamo in fila, così lavorano uno dopo l'altro fino al lavoro finito.</p></article><article class="step rv"><div class="ph"><img src="img/w09.webp" alt="Wairen si allontana da un grande plastico bianco finito, all'alba" loading="lazy" width="1080" height="1920"></div><span class="n">04</span><h3>Poi la rifai da solo</h3><p>Quando hai finito sai rifarla, e passi alla voce dopo senza dipendere da nessuno.</p></article></div>
+  <div class="steps"><article class="step rv"><div class="ph"><img src="img/w06.webp" alt="Wairen cerchia di rosso una riga della lista appesa al muro" loading="lazy" width="1080" height="1920"></div><span class="n">01</span><h3>Scegliamo la prima voce</h3><p>Fissiamo insieme cosa saprai costruire alla fine, e lo mettiamo per iscritto.</p></article><article class="step rv"><div class="ph"><img src="img/w07.webp" alt="Un'imprenditrice costruisce la sua app, Wairen dietro di lei le indica lo schermo" loading="lazy" width="1080" height="1920"></div><span class="n">02</span><h3>La costruisci tu</h3><p>Impari usando l'IA sulla tua cosa vera: provi, correggi e ogni volta capisci perché.</p></article><article class="step rv"><div class="ph"><img src="img/w08.webp" alt="Visti dall'alto: computer, telecamera, telefono e tablet collegati in fila da un solo cavo rosso" loading="lazy" width="1080" height="1920"></div><span class="n">03</span><h3>Colleghiamo gli strumenti</h3><p>Li mettiamo in fila, così lavorano uno dopo l'altro fino al lavoro finito.</p></article><article class="step rv"><div class="ph"><img src="img/w09.webp" alt="Wairen si allontana da un grande plastico bianco finito, all'alba" loading="lazy" width="1080" height="1920"></div><span class="n">04</span><h3>Poi la rifai da solo</h3><p>Quando hai finito sai rifarla, e passi alla voce dopo senza dipendere da nessuno.</p></article></div>
  </div>
 </section>
 

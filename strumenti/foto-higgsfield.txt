@@ -31,3 +31,13 @@ v6 479405dc-2409-4696-a51f-89e546641e31 sito a blocchi
 v7 5d4f3424-b036-4291-8147-cf909eebb9bc sala montaggio
 v8 df997bd3-6955-49e9-9601-df6de5a71929 muro dei post
 v9 0c509147-ed82-46c8-8dc8-a7434503b39e tutto collegato
+w05 af6e5b61 galleria strumenti scollegati (rifatta)
+w07 ccf0c38e imprenditrice costruisce app (rifatta)
+w08 efde9e4e dall alto, cavo rosso (rifatta)
+w13 a2dbaffa cassetto (rifatta)
+w16 d5f340f5 vetrina dei pezzi
+pl1 43a786a0 piattaforma monitor
+pl2 5f3e664b calendario
+pl3 f9540b4c concorrenti
+pl4 12a16e2e video
+pl5 95ee72ff assistente

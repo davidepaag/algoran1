@@ -60,7 +60,7 @@ input,select{{border-radius:14px}}
  .ch .tx{{position:static!important;transform:none!important;padding:0 6px;left:auto;right:auto}}
  .ch .fr{{position:relative;inset:auto;flex:1 1 auto;width:100%;height:auto;aspect-ratio:auto;min-height:0;margin-top:0;border-radius:24px}}
  .ch .fr img{{transform:none!important}}
- .ch .fr img{{object-position:50% 68%}} .ch .tx{{flex:none}}
+ .ch .fr img{{object-position:50% 68%}} .ch .fr img[src*=w12],.ch .fr img[src*=w13],.ch .fr img[src*=w16]{{object-position:50% 25%}} .ch .tx{{flex:none}}
  .ch .fr::after{{display:none}} .ch .amb{{display:none}}
  .ch[data-p=c]{{justify-content:center}}
  .step .ph,.form .ph{{aspect-ratio:9/16}}
@@ -233,4 +233,39 @@ s=s.replace("/* scorrimento a strati",""".sub{display:flex;align-items:baseline;
  #lavori .extra{grid-template-columns:1fr;position:relative}#lavori .extra .ph{position:absolute;top:20px;right:20px;width:72px;height:72px;border-radius:50%;z-index:2;border:2px solid var(--red)}#lavori .extra .note .disp{padding-right:84px}#lavori .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
  #lavori .extra .note{padding:20px}#lavori .extra .note .disp{font-size:24px}}
 /* scorrimento a strati""",1)
+open('/tmp/w3/build7.py','w').write(s)
+
+# ---- sezione piattaforma ricreata con Higgsfield ----
+PL=_j.load(open('/tmp/w3/ind/plat.json'))
+_big=PL[0]
+_bt=''.join(f'<article class="pt rv"><figure class="pimg pq"><img src="img/{x["img"]}.webp" alt="{x["t"]}" loading="lazy" width="900" height="1125"></figure><h3>{x["t"]}</h3><p>{x["d"]}</p></article>' for x in PL[1:])
+psec=f'''<section class="stk" id="piattaforma">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>Ci siamo costruiti una piattaforma. <em>Con l'IA.</em></h2>
+   <p class="mu">Non l'abbiamo comprata: l'abbiamo costruita noi, con lo stesso metodo che impari. Ogni giorno prepara i contenuti, studia i concorrenti, monta i video e risponde alle domande.</p>
+  </div>
+  <figure class="pimg pbig rv vs"><img src="img/{_big["img"]}.webp" alt="{_big["t"]}" loading="lazy" width="1600" height="900">{''.join(_pin(p) for p in _big["pins"])}</figure>
+  <div class="ptiles">{_bt}</div>
+  <p class="pnote">Le immagini della piattaforma sono ricostruite con l'IA.</p>
+ </div>
+</section>
+'''
+s=open('/tmp/w3/build7.py').read()
+a=s.index('<section class="alt stk" id="sicurezza">')
+s=s[:a]+psec+s[a:]
+s=s.replace("/* scorrimento a strati",""".pbig{aspect-ratio:16/9;margin-top:56px}
+.ptiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.pt .pq{aspect-ratio:4/5}
+.pt h3{margin-top:16px;font:600 20px/1.15 var(--disp);letter-spacing:-.03em}
+.pt p{margin-top:6px;font-size:15px;line-height:22px;color:var(--mu)}
+.pnote{margin-top:24px;font-size:12px;color:var(--mu)}
+@media (max-width:899px){.pbig{margin-top:36px;border-radius:18px}.ptiles{grid-template-columns:repeat(4,78%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:calc(var(--side)*-1);padding-right:var(--side);gap:12px}.ptiles::-webkit-scrollbar{display:none}.pt{scroll-snap-align:start}.pt h3{font-size:18px}.pt p{font-size:14px;line-height:20px}}
+/* scorrimento a strati""",1)
+s=s.replace('<li><a href="#tutto">Cosa costruisci</a></li>','<li><a href="#tutto">Cosa costruisci</a></li><li><a href="#piattaforma">La piattaforma</a></li>',1)
+
+s=s.replace('<section class="ch card" data-p="c"><div class="tx rv">','<section class="ch" data-p="b"><div class="amb" style="background-image:url(img/w16.webp)"></div><div class="fr"><img src="img/w16.webp" alt="Wairen davanti a una vetrina dove ogni pezzo si vende a parte, col suo cartellino rosso" loading="lazy"></div><div class="tx rv">',1)
+s=s.replace("Wairen in un capannone buio tra computer e telecamere scollegati, con due cavi rossi in mano","Wairen in una galleria buia tra strumenti esposti e scollegati, con un cavo rosso staccato in mano")
+s=s.replace("Wairen seduto accanto a una persona al portatile, indica lo schermo","Un'imprenditrice costruisce la sua app, Wairen dietro di lei le indica lo schermo")
+s=s.replace("Wairen collega con un cavo rosso portatile, fotocamera, telefono e una casetta","Visti dall'alto: computer, telecamera, telefono e tablet collegati in fila da un solo cavo rosso")
 open('/tmp/w3/build7.py','w').write(s)
