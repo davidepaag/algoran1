@@ -1061,3 +1061,32 @@ s=s.replace("/* domande */",""".tr0::before,.tr1::before,.tr2::before{transition
 /* domande */""",1)
 s=s.replace("e.classList.add('tr'+(i%3)));","e.classList.add('tr'+(i%3)));\n{{const T=[...document.querySelectorAll('.tr0,.tr1,.tr2')];let q=0;addEventListener('scroll',()=>{{if(q)return;q=requestAnimationFrame(()=>{{q=0;const r=T.map(e=>e.getBoundingClientRect().top);T.forEach((e,i)=>e.classList.toggle('tst',r[i]<2))}})}},{{passive:true}})}}",1)
 open('/tmp/w3/build7.py','w').write(s)
+# ---- 22:50 stanza rossa: piano sequenza che va avanti scorrendo (fotogrammi su canvas) ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("</header>\n","</header>\n<section id=\"stanza\" aria-hidden=\"true\"><div class=\"sp\"><canvas></canvas><div class=\"sh\"></div></div></section>\n",1)
+s=s.replace("/* domande */","""/* stanza */
+#stanza{position:relative;z-index:2;height:260svh;background:#070707}
+#stanza .sp{position:sticky;top:0;height:100svh;overflow:hidden;background:#070707}
+#stanza canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stanza .sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#070707 0,rgba(7,7,7,0) 22%),linear-gradient(180deg,rgba(7,7,7,.5) 0,rgba(7,7,7,0) 18%)}
+#stanza+.ch{-webkit-mask:var(--tm) left top/100% 30px no-repeat,linear-gradient(#000,#000) left 29px/100% calc(100% - 29px) no-repeat;mask:var(--tm) left top/100% 30px no-repeat,linear-gradient(#000,#000) left 29px/100% calc(100% - 29px) no-repeat;border-radius:0!important;border-top:0!important}
+#stanza+.ch::before{content:'';position:absolute;left:0;right:0;top:0;height:30px;z-index:8;pointer-events:none;background:var(--ts) left top/100% 30px no-repeat}
+@media (max-width:899px){#stanza+.ch{-webkit-mask-size:100% 22px,100% calc(100% - 21px);mask-size:100% 22px,100% calc(100% - 21px);-webkit-mask-position:left top,left 21px;mask-position:left top,left 21px}#stanza+.ch::before{height:22px;background-size:100% 22px}}
+/* domande */""",1)
+s=s.replace("document.querySelectorAll('.ch+.ch,.ch+:not(.ch)')","document.querySelectorAll('.ch+.ch,.ch+:not(.ch),#stanza+.ch')",1)
+s=s.replace("const T=[...document.querySelectorAll('.tr0,.tr1,.tr2')]","const T=[...document.querySelectorAll('.tr0,.tr1,.tr2')]",1)
+_a="{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}"
+s=s.replace(_a,_a+"""
+{{const S=document.getElementById('stanza');if(S){{const cv=S.querySelector('canvas'),cx=cv.getContext('2d'),dk=matchMedia('(min-width:900px)').matches,N=STN,dir=dk?'st/d/':'st/m/',im=[],ok=[];let cur=-1,want=0,q=0,st=0;
+const sz=()=>{{const r=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;cur=-1;dr()}};
+const near=i=>{{if(ok[i])return i;for(let d=1;d<N;d++){{if(ok[i-d])return i-d;if(ok[i+d])return i+d}}return -1}};
+const dr=()=>{{const i=near(want);if(i<0||i===cur)return;cur=i;const g=im[i],W=cv.width,H=cv.height,k=Math.max(W/g.width,H/g.height),w=g.width*k,h=g.height*k;cx.drawImage(g,(W-w)*(dk?.7:.5),(H-h)*.3,w,h)}};
+const ld=i=>{{if(im[i])return;const g=new Image();g.decoding='async';g.onload=()=>{{ok[i]=1;dr()}};g.src=dir+String(i).padStart(3,'0')+'.webp';im[i]=g}};
+const go=()=>{{if(st)return;st=1;ld(0);ld(N-1);for(let s2=Math.ceil(N/2);s2>=1;s2=Math.floor(s2/2)){{for(let i=0;i<N;i+=s2)ld(i);if(s2===1)break}}}};
+new IntersectionObserver(e=>{{if(e[0].isIntersecting)go()}},{{rootMargin:'150% 0px'}}).observe(S);
+const up=()=>{{q=0;const r=S.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));want=Math.round(p*(N-1));dr()}};
+addEventListener('scroll',()=>{{if(!q)q=requestAnimationFrame(up)}},{{passive:true}});addEventListener('resize',sz);sz();up()}}}}""",1)
+import os as _o
+_n=len([f for f in _o.listdir('/tmp/w3/site/st/d')]) if _o.path.isdir('/tmp/w3/site/st/d') else 1
+s=s.replace("N=STN","N="+str(_n),1)
+open('/tmp/w3/build7.py','w').write(s)
