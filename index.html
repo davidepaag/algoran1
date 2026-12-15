@@ -309,6 +309,53 @@ footer p a{display:inline-block;padding:12px 2px}
 #tutto .tile2 .tt{padding:12px 14px 14px}
 #tutto .tile2 h3{font-size:16px;margin-top:6px}
 }
+/* 18:08 */
+.eyb{display:flex;align-items:center;gap:12px;margin:0 0 22px;font:500 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a}
+.eyb span{color:var(--red);font-weight:600}
+.eyb::after{content:'';flex:0 0 56px;height:1px;background:#3a3a3a}
+.alt{border-top-color:transparent!important;border-bottom-color:transparent!important;background:linear-gradient(180deg,var(--bg) 0,var(--g1) 200px,var(--g1) calc(100% - 200px),var(--bg) 100%)!important}
+.vc{cursor:pointer}
+.vc .play{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(10,10,10,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);font:500 13px/1 var(--body);color:#fff}
+.vc .play::before{content:'';width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:4px}
+#lb{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:24px}
+#lb.on{display:flex;animation:lbin .3s ease both}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+#lb figure{margin:0;height:min(86svh,1100px);aspect-ratio:9/16;max-width:100%;position:relative}
+#lb video{width:100%;height:100%;object-fit:cover;border-radius:22px;background:#000;box-shadow:0 40px 120px rgba(0,0,0,.8)}
+#lb figcaption{margin-top:12px;text-align:center;font:500 15px/1.3 var(--body);color:#ddd}
+#lbx{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(20,20,20,.7);color:#fff;font:300 30px/1 var(--body);cursor:pointer;z-index:2}
+#domande details[open] p{animation:fq .45s ease both}
+@keyframes fq{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#prenota{position:relative;overflow:hidden}
+#prenota .form{position:static}
+#prenota .form>.rv:first-child{position:relative;z-index:2}
+#prenota .form>.ph{position:absolute!important;margin:0!important;border:0!important;border-radius:0!important;aspect-ratio:auto!important;z-index:0}
+#prenota .form>.ph img{width:100%;height:100%;object-fit:cover}
+#prenota .form>.ph::after{content:'';position:absolute;inset:0}
+#prenota .wiz{background:rgba(14,14,14,.62)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(255,255,255,.1)!important}
+@media (min-width:900px){
+.ch[data-v=a] .amb{display:none}
+.ch[data-v=a] .fr{inset:0 0 0 38%!important;height:100svh!important;width:auto!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none}
+.ch[data-v=a] .fr img{object-position:50% 22%}
+.ch[data-v=a] .fr::after{display:block!important;background:linear-gradient(90deg,#000 0,rgba(0,0,0,.6) 18%,transparent 45%)!important}
+.ch[data-v=a] .cn{bottom:32px;right:40px}
+.ch[data-v=c] .fr{right:auto!important;left:max(6vw,calc((100vw - 1200px)/2));top:14svh!important;height:72svh!important}
+.ch[data-v=c] .tx{left:auto!important;right:max(6vw,calc((100vw - 1200px)/2))!important;width:min(50vw,660px)!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
+.ch[data-v=c] .tx .disp{font-size:clamp(60px,6.6vw,108px)!important;max-width:11ch}
+#domande .faq{grid-template-columns:1fr!important;gap:40px!important}
+#domande .faq>div{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
+#domande .faq>div details:nth-child(2){border-top:1px solid var(--line)}
+#prenota .form{grid-template-columns:minmax(0,600px) 1fr!important}
+#prenota .form>.ph{top:0;right:0;bottom:0;width:52%}
+#prenota .form>.ph::after{background:linear-gradient(90deg,var(--bg) 0,rgba(0,0,0,.35) 30%,transparent 60%),linear-gradient(0deg,rgba(0,0,0,.5),transparent 30%)}
+}
+@media (max-width:899px){
+#prenota{padding-top:0!important}
+#prenota .form>.ph{display:block!important;top:0;left:0;right:0;height:72svh;width:auto!important;opacity:1!important;transform:none!important}
+#prenota .form>.ph::after{background:linear-gradient(0deg,var(--bg) 0,rgba(0,0,0,.55) 35%,transparent 70%)}
+#prenota .form>.rv:first-child{padding-top:52svh}
+.vc .play{font-size:12px}
+}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
 details{border-bottom:1px solid var(--line)}
@@ -413,6 +460,7 @@ input,select{border-radius:14px}
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Video"><button id="lbx" type="button" aria-label="Chiudi">×</button><figure><video id="lbv" playsinline loop muted></video><figcaption id="lbc"></figcaption></figure></div>
 <nav class="nav" id="nav"><div class="wrap">
  <a class="logo" href="#top">wairen<b>.</b></a>
  <ul class="links"><li><a href="#lavori">I lavori</a></li><li><a href="#tutto">Cosa costruisci</a></li><li><a href="#metodo">Il metodo</a></li><li><a href="#percorso">Il percorso</a></li><li><a href="#domande">Domande</a></li></ul>
@@ -436,11 +484,11 @@ input,select{border-radius:14px}
 <section class="stk" id="lavori">
  <div class="wrap">
   <div class="head rv">
-   <h2>Io non esisto. <em>Guarda cosa ho fatto.</em></h2>
+   <p class="eyb"><span>01</span>I lavori</p><h2>Io non esisto. <em>Guarda cosa ho fatto.</em></h2>
    <p class="mu">Viso, voce, video, foto e caroselli: è tutto costruito con l'intelligenza artificiale, con lo stesso metodo che impari tu.</p>
   </div>
   <div class="sub rv"><span class="n2">01</span><h3>Video da film</h3><em>5 video · scorri</em></div>
-  <div class="reel" id="reel"><figure class="vf rv"><div class="vc"><span class="tag">Video</span><video muted loop playsinline preload="none" poster="vid/io-non-esisto.webp" aria-label="Wairen in felpa nera parla in camera, sopra la scritta Questo uomo non esiste"><source src="vid/io-non-esisto.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Io non esisto</b><span>Pubblicità parlata · 35 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><video muted loop playsinline preload="none" poster="vid/strumento.webp" aria-label="Wairen cammina nell'atrio di un palazzo di vetro"><source src="vid/strumento.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Sono solo uno strumento</b><span>Cambi scena con lo schiocco · 64 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><video muted loop playsinline preload="none" poster="vid/ragiona.webp" aria-label="Wairen parla su un palco vuoto, con le poltrone rosse dietro"><source src="vid/ragiona.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Ragiona</b><span>Monologo da teatro · 47 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><video muted loop playsinline preload="none" poster="vid/non-e-il-prezzo.webp" aria-label="Un imprenditore seduto di spalle, Wairen in piedi in fondo a un capannone"><source src="vid/non-e-il-prezzo.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Non è il prezzo</b><span>Spot da film · 50 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><video muted loop playsinline preload="none" poster="vid/telefonata.webp" aria-label="Wairen al telefono in un ufficio anni Ottanta, i colleghi lo guardano"><source src="vid/telefonata.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>La telefonata che vende</b><span>Cortometraggio · 91 s</span></figcaption></figure></div>
+  <div class="reel" id="reel"><figure class="vf rv"><div class="vc"><span class="play">Guarda</span><span class="tag">Video</span><video muted loop playsinline preload="none" poster="vid/io-non-esisto.webp" aria-label="Wairen in felpa nera parla in camera, sopra la scritta Questo uomo non esiste"><source src="vid/io-non-esisto.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Io non esisto</b><span>Pubblicità parlata · 35 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><span class="play">Guarda</span><video muted loop playsinline preload="none" poster="vid/strumento.webp" aria-label="Wairen cammina nell'atrio di un palazzo di vetro"><source src="vid/strumento.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Sono solo uno strumento</b><span>Cambi scena con lo schiocco · 64 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><span class="play">Guarda</span><video muted loop playsinline preload="none" poster="vid/ragiona.webp" aria-label="Wairen parla su un palco vuoto, con le poltrone rosse dietro"><source src="vid/ragiona.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Ragiona</b><span>Monologo da teatro · 47 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><span class="play">Guarda</span><video muted loop playsinline preload="none" poster="vid/non-e-il-prezzo.webp" aria-label="Un imprenditore seduto di spalle, Wairen in piedi in fondo a un capannone"><source src="vid/non-e-il-prezzo.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>Non è il prezzo</b><span>Spot da film · 50 s</span></figcaption></figure><figure class="vf rv"><div class="vc"><span class="play">Guarda</span><video muted loop playsinline preload="none" poster="vid/telefonata.webp" aria-label="Wairen al telefono in un ufficio anni Ottanta, i colleghi lo guardano"><source src="vid/telefonata.mp4" type="video/mp4"></video></div><figcaption class="cap"><b>La telefonata che vende</b><span>Cortometraggio · 91 s</span></figcaption></figure></div>
   <div class="sub rv"><span class="n2">02</span><h3>Caroselli</h3><em>4 caroselli · scorri</em></div>
   <div class="cars"><figure class="rv"><div class="ph"><img src="img/c1.webp" alt="Wairen di sera davanti alla finestra, titolo Questa IA ti scrive prima lei" loading="lazy" width="720" height="900"></div><figcaption>Notizia: l'IA che ti scrive per prima</figcaption></figure><figure class="rv"><div class="ph"><img src="img/c2.webp" alt="Wairen in piedi accanto al plastico di una città, titolo La tua città in 3D" loading="lazy" width="720" height="900"></div><figcaption>Tutorial: la tua città in 3D</figcaption></figure><figure class="rv"><div class="ph"><img src="img/c3.webp" alt="Wairen alla scrivania con lo studio di montaggio, titolo Fai i video scrivendo in chat" loading="lazy" width="720" height="900"></div><figcaption>Tutorial: i video scritti in chat</figcaption></figure><figure class="rv"><div class="ph"><img src="img/c4.webp" alt="Wairen in un'aula piena di pacchi regalo, titolo Hanno regalato l'IA a 400 persone" loading="lazy" width="720" height="900"></div><figcaption>Notizia: l'IA regalata a 400 persone</figcaption></figure></div>
   <div class="sub rv"><span class="n2">03</span><h3>Il personaggio e questo sito</h3></div>
@@ -458,7 +506,7 @@ input,select{border-radius:14px}
 <section class="alt stk" id="tutto">
  <div class="wrap">
   <div class="head rv">
-   <h2>Non solo video. <em>Puoi costruire tutto.</em></h2>
+   <p class="eyb"><span>02</span>Cosa costruisci</p><h2>Non solo video. <em>Puoi costruire tutto.</em></h2>
    <p class="mu">Con lo stesso metodo abbiamo costruito gestionali, app per aziende che oggi se le gestiscono da sole, ricerche e pubblicità automatizzate. Ecco cosa puoi mettere nella tua lista.</p>
   </div>
   <div class="tiles"><article class="tile2 rv"><div class="ph"><img src="img/t1.webp" alt="Wairen: Gestionali su misura" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">01</span><h3>Gestionali su misura</h3><p>Clienti, ordini, magazzino, turni: il programma fatto sulla tua azienda, non il contrario.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t2.webp" alt="Wairen: App per l'azienda" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">02</span><h3>App per l'azienda</h3><p>Le abbiamo costruite per aziende che oggi le gestiscono e le modificano da sole.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t3.webp" alt="Wairen: Ricerche fatte dall'IA" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">03</span><h3>Ricerche fatte dall'IA</h3><p>Concorrenti, mercato, prezzi: le fai fare all'IA e ti torna un rapporto pronto da leggere.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t4.webp" alt="Wairen: Pubblicità che lavorano da sole" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">04</span><h3>Pubblicità che lavorano da sole</h3><p>Testi, immagini e controllo delle campagne, collegati e automatizzati.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t5.webp" alt="Wairen: Siti e pagine che vendono" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">05</span><h3>Siti e pagine che vendono</h3><p>Come questa: scritta, disegnata e messa online con l'IA.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t6.webp" alt="Wairen: Video e foto" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">06</span><h3>Video e foto</h3><p>Spot, contenuti e un personaggio come me, con la sua voce.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t7.webp" alt="Wairen: Contenuti per i social" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">07</span><h3>Contenuti per i social</h3><p>Caroselli, storie e piani del mese, preparati in automatico.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t8.webp" alt="Wairen: Tutto collegato" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">08</span><h3>Tutto collegato</h3><p>Gli strumenti che si passano il lavoro uno con l'altro, senza che tu debba copiare e incollare.</p></div></article></div>
@@ -468,7 +516,7 @@ input,select{border-radius:14px}
 <section class="stk" id="vicino">
  <div class="wrap">
   <div class="head rv">
-   <h2>Guardale da vicino. <em>Funzionano così.</em></h2>
+   <p class="eyb"><span>03</span>Da vicino</p><h2>Guardale da vicino. <em>Funzionano così.</em></h2>
    <p class="mu">Otto cose che puoi costruire, spiegate punto per punto. Scorri di lato.</p>
   </div>
   <div class="vrow"><article class="vs rv"><figure class="pimg"><img src="img/v1.webp" alt="Wairen: Un gestionale fatto su misura" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:20%;top:29%"><i></i><u></u><b>Ordini in tempo reale</b></span><span class="pin" data-s="r" style="left:9%;top:56.5%"><i></i><u></u><b>Il magazzino, sempre giusto</b></span><span class="pin" data-s="l" style="left:49%;top:42%"><i></i><u></u><b>Avvisi automatici</b></span></figure><div class="vt"><span class="n2">01 / 08</span><h3>Un gestionale fatto su misura</h3><p>Ordini, magazzino e avvisi in un solo schermo, costruito sul tuo modo di lavorare e non su quello di un programma qualunque.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v2.webp" alt="Wairen: Un'app tutta per la tua azienda" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:54%;top:70%"><i></i><u></u><b>Prenota con un tocco</b></span><span class="pin" data-s="l" style="left:46%;top:73.5%"><i></i><u></u><b>I clienti in ordine</b></span><span class="pin" data-s="l" style="left:47%;top:81.5%"><i></i><u></u><b>Quanto incassi oggi</b></span></figure><div class="vt"><span class="n2">02 / 08</span><h3>Un'app tutta per la tua azienda</h3><p>Prenotazioni, clienti e incassi in tasca. La costruisci con l'IA e la cambi quando vuoi, senza aspettare nessuno.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v3.webp" alt="Wairen: Pubblicità che lavorano da sole" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:30%;top:15%"><i></i><u></u><b>Gli annunci girano da soli</b></span><span class="pin" data-s="l" style="left:86%;top:37%"><i></i><u></u><b>Le vendite salgono</b></span><span class="pin" data-s="r" style="left:62%;top:56%"><i></i><u></u><b>Tutto sotto controllo</b></span></figure><div class="vt"><span class="n2">03 / 08</span><h3>Pubblicità che lavorano da sole</h3><p>Gli annunci si creano, partono e si correggono da soli. Tu guardi i numeri e decidi.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v4.webp" alt="Wairen: Ricerche che fa l'IA al posto tuo" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:22%;top:71%"><i></i><u></u><b>Dove sono i concorrenti</b></span><span class="pin" data-s="l" style="left:55%;top:60%"><i></i><u></u><b>Cosa conta, già segnato</b></span><span class="pin" data-s="l" style="left:88%;top:40%"><i></i><u></u><b>Il rapporto, pronto</b></span></figure><div class="vt"><span class="n2">04 / 08</span><h3>Ricerche che fa l'IA al posto tuo</h3><p>Concorrenti, prezzi, zone: l'IA raccoglie, confronta e ti consegna un rapporto pronto da leggere.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v6.webp" alt="Wairen: Siti e pagine che vendono" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:55%;top:22%"><i></i><u></u><b>In alto, la promessa</b></span><span class="pin" data-s="l" style="left:62%;top:55%"><i></i><u></u><b>Il pulsante che vende</b></span><span class="pin" data-s="l" style="left:75%;top:68%"><i></i><u></u><b>Le prove, una per una</b></span></figure><div class="vt"><span class="n2">05 / 08</span><h3>Siti e pagine che vendono</h3><p>Costruiti pezzo per pezzo con l'IA, come questa pagina: la promessa, le prove, il pulsante.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v7.webp" alt="Wairen: Video da film, senza troupe" loading="lazy" width="900" height="1125"><span class="pin" data-s="l" style="left:86%;top:24%"><i></i><u></u><b>Si gira con l'IA</b></span><span class="pin" data-s="r" style="left:16%;top:40%"><i></i><u></u><b>Già in verticale</b></span><span class="pin" data-s="r" style="left:14%;top:55%"><i></i><u></u><b>Il montaggio</b></span></figure><div class="vt"><span class="n2">06 / 08</span><h3>Video da film, senza troupe</h3><p>Scrivi la scena, l'IA la gira, tu la monti. Gli stessi video che vedi in questa pagina.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v8.webp" alt="Wairen: I social del mese, pronti" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:34%;top:45%"><i></i><u></u><b>Nove post pronti</b></span><span class="pin" data-s="l" style="left:88%;top:25%"><i></i><u></u><b>Il piano del mese</b></span><span class="pin" data-s="l" style="left:45%;top:69%"><i></i><u></u><b>L'ultimo, messo ora</b></span></figure><div class="vt"><span class="n2">07 / 08</span><h3>I social del mese, pronti</h3><p>Post, caroselli e piano editoriale preparati in un pomeriggio, con il tuo stile.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v9.webp" alt="Wairen: Tutto collegato" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:20%;top:33%"><i></i><u></u><b>Sul computer</b></span><span class="pin" data-s="r" style="left:12%;top:88%"><i></i><u></u><b>Sul telefono</b></span><span class="pin" data-s="l" style="left:88%;top:79%"><i></i><u></u><b>Sul tablet</b></span></figure><div class="vt"><span class="n2">08 / 08</span><h3>Tutto collegato</h3><p>Computer, telefono e tablet si passano il lavoro da soli. Tu non copi e incolli più niente.</p></div></article></div>
@@ -478,7 +526,7 @@ input,select{border-radius:14px}
 <section class="stk" id="piattaforma">
  <div class="wrap">
   <div class="head rv">
-   <h2>Ci siamo costruiti una piattaforma. <em>Con l'IA.</em></h2>
+   <p class="eyb"><span>04</span>La piattaforma</p><h2>Ci siamo costruiti una piattaforma. <em>Con l'IA.</em></h2>
    <p class="mu">Non l'abbiamo comprata: l'abbiamo costruita noi, con lo stesso metodo che impari. Ogni giorno prepara i contenuti, monta i video, legge i numeri e risponde alle domande.</p>
   </div>
   <div class="ptiles"><article class="pt rv "><figure class="pimg"><img src="img/mk1.webp" alt="Il mese, già pianificato" loading="lazy" width="1817" height="2272"></figure><h3>Il mese, già pianificato</h3><p>Ogni post ha il suo giorno, con testo e immagini pronti da pubblicare.</p></article><article class="pt rv "><figure class="pimg"><img src="img/mk2.webp" alt="Un assistente che conosce il lavoro" loading="lazy" width="1817" height="2272"></figure><h3>Un assistente che conosce il lavoro</h3><p>Gli chiedi a voce quanti contenuti sono pronti, e ti risponde.</p></article><article class="pt rv "><figure class="pimg"><img src="img/mk3.webp" alt="Ogni campagna, a che punto è" loading="lazy" width="1817" height="2272"></figure><h3>Ogni campagna, a che punto è</h3><p>Caroselli, testi e foto: vedi cosa è fatto e cosa manca.</p></article><article class="pt rv "><figure class="pimg"><img src="img/mk4.webp" alt="Video montati da soli" loading="lazy" width="1817" height="2272"></figure><h3>Video montati da soli</h3><p>Carichi le clip, l'IA sceglie i pezzi migliori e mette i sottotitoli.</p></article><article class="pt rv "><figure class="pimg"><img src="img/mk5.webp" alt="I numeri, senza fogli di calcolo" loading="lazy" width="1817" height="2272"></figure><h3>I numeri, senza fogli di calcolo</h3><p>Follower, persone raggiunte e interazioni, con il report già pronto.</p></article><article class="pt rv "><figure class="pimg"><img src="img/mk6.webp" alt="Tutto in un posto" loading="lazy" width="1817" height="2272"></figure><h3>Tutto in un posto</h3><p>Clienti, campagne, video e numeri. Apri e vedi subito cosa c'è da fare oggi.</p></article></div>
@@ -489,7 +537,7 @@ input,select{border-radius:14px}
  <div class="wrap sicg">
   <div class="sict">
    <div class="head rv">
-    <h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruire.</em></h2>
+    <p class="eyb"><span>05</span>La sicurezza</p><h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruire.</em></h2>
     <p class="mu">Ora ti starai chiedendo se è sicuro. Te lo chiedi perché in giro si vende soprattutto fuffa, paura e urgenza: «è pericoloso», «corri prima che sia tardi», «compra questo pezzo e sei a posto». La paura serve a farti ricomprare. La verità è molto più semplice.</p>
    </div>
    <ul class="sicl"><li class="rv"><span class="n2">01</span><div><h3>Mentre costruisci, non va online niente.</h3><p>Lavori in privato, sul tuo progetto. Nessuno vede niente finché non decidi tu che è pronto.</p></div></li><li class="rv"><span class="n2">02</span><div><h3>Esce un pezzo alla volta, dopo le prove.</h3><p>Si prova, si corregge e si riprova. Poi va online, e da lì lo migliori con il tempo.</p></div></li><li class="rv"><span class="n2">03</span><div><h3>È l'IA stessa a insegnarti la sicurezza.</h3><p>Le chiedi di controllare il tuo lavoro, trovare i punti deboli e spiegarti come chiuderli. Noi facciamo così ogni giorno, con prove vere prima di ogni passo.</p></div></li></ul>
@@ -500,7 +548,7 @@ input,select{border-radius:14px}
 <section class="alt stk" id="metodo">
  <div class="wrap">
   <div class="head rv">
-   <h2>Dalla lista al <em>lavoro finito.</em></h2>
+   <p class="eyb"><span>06</span>Il metodo</p><h2>Dalla lista al <em>lavoro finito.</em></h2>
    <p class="mu">Non ti diamo un altro pezzo: impari a costruire partendo da una cosa che ti serve davvero.</p>
   </div>
   <div class="steps"><article class="step rv"><div class="ph"><img src="img/w06.webp" alt="Wairen cerchia di rosso la prima voce della lista scritta su una lavagna di vetro" loading="lazy" width="1080" height="1920"></div><span class="n">01</span><h3>Scegliamo la prima voce</h3><p>Fissiamo insieme cosa saprai costruire alla fine, e lo mettiamo per iscritto.</p></article><article class="step rv"><div class="ph"><img src="img/w07.webp" alt="Un'imprenditrice costruisce la sua app, Wairen dietro di lei le indica lo schermo" loading="lazy" width="1080" height="1920"></div><span class="n">02</span><h3>La costruisci tu</h3><p>Impari usando l'IA sulla tua cosa vera: provi, correggi e ogni volta capisci perché.</p></article><article class="step rv"><div class="ph"><img src="img/w08.webp" alt="Visti dall'alto: computer, telecamera, telefono e tablet collegati in fila da un solo cavo rosso" loading="lazy" width="1080" height="1920"></div><span class="n">03</span><h3>Colleghiamo gli strumenti</h3><p>Li mettiamo in fila, così lavorano uno dopo l'altro fino al lavoro finito.</p></article><article class="step rv"><div class="ph"><img src="img/w09.webp" alt="Wairen si allontana da un grande plastico bianco finito, all'alba" loading="lazy" width="1080" height="1920"></div><span class="n">04</span><h3>Poi la rifai da solo</h3><p>Quando hai finito sai rifarla, e passi alla voce dopo senza dipendere da nessuno.</p></article></div>
@@ -509,7 +557,7 @@ input,select{border-radius:14px}
 
 <section class="stk" id="confronto">
  <div class="wrap">
-  <h2 class="rv">Perché non è <em>un altro corso.</em></h2>
+  <p class="eyb"><span>07</span>Il confronto</p><h2 class="rv">Perché non è <em>un altro corso.</em></h2>
   <p class="lead rv">Per costruire la tua lista hai quattro strade. Tre le conosci già.</p>
   <div class="cmp rv">
    <div class="r"><h3><s>Il corso a ore</s></h3><p>Ti spiega gli strumenti uno alla volta. Finite le ore, resti da solo davanti alla tua cosa.</p></div>
@@ -523,7 +571,7 @@ input,select{border-radius:14px}
 <section class="alt stk" id="percorso">
  <div class="wrap offer">
   <div class="rv">
-   <h2>Il percorso di <em>gennaio.</em></h2>
+   <p class="eyb"><span>08</span>Il percorso</p><h2>Il percorso di <em>gennaio.</em></h2>
    <p class="lead">Non lezioni da guardare: ti affianchiamo mentre costruisci, finché non è finita e la sai rifare da solo.</p>
    <ul class="incl">
     <li>Affiancamento sul tuo progetto vero, una voce alla volta</li>
@@ -546,7 +594,7 @@ input,select{border-radius:14px}
 <section class="stk" id="prenota">
  <div class="wrap form">
   <div class="rv">
-   <h2>Prenota la <em>chiamata.</em></h2>
+   <p class="eyb"><span>09</span>La chiamata</p><h2>Prenota la <em>chiamata.</em></h2>
    <p class="lead">Ci racconti la tua lista, ti spieghiamo come funziona e quanto costa nel tuo caso. Se il percorso non fa per te, te lo diciamo subito.</p>
    <form id="f" class="wiz" novalidate>
     <div class="wbar"><span id="wn">1 di 3</span><i><b id="wb"></b></i></div>
@@ -582,7 +630,7 @@ input,select{border-radius:14px}
 
 <section class="alt stk" id="domande">
  <div class="wrap faq">
-  <h2 class="rv">Le domande <em>di adesso.</em></h2>
+  <p class="eyb"><span>10</span>Le domande</p><h2 class="rv">Le domande <em>di adesso.</em></h2>
   <div class="rv"><details><summary>Quanto costa?</summary><p>Dipende da quante persone siete e da cosa vuoi costruire: in un posto entrano fino a 8 persone, che si dividono la spesa. Te lo diciamo in chiamata, con i numeri davanti.</p></details><details><summary>Devo saper programmare?</summary><p>No. Devi saper spiegare cosa vuoi, come lo spiegheresti a un collega bravo. Il resto lo impari facendo, sulla tua cosa.</p></details><details><summary>Ho già fatto un corso e non mi è servito</summary><p>Un corso ti spiega gli strumenti uno alla volta e poi ti lascia solo. Qui costruisci una cosa tua dall'inizio alla fine, con qualcuno accanto, finché non la sai rifare.</p></details><details><summary>Quanto tempo mi serve?</summary><p>Dipende dalla voce che scegli. Lo stabiliamo insieme in chiamata, con un calendario che sta dentro la tua settimana vera.</p></details><details><summary>E se non ci arrivo?</summary><p>All'inizio fissiamo insieme il traguardo e lo scriviamo. Se non ci arrivi, continuiamo con te finché non ci arrivi.</p></details><details><summary>Online o in sede?</summary><p>Online, affiancato sul tuo progetto, se sei da solo. In sede, nella tua azienda, se siete una squadra.</p></details><details><summary>Chi è Wairen?</summary><p>Un personaggio creato con l'intelligenza artificiale: viso, voce, video e foto. In chiamata e durante il percorso ti affiancano persone vere.</p></details></div>
  </div>
 </section>
@@ -613,7 +661,13 @@ pin();addEventListener('resize',()=>{if(innerWidth!==VW){VW=innerWidth;VH=docume
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv,.ch').forEach(s=>io.observe(s));
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.4});
-document.querySelectorAll('video').forEach(v=>vo.observe(v));
+document.querySelectorAll('.vc video').forEach(v=>vo.observe(v));
+const lb=document.getElementById('lb'),lbv=document.getElementById('lbv'),lbc=document.getElementById('lbc');
+const lbClose=()=>{lb.classList.remove('on');lbv.pause();lbv.removeAttribute('src');lbv.load();document.body.style.overflow=''};
+document.querySelectorAll('.vc').forEach(c=>c.addEventListener('click',()=>{const v=c.querySelector('video'),src=v.querySelector('source').src;const cap=c.parentElement.querySelector('.cap b');
+ lbv.src=src;lbv.poster=v.poster;lbc.textContent=cap?cap.textContent:'';lb.classList.add('on');document.body.style.overflow='hidden';lbv.play().catch(()=>{});}));
+document.getElementById('lbx').addEventListener('click',lbClose);lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});addEventListener('keydown',e=>{if(e.key==='Escape')lbClose()});
+{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}
 const f=document.getElementById('f'),err=document.getElementById('err');
 const wn=document.getElementById('wn'),wb=document.getElementById('wb');
 const go=n=>{document.querySelectorAll('.st').forEach(x=>x.classList.toggle('on',x.dataset.s==n));wn.textContent=n+' di 3';wb.style.width=(n*33.34)+'%';err.textContent='';const t=f.getBoundingClientRect().top;if(t<0||t>innerHeight*.5)f.scrollIntoView({behavior:'smooth',block:'start'});};

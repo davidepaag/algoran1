@@ -407,3 +407,69 @@ old="fix.classList.toggle('on',scrollY>innerHeight*.9&&pr.top>innerHeight&&!cb);
 assert old in s
 s=s.replace(old,"const ic=[...document.querySelectorAll('.ch')].some(c=>{{const r=c.getBoundingClientRect();return r.top<=4&&r.bottom>=innerHeight-4}});\n fix.classList.toggle('on',scrollY>innerHeight*.9&&pr.top>innerHeight&&!cb&&!ic);\n document.getElementById('prog').style.transform='scaleX('+Math.min(1,scrollY/(document.documentElement.scrollHeight-innerHeight))+')';",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 18:08 Davide «vai facciamolo»: capitoli sul computer, passaggi, vetrina, domande, modulo ----
+s=open('/tmp/w3/build7.py').read()
+import re as _re
+_names=[('lavori','I lavori'),('tutto','Cosa costruisci'),('vicino','Da vicino'),('piattaforma','La piattaforma'),('sicurezza','La sicurezza'),('metodo','Il metodo'),('confronto','Il confronto'),('percorso','Il percorso'),('prenota','La chiamata'),('domande','Le domande')]
+for _i,(_id,_nm) in enumerate(_names,1):
+    _a=s.index(f'id="{_id}">');_b=s.index('<h2',_a)
+    s=s[:_b]+f'<p class="eyb"><span>{_i:02d}</span>{_nm}</p>'+s[_b:]
+s=s.replace('<div id="prog" aria-hidden="true"></div>','<div id="prog" aria-hidden="true"></div>\n<div id="lb" role="dialog" aria-modal="true" aria-label="Video"><button id="lbx" type="button" aria-label="Chiudi">×</button><figure><video id="lbv" playsinline loop muted></video><figcaption id="lbc"></figcaption></figure></div>',1)
+s=s.replace("/* domande */","""/* 18:08 */
+.eyb{display:flex;align-items:center;gap:12px;margin:0 0 22px;font:500 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a}
+.eyb span{color:var(--red);font-weight:600}
+.eyb::after{content:'';flex:0 0 56px;height:1px;background:#3a3a3a}
+.alt{border-top-color:transparent!important;border-bottom-color:transparent!important;background:linear-gradient(180deg,var(--bg) 0,var(--g1) 200px,var(--g1) calc(100% - 200px),var(--bg) 100%)!important}
+.vc{cursor:pointer}
+.vc .play{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(10,10,10,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);font:500 13px/1 var(--body);color:#fff}
+.vc .play::before{content:'';width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:4px}
+#lb{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:24px}
+#lb.on{display:flex;animation:lbin .3s ease both}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+#lb figure{margin:0;height:min(86svh,1100px);aspect-ratio:9/16;max-width:100%;position:relative}
+#lb video{width:100%;height:100%;object-fit:cover;border-radius:22px;background:#000;box-shadow:0 40px 120px rgba(0,0,0,.8)}
+#lb figcaption{margin-top:12px;text-align:center;font:500 15px/1.3 var(--body);color:#ddd}
+#lbx{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(20,20,20,.7);color:#fff;font:300 30px/1 var(--body);cursor:pointer;z-index:2}
+#domande details[open] p{animation:fq .45s ease both}
+@keyframes fq{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#prenota{position:relative;overflow:hidden}
+#prenota .form{position:static}
+#prenota .form>.rv:first-child{position:relative;z-index:2}
+#prenota .form>.ph{position:absolute!important;margin:0!important;border:0!important;border-radius:0!important;aspect-ratio:auto!important;z-index:0}
+#prenota .form>.ph img{width:100%;height:100%;object-fit:cover}
+#prenota .form>.ph::after{content:'';position:absolute;inset:0}
+#prenota .wiz{background:rgba(14,14,14,.62)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(255,255,255,.1)!important}
+@media (min-width:900px){
+.ch[data-v=a] .amb{display:none}
+.ch[data-v=a] .fr{inset:0 0 0 38%!important;height:100svh!important;width:auto!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none}
+.ch[data-v=a] .fr img{object-position:50% 22%}
+.ch[data-v=a] .fr::after{display:block!important;background:linear-gradient(90deg,#000 0,rgba(0,0,0,.6) 18%,transparent 45%)!important}
+.ch[data-v=a] .cn{bottom:32px;right:40px}
+.ch[data-v=c] .fr{right:auto!important;left:max(6vw,calc((100vw - 1200px)/2));top:14svh!important;height:72svh!important}
+.ch[data-v=c] .tx{left:auto!important;right:max(6vw,calc((100vw - 1200px)/2))!important;width:min(50vw,660px)!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
+.ch[data-v=c] .tx .disp{font-size:clamp(60px,6.6vw,108px)!important;max-width:11ch}
+#domande .faq{grid-template-columns:1fr!important;gap:40px!important}
+#domande .faq>div{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
+#domande .faq>div details:nth-child(2){border-top:1px solid var(--line)}
+#prenota .form{grid-template-columns:minmax(0,600px) 1fr!important}
+#prenota .form>.ph{top:0;right:0;bottom:0;width:52%}
+#prenota .form>.ph::after{background:linear-gradient(90deg,var(--bg) 0,rgba(0,0,0,.35) 30%,transparent 60%),linear-gradient(0deg,rgba(0,0,0,.5),transparent 30%)}
+}
+@media (max-width:899px){
+#prenota{padding-top:0!important}
+#prenota .form>.ph{display:block!important;top:0;left:0;right:0;height:72svh;width:auto!important;opacity:1!important;transform:none!important}
+#prenota .form>.ph::after{background:linear-gradient(0deg,var(--bg) 0,rgba(0,0,0,.55) 35%,transparent 70%)}
+#prenota .form>.rv:first-child{padding-top:52svh}
+.vc .play{font-size:12px}
+}
+/* domande */""",1)
+s=s.replace('<div class="vc">','<div class="vc"><span class="play">Guarda</span>')
+s=s.replace("document.querySelectorAll('video').forEach(v=>vo.observe(v));","""document.querySelectorAll('.vc video').forEach(v=>vo.observe(v));
+const lb=document.getElementById('lb'),lbv=document.getElementById('lbv'),lbc=document.getElementById('lbc');
+const lbClose=()=>{{lb.classList.remove('on');lbv.pause();lbv.removeAttribute('src');lbv.load();document.body.style.overflow=''}};
+document.querySelectorAll('.vc').forEach(c=>c.addEventListener('click',()=>{{const v=c.querySelector('video'),src=v.querySelector('source').src;const cap=c.parentElement.querySelector('.cap b');
+ lbv.src=src;lbv.poster=v.poster;lbc.textContent=cap?cap.textContent:'';lb.classList.add('on');document.body.style.overflow='hidden';lbv.play().catch(()=>{{}});}}));
+document.getElementById('lbx').addEventListener('click',lbClose);lb.addEventListener('click',e=>{{if(e.target===lb)lbClose()}});addEventListener('keydown',e=>{{if(e.key==='Escape')lbClose()}});
+{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}""",1)
+open('/tmp/w3/build7.py','w').write(s)
