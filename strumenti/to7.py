@@ -1141,3 +1141,17 @@ s=open('/tmp/w3/build7.py').read()
 s=s.replace("cx.drawImage(g,(W-w)*(dk?.7:.5),(H-h)*.3-(dk?0:H*.15),w,h)","const nv=document.getElementById('nav'),nb=nv?nv.getBoundingClientRect().bottom:70,R=W/cv.clientWidth;cx.drawImage(g,(W-w)*(dk?.7:.5),dk?(H-h)*.3:Math.min(0,(nb+16)*R-h*.17),w,h)",1)
 s=s.replace("const sz=()=>{{const r=Math.min(devicePixelRatio||1,2);","const sz=()=>{{const r=Math.min(devicePixelRatio||1,3);",1)
 open('/tmp/w3/build7.py','w').write(s)
+# ---- 23:40 apertura più fluida: inerzia + dissolvenza tra fotogrammi ----
+s=open('/tmp/w3/build7.py').read()
+_o="const dr=()=>{{const i=near(want);if(i<0||i===cur)return;cur=i;const g=im[i],W=cv.width,H=cv.height,k=Math.max(W/g.width,H/g.height),w=g.width*k,h=g.height*k;const nv=document.getElementById('nav'),nb=nv?nv.getBoundingClientRect().bottom:70,R=W/cv.clientWidth;cx.drawImage(g,(W-w)*(dk?.7:.5),dk?(H-h)*.3:Math.min(0,(nb+16)*R-h*.17),w,h)}};"
+assert _o in s
+_n="""let pos=-1,raf=0,last='';
+const put=(g,a)=>{{const W=cv.width,H=cv.height,k=Math.max(W/g.width,H/g.height),w=g.width*k,h=g.height*k;const nv=document.getElementById('nav'),nb=nv?nv.getBoundingClientRect().bottom:70,R=W/cv.clientWidth;cx.globalAlpha=a;cx.drawImage(g,(W-w)*(dk?.7:.5),dk?(H-h)*.3:Math.min(0,(nb+16)*R-h*.17),w,h);cx.globalAlpha=1}};
+const paint=()=>{{const a=Math.floor(pos),b=Math.min(N-1,a+1),f=pos-a;let i=near(a);if(i<0)return;const j=(ok[b]&&b!==i&&i===a)?b:-1;const key=i+':'+(j<0?0:Math.round(f*20));if(key===last)return;last=key;put(im[i],1);if(j>=0&&f>.05)put(im[j],f)}};
+const tick=()=>{{raf=0;if(pos<0)pos=want;pos+=(want-pos)*.16;if(Math.abs(want-pos)<.02)pos=want;paint();if(pos!==want)raf=requestAnimationFrame(tick)}};
+const dr=()=>{{if(cur===-1){{last='';cur=0}}if(!raf)raf=requestAnimationFrame(tick)}};"""
+s=s.replace(_o,_n,1)
+s=s.replace("want=Math.round(p*(N-1));","want=p*(N-1);",1)
+s=s.replace("const near=i=>{{if(ok[i])return i;","const near=i=>{{i=Math.round(i);if(ok[i])return i;",1)
+s=s.replace("g.onload=()=>{{ok[i]=1;dr()}}","g.onload=()=>{{ok[i]=1;last='';dr()}}",1)
+open('/tmp/w3/build7.py','w').write(s)
