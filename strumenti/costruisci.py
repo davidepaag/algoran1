@@ -62,10 +62,26 @@ input,select{border-radius:14px}
 .hero .card2{position:absolute;inset:12px;border-radius:32px;overflow:hidden}
 .hero::after{inset:12px;border-radius:32px}
 @media (min-width:900px){.ch .fr{border-radius:28px}}
-@media (max-width:899px){.nav{top:8px;left:8px;right:8px}.nav .wrap{height:56px;padding:0 8px 0 18px}
- .hero{padding:8px 8px 48px} .hero .card2{position:relative;inset:auto;border-radius:28px} .hero::after{display:none}
- .hero .shade{position:absolute;left:8px;right:8px;top:8px;height:64svh;min-height:420px;border-radius:28px;background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 30%);z-index:1}
- .hero .wrap{padding:0 8px}}
+@media (max-width:899px){
+ .nav{top:10px;left:10px;right:10px} .nav .wrap{height:48px;padding:0 6px 0 16px} .logo{font-size:19px}
+ .hero{padding:0 0 40px}
+ .hero .card2{position:relative;inset:auto;margin:0;border-radius:0 0 28px 28px;height:66svh;min-height:440px}
+ .hero picture{height:100%;min-height:0} .hero picture img{object-position:50% 18%}
+ .hero .shade{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(7,7,7,.85),rgba(7,7,7,0));z-index:1;pointer-events:none}
+ .hero::after{display:none}
+ .hero .wrap{margin-top:-96px;position:relative;z-index:2}
+ h1{font-size:46px} h2{font-size:38px}
+ .lead{font-size:17px;line-height:26px}
+ .go{gap:16px}
+ .btn{min-height:54px}
+ .ch .fr{inset:auto 0 0 0;height:56svh} .ch .fr img{object-position:50% 42%}
+ .ch .fr::after{background:linear-gradient(180deg,#000 0,rgba(0,0,0,0) 28%)!important}
+ .ch .amb{display:none}
+ .ch .tx{top:84px!important;bottom:auto!important;transform:none!important}
+ .ch[data-p=c] .tx{top:50%!important;transform:translateY(-50%)!important}
+ .tx .disp{font-size:34px} .tx p:not(.disp){margin-top:14px;font-size:16px;line-height:24px} .tx .sign{font-size:22px!important}
+ .ch[data-p=c] .tx .disp{font-size:40px}
+}
 /* scorrimento a strati: ogni sezione si ferma e la successiva ci scivola sopra */
 .stk{position:sticky;z-index:1;background:var(--bg);box-shadow:0 -32px 64px rgba(0,0,0,.55)}
 .ch.card{background:var(--bg)}
@@ -312,7 +328,7 @@ html = f'''<!DOCTYPE html>
 </div></nav>
 
 <header class="hero stk" id="top">
- <div class="card2"><picture><source media="(min-width:900px)" srcset="img/w02.webp"><img src="img/w01.webp" alt="Wairen alla scrivania di notte, sotto una lampada, con una lista scritta a mano" fetchpriority="high"></picture></div><div class="shade"></div>
+ <div class="card2"><picture><source media="(min-width:900px)" srcset="img/w02.webp"><img src="img/w01.webp" alt="Wairen alla scrivania di notte, sotto una lampada, con una lista scritta a mano" fetchpriority="high"></picture><div class="shade"></div></div>
  <div class="wrap">
   <h1>La lista che rimandi, <em>costruiscila.</em></h1>
   <p class="lead">Impari a usare l'intelligenza artificiale sul tuo progetto vero, finché non lo sai rifare da solo.</p>
