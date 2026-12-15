@@ -41,3 +41,5 @@ pl2 5f3e664b calendario
 pl3 f9540b4c concorrenti
 pl4 12a16e2e video
 pl5 95ee72ff assistente
+# 15/12 piattaforma ridisegnata da screenshot veri (sfocati), nano_banana_3 2k, 4,5 cr
+pl1 c6a715e0 panoramica · pl2 4c5b6160 calendario · pl3 1b66e24e campagne · pl4 c9bee432 montaggio · pl5 881961a1 numeri · pl6 55d46059 assistente

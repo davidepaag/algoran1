@@ -242,30 +242,32 @@ open('/tmp/w3/build7.py','w').write(s)
 
 # ---- sezione piattaforma ricreata con Higgsfield ----
 PL=_j.load(open('/tmp/w3/ind/plat.json'))
-_big=PL[0]
-_bt=''.join(f'<article class="pt rv"><figure class="pimg pq"><img src="img/{x["img"]}.webp" alt="{x["t"]}" loading="lazy" width="900" height="1125"></figure><h3>{x["t"]}</h3><p>{x["d"]}</p></article>' for x in PL[1:])
+def _pt(x,c=''): return f'<article class="pt rv {c}"><figure class="pimg"><img src="img/{x["img"]}.webp" alt="{x["t"]}" loading="lazy" width="{x["w"]}" height="{x["h"]}"></figure><h3>{x["t"]}</h3><p>{x["d"]}</p></article>'
 psec=f'''<section class="stk" id="piattaforma">
  <div class="wrap">
   <div class="head rv">
    <h2>Ci siamo costruiti una piattaforma. <em>Con l'IA.</em></h2>
-   <p class="mu">Non l'abbiamo comprata: l'abbiamo costruita noi, con lo stesso metodo che impari. Ogni giorno prepara i contenuti, studia i concorrenti, monta i video e risponde alle domande.</p>
+   <p class="mu">Non l'abbiamo comprata: l'abbiamo costruita noi, con lo stesso metodo che impari. Ogni giorno prepara i contenuti, monta i video, legge i numeri e risponde alle domande.</p>
   </div>
-  <figure class="pimg pbig rv vs"><img src="img/{_big["img"]}.webp" alt="{_big["t"]}" loading="lazy" width="1600" height="900">{''.join(_pin(p) for p in _big["pins"])}</figure>
-  <div class="ptiles">{_bt}</div>
-  <p class="pnote">Le immagini della piattaforma sono ricostruite con l'IA.</p>
+  <div class="ptop">{_pt(PL[0],'pmain')}{_pt(PL[1],'pside')}</div>
+  <div class="ptiles">{''.join(_pt(x) for x in PL[2:])}</div>
+  <p class="pnote">Schermate ridisegnate con l'IA partendo da quelle vere della piattaforma.</p>
  </div>
 </section>
 '''
 s=open('/tmp/w3/build7.py').read()
 a=s.index('<section class="alt stk" id="sicurezza">')
-pass  # piattaforma tolta (Davide 16:32: sembra finta)
-s=s.replace("/* scorrimento a strati",""".pbig{aspect-ratio:16/9;margin-top:56px}
-.ptiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
-.pt .pq{aspect-ratio:4/5}
+s=s[:a]+psec+s[a:]
+s=s.replace("/* scorrimento a strati",""".ptop{display:grid;grid-template-columns:1.85fr 1fr;gap:16px;margin-top:56px;align-items:start}
+.ptiles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.pt .pimg{aspect-ratio:auto!important;height:auto!important;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0a0a0a}
+.pt .pimg img{display:block;width:100%;height:auto!important;position:static!important;object-fit:contain}
 .pt h3{margin-top:16px;font:600 20px/1.15 var(--disp);letter-spacing:-.03em}
-.pt p{margin-top:6px;font-size:15px;line-height:22px;color:var(--mu)}
-.pnote{margin-top:24px;font-size:12px;color:var(--mu)}
-@media (max-width:899px){.pbig{margin-top:36px;border-radius:18px}.ptiles{grid-template-columns:repeat(4,78%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:calc(var(--side)*-1);padding-right:var(--side);gap:12px}.ptiles::-webkit-scrollbar{display:none}.pt{scroll-snap-align:start}.pt h3{font-size:18px}.pt p{font-size:14px;line-height:20px}}
+.pt p{margin-top:6px;font-size:15px;line-height:22px;color:var(--mu);max-width:46ch}
+.pnote{margin-top:28px;font-size:12px;color:var(--mu)}
+@media (max-width:899px){.ptop{grid-template-columns:1fr;gap:36px;margin-top:36px}.pside{width:78%}
+ .ptiles{grid-template-columns:repeat(4,86%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:calc(var(--side)*-1);padding-right:var(--side);gap:12px;margin-top:36px}
+ .ptiles::-webkit-scrollbar{display:none}.pt{scroll-snap-align:start}.pt h3{font-size:18px}.pt p{font-size:14px;line-height:20px}.pt .pimg{border-radius:14px}}
 /* scorrimento a strati""",1)
 
 
