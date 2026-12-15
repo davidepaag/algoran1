@@ -37,20 +37,21 @@ input,select{{border-radius:14px}}
 .btn{{padding:0 30px}}
 
 .chips{{display:flex;gap:8px;flex-wrap:wrap}}
-.chip{{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);font:500 13px/20px var(--body);color:#d4d4d4}}
+.chip{{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));font:500 13px/18px var(--body);color:#ececec;letter-spacing:.01em}}
+.chip::before{{content:'';width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}}
 .hero{{padding:12px}}
 .hero .card2{{position:absolute;inset:12px;border-radius:32px;overflow:hidden}}
 .hero::after{{inset:12px;border-radius:32px}}
 @media (min-width:900px){{.ch .fr{{border-radius:28px}}}}
 @media (max-width:899px){{
  .nav{{top:10px;left:10px;right:10px}} .nav .wrap{{height:48px;padding:0 6px 0 16px}} .logo{{font-size:19px}}
- .hero{{padding:0 0 28px}}
- .hero .card2{{position:relative;inset:auto;margin:72px 10px 0;border-radius:28px;height:42svh;min-height:300px;aspect-ratio:auto}}
+ .hero{{padding:0 0 28px;position:relative!important;top:auto!important}}
+ .hero .card2{{position:relative;inset:auto;margin:72px 10px 0;border-radius:28px;height:49svh;min-height:320px;aspect-ratio:auto}}
  .hero picture{{position:absolute;inset:0;height:100%;min-height:0}} .hero picture img{{object-position:50% 36%}}
  .hero .shade{{display:none}}
  .hero::after{{display:none}}
  .hero .wrap{{margin-top:20px;position:relative;z-index:2}}
- .hero h1{{font-size:38px}} .hero .lead{{margin-top:12px;font-size:16px;line-height:23px}} .hero .go{{margin-top:18px!important}}
+ .hero h1{{font-size:38px}} .hero .chips{{width:100%;justify-content:center;gap:10px}} .hero .lead{{margin-top:12px;font-size:16px;line-height:23px}} .hero .go{{margin-top:18px!important}}
  h1{{font-size:44px}} h2{{font-size:38px}}
  .lead{{font-size:17px;line-height:26px}}
  .go{{gap:16px}}
