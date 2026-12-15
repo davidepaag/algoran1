@@ -1174,3 +1174,8 @@ _j="{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}"
 s=s.replace(_j,_j+"""
 {{const t=document.querySelector('.trl video');if(t){{const dk=matchMedia('(min-width:900px)').matches;t.poster=dk?'img/trl-d.jpg':'img/trl-m.jpg';let set=0;new IntersectionObserver(e=>{{if(e[0].isIntersecting){{if(!set){{t.src=dk?'vid/trailer-d.mp4':'vid/trailer-m.mp4';set=1}}t.play().catch(()=>{{}})}}else t.pause()}},{{threshold:.35}}).observe(t)}}}}""",1)
 open('/tmp/w3/build7.py','w').write(s)
+# ---- 23:56 Davide: trailer bocciato, tolto ----
+s=open('/tmp/w3/build7.py').read()
+import re as _re2
+s=_re2.sub(r'  <figure class="trl rv">.*?</figure>\n','',s,count=1,flags=_re2.S)
+open('/tmp/w3/build7.py','w').write(s)
