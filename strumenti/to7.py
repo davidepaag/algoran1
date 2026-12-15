@@ -1,0 +1,60 @@
+import re,sys
+K=sys.argv[1] if len(sys.argv)>1 else 'A'
+FONTS={'A':('Bricolage Grotesque','bricolage-grotesque',[400,600,700],700,'-.045em','.95'),
+'B':('Inter Tight','inter-tight',[500,600],600,'-.05em','.93'),
+'C':('Syne','syne',[600,700],700,'-.04em','.96'),
+'D':('Unbounded','unbounded',[500,600],600,'-.04em','1.02')}
+fam,slug,ws,W,LS,LH=FONTS[K]
+s=open('/tmp/w3/build6.py').read()
+def R(x,y):
+    global s
+    assert x in s, x[:80]; s=s.replace(x,y)
+a=s.index('@font-face');b=s.index('/* 70%')
+ff=''.join(f"@font-face{{font-family:'{fam}';src:url(font/{slug}-latin-{w}-normal.woff2) format('woff2');font-weight:{w};font-display:swap}}\n" for w in ws)
+ff+=''.join(f"@font-face{{font-family:'Inter Tight';src:url(font/inter-tight-latin-{w}-normal.woff2) format('woff2');font-weight:{w};font-display:swap}}\n" for w in (400,500,600))
+s=s[:a]+ff+s[b:]
+R("--disp:'Instrument Serif',Georgia,'Times New Roman',serif;--body:Geist,system-ui",f"--disp:'{fam}',system-ui,sans-serif;--body:'Inter Tight',system-ui")
+R("h1,h2,.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.015em;line-height:1}",f"h1,h2,.disp{{font-family:var(--disp);font-weight:{W};letter-spacing:{LS};line-height:{LH}}}")
+R("h1{font-size:clamp(60px,8.6vw,136px);line-height:.95}",f"h1{{font-size:{'clamp(44px,5.6vw,92px)' if K=='D' else 'clamp(52px,7.4vw,120px)'};line-height:{LH}}}")
+R("h2{font-size:clamp(46px,5.8vw,92px);line-height:.98;max-width:13ch}",f"h2{{font-size:{'clamp(34px,4.2vw,64px)' if K=='D' else 'clamp(40px,5vw,80px)'};max-width:14ch}}")
+s=re.sub(r"\.sig,h1 em,h2 em,\.disp em,\.tx em\{[^}]*\}",".sig,h1 em,h2 em,.disp em,.tx em{font-style:normal;color:var(--red)}",s)
+s=re.sub(r"font:400 (\d+px/[\d.]+) var\(--disp\);letter-spacing:-\.01em",lambda m:f"font:{W} {m.group(1)} var(--disp);letter-spacing:-.03em",s)
+R(".sign{margin-top:32px;font:italic 400 40px/1.1 var(--disp);color:var(--red)}",f".sign{{margin-top:32px;font:{W} 30px/1.1 var(--disp);letter-spacing:-.03em;color:var(--red)}}")
+R(".logo{font:600 15px/1 var(--body);letter-spacing:.34em;",f".logo{{font:{W} 22px/1 var(--disp);letter-spacing:-.03em;")
+R("font:400 26px/28px var(--disp);letter-spacing:-.01em",f"font:{W} 20px/24px var(--disp);letter-spacing:-.03em")
+# forme morbide: niente quadrato
+css_add=f"""
+/* forme morbide */
+.ph,.vc{{border-radius:22px}}
+.box,.note,#ok{{border-radius:28px}}
+.cmp .r.us{{border-radius:20px;border-left:0;padding-left:24px;padding-right:24px}}
+input,select{{border-radius:14px}}
+.stk:not(.hero),.ch{{border-radius:32px 32px 0 0}}
+.nav{{top:12px;left:12px;right:12px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(16,16,16,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}}
+.nav.on{{background:rgba(16,16,16,.82);border-color:rgba(255,255,255,.1)}}
+.nav .wrap{{height:64px;max-width:none;padding:0 8px 0 24px}}
+.btn::after{{content:"→";display:grid;place-items:center;width:40px;height:40px;margin-right:-22px;border-radius:50%;background:#fff;color:var(--red);font-size:17px;line-height:1}}
+.btn{{padding:0 28px 0 26px}}
+.nav .btn::after{{width:34px;height:34px;margin-right:-14px}}
+.chips{{display:flex;gap:8px;flex-wrap:wrap}}
+.chip{{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);font:500 13px/20px var(--body);color:#d4d4d4}}
+.hero{{padding:12px}}
+.hero .card2{{position:absolute;inset:12px;border-radius:32px;overflow:hidden}}
+.hero::after{{inset:12px;border-radius:32px}}
+@media (min-width:900px){{.ch .fr{{border-radius:28px}}}}
+@media (max-width:899px){{.nav{{top:8px;left:8px;right:8px}}.nav .wrap{{height:56px;padding:0 8px 0 18px}}
+ .hero{{padding:8px 8px 48px}} .hero .card2{{position:relative;inset:auto;border-radius:28px}} .hero::after{{display:none}}
+ .hero .shade{{position:absolute;left:8px;right:8px;top:8px;height:64svh;min-height:420px;border-radius:28px;background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 30%);z-index:1}}
+ .hero .wrap{{padding:0 8px}}}}
+"""
+R("/* scorrimento a strati",css_add+"/* scorrimento a strati")
+# apertura: foto in una carta arrotondata
+R("<picture><source","<div class=\"card2\"><picture><source")
+R("fetchpriority=\"high\"></picture>","fetchpriority=\"high\"></picture></div><div class=\"shade\"></div>")
+R('<div class="go"><a class="btn" href="#prenota">Prenota la chiamata</a><span class="small">4 posti a gennaio · online o in sede</span></div>',
+  '<div class="go"><a class="btn" href="#prenota">Prenota la chiamata</a><div class="chips"><span class="chip">4 posti a gennaio</span><span class="chip">Online o in sede</span></div></div>')
+R('<a class="logo" href="#top">WAIREN<b>.</b></a>\n <ul','<a class="logo" href="#top">wairen<b>.</b></a>\n <ul')
+R('<link rel="preload" href="font/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="font/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>',
+ f'<link rel="preload" href="font/{slug}-latin-{W}-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="font/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>')
+open('/tmp/w3/build7.py','w').write(s)
+print('ok',K)

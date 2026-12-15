@@ -2,14 +2,15 @@ import sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
 
 css = r"""
-@font-face{font-family:'Instrument Serif';src:url(font/instrument-serif-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Instrument Serif';src:url(font/instrument-serif-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:Geist;src:url(font/geist-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Geist;src:url(font/geist-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:Geist;src:url(font/geist-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(font/bricolage-grotesque-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(font/bricolage-grotesque-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(font/bricolage-grotesque-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url(font/inter-tight-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url(font/inter-tight-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url(font/inter-tight-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 /* 70% nero, 20% grafite, 10% rosso Wairen */
 :root{--bg:#070707;--g1:#121212;--g2:#1a1a1a;--line:#262626;--tx:#f4f4f4;--mu:#a6a6a6;--red:#d7141e;--red2:#b30f18;
---disp:'Instrument Serif',Georgia,'Times New Roman',serif;--body:Geist,system-ui,-apple-system,'Segoe UI',sans-serif;
+--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
 --pad:128px;--side:24px;--max:1200px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -42,16 +43,39 @@ section{padding:var(--pad) 0}
  .ch[data-p=c] .tx{width:min(80vw,960px)}
  .ch[data-p=c] .tx .disp{font-size:clamp(56px,7vw,112px);max-width:16ch}
 }
+
+/* forme morbide */
+.ph,.vc{border-radius:22px}
+.box,.note,#ok{border-radius:28px}
+.cmp .r.us{border-radius:20px;border-left:0;padding-left:24px;padding-right:24px}
+input,select{border-radius:14px}
+.stk:not(.hero),.ch{border-radius:32px 32px 0 0}
+.nav{top:12px;left:12px;right:12px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(16,16,16,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav.on{background:rgba(16,16,16,.82);border-color:rgba(255,255,255,.1)}
+.nav .wrap{height:64px;max-width:none;padding:0 8px 0 24px}
+.btn::after{content:"→";display:grid;place-items:center;width:40px;height:40px;margin-right:-22px;border-radius:50%;background:#fff;color:var(--red);font-size:17px;line-height:1}
+.btn{padding:0 28px 0 26px}
+.nav .btn::after{width:34px;height:34px;margin-right:-14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);font:500 13px/20px var(--body);color:#d4d4d4}
+.hero{padding:12px}
+.hero .card2{position:absolute;inset:12px;border-radius:32px;overflow:hidden}
+.hero::after{inset:12px;border-radius:32px}
+@media (min-width:900px){.ch .fr{border-radius:28px}}
+@media (max-width:899px){.nav{top:8px;left:8px;right:8px}.nav .wrap{height:56px;padding:0 8px 0 18px}
+ .hero{padding:8px 8px 48px} .hero .card2{position:relative;inset:auto;border-radius:28px} .hero::after{display:none}
+ .hero .shade{position:absolute;left:8px;right:8px;top:8px;height:64svh;min-height:420px;border-radius:28px;background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 30%);z-index:1}
+ .hero .wrap{padding:0 8px}}
 /* scorrimento a strati: ogni sezione si ferma e la successiva ci scivola sopra */
 .stk{position:sticky;z-index:1;background:var(--bg);box-shadow:0 -32px 64px rgba(0,0,0,.55)}
 .ch.card{background:var(--bg)}
 .alt{background:var(--g1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 /* scala dei titoli: display 104/96, h2 72/72, h3 20/28 */
-h1,h2,.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.015em;line-height:1}
-h1{font-size:clamp(60px,8.6vw,136px);line-height:.95}
-h2{font-size:clamp(46px,5.8vw,92px);line-height:.98;max-width:13ch}
+h1,h2,.disp{font-family:var(--disp);font-weight:700;letter-spacing:-.045em;line-height:.95}
+h1{font-size:clamp(52px,7.4vw,120px);line-height:.95}
+h2{font-size:clamp(40px,5vw,80px);max-width:14ch}
 /* firma: grassetto bianco + corsivo rosso scritto a mano sotto, come nei video */
-.sig,h1 em,h2 em,.disp em,.tx em{font-family:var(--disp);font-style:italic;font-weight:400;color:var(--red);letter-spacing:-.01em}
+.sig,h1 em,h2 em,.disp em,.tx em{font-style:normal;color:var(--red)}
 @keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -10% -20% 0)}}
 h3{font:500 19px/28px var(--body);letter-spacing:-.01em}
 .lead{font-size:20px;line-height:30px;color:#cfcfcf;max-width:600px;margin-top:24px}
@@ -67,7 +91,7 @@ background:var(--red);color:#fff;font:500 15px/24px var(--body);text-decoration:
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .nav.on{background:rgba(7,7,7,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{font:600 15px/1 var(--body);letter-spacing:.34em;text-decoration:none}
+.logo{font:700 22px/1 var(--disp);letter-spacing:-.03em;text-decoration:none}
 .logo b{color:var(--red)}
 .links{display:flex;gap:32px;list-style:none}
 .links a{font:500 15px/24px var(--body);color:#cfcfcf;text-decoration:none}
@@ -91,7 +115,7 @@ background:var(--red);color:#fff;font:500 15px/24px var(--body);text-decoration:
 .copy p+p{margin-top:16px}
 .copy .lead+p{margin-top:24px}
 .copy p{color:#cfcfcf}
-.sign{margin-top:32px;font:italic 400 40px/1.1 var(--disp);color:var(--red)}
+.sign{margin-top:32px;font:700 30px/1.1 var(--disp);letter-spacing:-.03em;color:var(--red)}
 /* tre quadri del problema */
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
 .tri figure .ph{aspect-ratio:4/5}
@@ -106,7 +130,7 @@ background:var(--red);color:#fff;font:500 15px/24px var(--body);text-decoration:
 .vc{position:relative;aspect-ratio:9/16;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:#000}
 .vc video,.vc img{width:100%;height:100%;object-fit:cover}
 .cap{margin-top:16px}
-.cap b{display:block;font:400 26px/28px var(--disp);letter-spacing:-.01em}
+.cap b{display:block;font:700 20px/24px var(--disp);letter-spacing:-.03em}
 .cap span{font-size:13px;line-height:20px;color:var(--mu)}
 .vc .tag{position:absolute;top:12px;left:12px;font:600 11px/16px var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;padding:4px 8px;border-radius:2px}
 .cars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
@@ -118,12 +142,12 @@ background:var(--red);color:#fff;font:500 15px/24px var(--body);text-decoration:
 .note .disp{font-size:clamp(28px,3vw,44px);line-height:1.05}
 .note p{color:#cfcfcf}
 .stats{display:flex;gap:48px;flex-wrap:wrap}
-.stats b{display:block;font:400 48px/1 var(--disp);letter-spacing:-.01em;color:var(--red)}
+.stats b{display:block;font:700 48px/1 var(--disp);letter-spacing:-.03em;color:var(--red)}
 .stats span{font-size:13px;line-height:20px;color:var(--mu)}
 /* metodo */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;counter-reset:s}
 .step .ph{aspect-ratio:3/4}
-.step .n{display:block;margin:24px 0 8px;font:400 40px/1 var(--disp);letter-spacing:-.01em;color:var(--red)}
+.step .n{display:block;margin:24px 0 8px;font:700 40px/1 var(--disp);letter-spacing:-.03em;color:var(--red)}
 .step p{margin-top:8px;font-size:16px;line-height:24px;color:var(--mu)}
 /* confronto */
 .cmp{margin-top:64px;border-top:1px solid var(--line)}
@@ -140,10 +164,10 @@ background:var(--red);color:#fff;font:500 15px/24px var(--body);text-decoration:
 .incl li::before{content:"";position:absolute;left:0;top:30px;width:16px;height:2px;background:var(--red)}
 .box{background:var(--g2);border:1px solid var(--line);border-radius:4px;padding:48px}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.nums b{display:block;font:400 64px/1 var(--disp);letter-spacing:-.01em;color:#fff}
+.nums b{display:block;font:700 64px/1 var(--disp);letter-spacing:-.03em;color:#fff}
 .nums span{display:block;margin-top:8px;font-size:13px;line-height:20px;color:var(--mu)}
 .promise{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
-.promise strong{display:block;font:400 28px/1.15 var(--disp);letter-spacing:-.01em;color:#fff}
+.promise strong{display:block;font:700 28px/1.15 var(--disp);letter-spacing:-.03em;color:#fff}
 .promise p{margin-top:12px;font-size:16px;line-height:24px;color:#cfcfcf}
 .box .small{margin-top:24px}
 .box .btn{margin-top:32px;width:100%}
@@ -165,7 +189,7 @@ input:focus,select:focus{border-color:#fff;outline:none}
 .ck input{width:20px;min-height:20px;height:20px;margin-top:0;accent-color:var(--red);flex:none}
 #err{color:#ff6b6b;font-size:14px;min-height:20px}
 #ok{display:none;margin-top:40px;padding:32px;border:1px solid var(--line);border-left:3px solid var(--red);background:var(--g2);border-radius:4px}
-#ok strong{display:block;font:400 28px/1.1 var(--disp);letter-spacing:-.01em;margin-bottom:12px}
+#ok strong{display:block;font:700 28px/1.1 var(--disp);letter-spacing:-.03em;margin-bottom:12px}
 .form .ph{aspect-ratio:4/5}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
@@ -275,24 +299,24 @@ html = f'''<!DOCTYPE html>
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#070707">
-<link rel="preload" href="font/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="font/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d7141e'/%3E%3Ctext x='16' y='24' font-family='Impact,Arial' font-size='22' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <style>{css}</style>
 </head>
 <body>
 <nav class="nav" id="nav"><div class="wrap">
- <a class="logo" href="#top">WAIREN<b>.</b></a>
+ <a class="logo" href="#top">wairen<b>.</b></a>
  <ul class="links"><li><a href="#lavori">I lavori</a></li><li><a href="#metodo">Il metodo</a></li><li><a href="#percorso">Il percorso</a></li><li><a href="#domande">Domande</a></li></ul>
  <a class="btn" href="#prenota">Prenota la chiamata</a>
 </div></nav>
 
 <header class="hero stk" id="top">
- <picture><source media="(min-width:900px)" srcset="img/w02.webp"><img src="img/w01.webp" alt="Wairen alla scrivania di notte, sotto una lampada, con una lista scritta a mano" fetchpriority="high"></picture>
+ <div class="card2"><picture><source media="(min-width:900px)" srcset="img/w02.webp"><img src="img/w01.webp" alt="Wairen alla scrivania di notte, sotto una lampada, con una lista scritta a mano" fetchpriority="high"></picture></div><div class="shade"></div>
  <div class="wrap">
   <h1>La lista che rimandi, <em>costruiscila.</em></h1>
   <p class="lead">Impari a usare l'intelligenza artificiale sul tuo progetto vero, finché non lo sai rifare da solo.</p>
-  <div class="go"><a class="btn" href="#prenota">Prenota la chiamata</a><span class="small">4 posti a gennaio · online o in sede</span></div>
+  <div class="go"><a class="btn" href="#prenota">Prenota la chiamata</a><div class="chips"><span class="chip">4 posti a gennaio</span><span class="chip">Online o in sede</span></div></div>
  </div>
 </header>
 
