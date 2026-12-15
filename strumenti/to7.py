@@ -46,8 +46,8 @@ input,select{{border-radius:14px}}
 @media (max-width:899px){{
  .nav{{top:10px;left:10px;right:10px}} .nav .wrap{{height:48px;padding:0 6px 0 16px}} .logo{{font-size:19px}}
  .hero{{padding:0 0 28px;position:relative!important;top:auto!important}}
- .hero .card2{{position:relative;inset:auto;margin:72px 10px 0;border-radius:28px;height:49svh;min-height:320px;aspect-ratio:auto}}
- .hero picture{{position:absolute;inset:0;height:100%;min-height:0}} .hero picture img{{object-position:50% 36%}}
+ .hero .card2{{position:relative;inset:auto;margin:72px 10px 0;border-radius:28px;height:44svh;min-height:300px;aspect-ratio:auto}}
+ .hero picture{{position:absolute;inset:0;height:100%;min-height:0}} .hero picture img{{object-position:50% 52%}}
  .hero .shade{{display:none}}
  .hero::after{{display:none}}
  .hero .wrap{{margin-top:20px;position:relative;z-index:2}}
@@ -56,13 +56,13 @@ input,select{{border-radius:14px}}
  .lead{{font-size:17px;line-height:26px}}
  .go{{gap:16px}}
  .btn{{min-height:54px}}
- .ch{{display:flex;flex-direction:column;padding:68px 10px 32px;position:sticky;height:auto!important;min-height:0!important;gap:28px}}
+ .ch{{display:flex;flex-direction:column;padding:68px 10px 84px;position:sticky;height:100svh!important;min-height:0!important;gap:16px}}
  .ch .tx{{position:static!important;transform:none!important;padding:0 6px;left:auto;right:auto}}
- .ch .fr{{position:relative;inset:auto;flex:none;width:100%;height:auto;aspect-ratio:9/16;min-height:0;margin-top:0;border-radius:24px}}
+ .ch .fr{{position:relative;inset:auto;flex:1 1 auto;width:100%;height:auto;aspect-ratio:auto;min-height:0;margin-top:0;border-radius:24px}}
  .ch .fr img{{transform:none!important}}
- .ch .fr img{{object-position:50% 35%}}
+ .ch .fr img{{object-position:50% 68%}} .ch .tx{{flex:none}}
  .ch .fr::after{{display:none}} .ch .amb{{display:none}}
- .ch[data-p=c]{{justify-content:center;min-height:70svh!important}}
+ .ch[data-p=c]{{justify-content:center}}
  .step .ph,.form .ph{{aspect-ratio:9/16}}
  .tx .disp{{font-size:34px}} .tx p:not(.disp){{margin-top:12px;font-size:16px;line-height:24px}} .tx .sign{{font-size:22px!important;margin-top:14px}}
  .ch[data-p=c] .tx .disp{{font-size:40px}}
