@@ -55,9 +55,9 @@ input,select{{border-radius:14px}}
  .go{{gap:16px}}
  .btn{{min-height:54px}}
  .stk{{position:relative!important;top:auto!important}}
- .ch{{display:flex;flex-direction:column;padding:72px 10px 40px;position:relative!important;top:auto!important;height:auto!important;min-height:0!important}}
+ .ch{{display:flex;flex-direction:column;padding:72px 10px 40px;position:relative!important;top:auto!important;height:auto!important;min-height:0!important;gap:28px}}
  .ch .tx{{position:static!important;transform:none!important;padding:0 6px;left:auto;right:auto}}
- .ch .fr{{position:relative;inset:auto;flex:none;width:100%;height:auto;aspect-ratio:9/16;min-height:0;margin-top:20px;border-radius:24px}}
+ .ch .fr{{position:relative;inset:auto;flex:none;width:100%;height:auto;aspect-ratio:9/16;min-height:0;margin-top:0;border-radius:24px}}
  .ch .fr img{{transform:none!important}}
  .ch .fr img{{object-position:50% 35%}}
  .ch .fr::after{{display:none}} .ch .amb{{display:none}}
