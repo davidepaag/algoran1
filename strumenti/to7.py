@@ -1019,3 +1019,45 @@ s=s.replace("/* domande */","""/* misure testo */
 }
 /* domande */""",1)
 open('/tmp/w3/build7.py','w').write(s)
+# ---- 22:35 sfondo che si strappa: bordo di carta strappata tra i capitoli ----
+import random as _r, urllib.parse as _u
+def _torn(seed):
+    r=_r.Random(seed); pts=[]; x=0
+    while x<1000:
+        pts.append((x, r.uniform(5,21) if r.random()<.75 else r.uniform(2,26))); x+=r.uniform(6,22)
+    pts.append((1000,r.uniform(5,21)))
+    top=' '.join(f'L{a:.0f},{b:.1f}' for a,b in pts)
+    mask=f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 30' preserveAspectRatio='none'><path d='M0,30 {top} L1000,30Z'/></svg>"
+    low=' '.join(f'L{a:.0f},{b+r.uniform(2.5,7.5):.1f}' for a,b in reversed(pts))
+    sh=' '.join(f'L{a:.0f},{b+r.uniform(7,12):.1f}' for a,b in reversed(pts))
+    strip=(f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 30' preserveAspectRatio='none'>"
+           f"<path fill='rgba(0,0,0,.45)' d='M{pts[0][0]},{pts[0][1]} {top} {sh}Z'/>"
+           f"<path fill='#ece5d9' d='M{pts[0][0]},{pts[0][1]} {top} {low}Z'/></svg>")
+    q=lambda v:"url(\"data:image/svg+xml,"+_u.quote(v,safe=" =:/,'.()")+"\")"
+    return q(mask),q(strip)
+_css="/* strappo */\n"
+for i in range(3):
+    m,st=_torn(31+i)
+    _css+=f".tr{i}{{--tm:{m};--ts:{st}}}\n"
+_css+="""
+.ch+.ch,.ch+:not(.ch){border-radius:0!important;border-top:0!important;
+ -webkit-mask:var(--tm) left top/100% 30px no-repeat,linear-gradient(#000,#000) left 29px/100% calc(100% - 29px) no-repeat;
+ mask:var(--tm) left top/100% 30px no-repeat,linear-gradient(#000,#000) left 29px/100% calc(100% - 29px) no-repeat}
+.ch+.ch::before,.ch+:not(.ch)::before{content:'';position:absolute;left:0;right:0;top:0;height:30px;z-index:8;pointer-events:none;background:var(--ts) left top/100% 30px no-repeat}
+@media (max-width:899px){.ch+.ch,.ch+:not(.ch){-webkit-mask-size:100% 22px,100% calc(100% - 21px);mask-size:100% 22px,100% calc(100% - 21px);-webkit-mask-position:left top,left 21px;mask-position:left top,left 21px}
+ .ch+.ch::before,.ch+:not(.ch)::before{height:22px;background-size:100% 22px}}
+/* domande */"""
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */",_css,1)
+open('/tmp/w3/build7.py','w').write(s)
+s=open('/tmp/w3/build7.py').read()
+_a="{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}"
+assert _a in s
+s=s.replace(_a,_a+"\ndocument.querySelectorAll('.ch+.ch,.ch+:not(.ch)').forEach((e,i)=>e.classList.add('tr'+(i%3)));",1)
+open('/tmp/w3/build7.py','w').write(s)
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */",""".tr0::before,.tr1::before,.tr2::before{transition:opacity .25s}
+.tst::before{opacity:0}
+/* domande */""",1)
+s=s.replace("e.classList.add('tr'+(i%3)));","e.classList.add('tr'+(i%3)));\n{{const T=[...document.querySelectorAll('.tr0,.tr1,.tr2')];let q=0;addEventListener('scroll',()=>{{if(q)return;q=requestAnimationFrame(()=>{{q=0;const r=T.map(e=>e.getBoundingClientRect().top);T.forEach((e,i)=>e.classList.toggle('tst',r[i]<2))}})}},{{passive:true}})}}",1)
+open('/tmp/w3/build7.py','w').write(s)
