@@ -117,3 +117,50 @@ assert R_old in s
 s=s.replace(R_old,'<p class="lead">Gestionali, app, ricerche, pubblicità, video: impari a costruirli con l\'intelligenza artificiale, e poi li gestisci da solo.</p>')
 s=s.replace('<li><a href="#lavori">I lavori</a></li>','<li><a href="#lavori">I lavori</a></li><li><a href="#tutto">Cosa costruisci</a></li>')
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- sezione "da vicino": foto con indicazioni come nei caroselli ----
+import json as _j
+VIC=_j.load(open('/tmp/w3/ind/pins.json'))
+def _pin(p):
+    x,y,side,txt=p
+    return f'<span class="pin" data-s="{side}" style="left:{x}%;top:{y}%"><i></i><u></u><b>{txt}</b></span>'
+_sl=''
+for k,v in enumerate(VIC):
+    _sl+=f'''<article class="vs rv"><figure class="pimg"><img src="img/{v["img"]}.webp" alt="Wairen: {v["t"]}" loading="lazy" width="900" height="1125">{''.join(_pin(p) for p in v["pins"])}</figure><div class="vt"><span class="n2">{k+1:02d} / {len(VIC):02d}</span><h3>{v["t"]}</h3><p>{v["d"]}</p></div></article>'''
+vsec=f'''<section class="stk" id="vicino">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>Guardale da vicino. <em>Funzionano così.</em></h2>
+   <p class="mu">Quattro cose che puoi costruire, spiegate punto per punto. Scorri.</p>
+  </div>
+  <div class="vrow">{_sl}</div>
+  <div class="varr"><button type="button" aria-label="Indietro" data-d="-1">&larr;</button><button type="button" aria-label="Avanti" data-d="1">&rarr;</button></div>
+ </div>
+</section>
+'''
+s=open('/tmp/w3/build7.py').read()
+a=s.index('<section class="alt stk" id="metodo">')
+s=s[:a]+vsec+s[a:]
+s=s.replace("/* scorrimento a strati",""".vrow{display:grid;grid-auto-flow:column;grid-auto-columns:40%;gap:20px;margin-top:64px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(var(--side)*-1);padding-right:var(--side)}
+.vrow::-webkit-scrollbar{display:none}
+.vs{scroll-snap-align:start}
+.pimg{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#111;border:1px solid var(--line)}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;display:flex;align-items:center;transform:translate(-7px,-50%);opacity:0;transition:opacity .5s ease .4s}
+.pin[data-s=l]{flex-direction:row-reverse;transform:translate(calc(-100% + 7px),-50%)}
+.vs.in .pin{opacity:1}.vs.in .pin:nth-of-type(2){transition-delay:.7s}.vs.in .pin:nth-of-type(3){transition-delay:1s}
+.pin i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff}
+.pin u{flex:none;width:26px;height:2px;background:#fff}
+.pin b{font:600 13px/1.2 var(--body);color:#fff;background:var(--red);padding:7px 11px;border-radius:999px;white-space:nowrap}
+.vt{padding:20px 4px 0}
+.vt .n2{font:600 13px/1 var(--body);color:var(--red);letter-spacing:.04em}
+.vt h3{margin-top:12px;font:600 24px/1.1 var(--disp);letter-spacing:-.03em}
+.vt p{margin-top:8px;font-size:16px;line-height:24px;color:var(--mu);max-width:44ch}
+.varr{display:flex;gap:10px;margin-top:28px}
+.varr button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--g2);color:#fff;font-size:20px;cursor:pointer}
+.varr button:hover{background:var(--red);border-color:var(--red)}
+@media (max-width:899px){.vrow{grid-auto-columns:88%;gap:12px;margin-top:40px}.pin b{font-size:11px;padding:6px 9px}.pin u{width:16px}.pin i{width:11px;height:11px}.vt h3{font-size:21px}.vt p{font-size:15px;line-height:22px}.varr{display:none}}
+/* scorrimento a strati""",1)
+s=s.replace('</body>','''<script>(function(){{var r=document.querySelector('.vrow');if(!r)return;document.querySelectorAll('.varr button').forEach(function(b){{b.addEventListener('click',function(){{var w=r.querySelector('.vs').getBoundingClientRect().width+20;r.scrollBy({{left:w*+b.dataset.d,behavior:'smooth'}})}})}})}})();</script>
+</body>''',1)
+open('/tmp/w3/build7.py','w').write(s)

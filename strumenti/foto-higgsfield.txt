@@ -21,3 +21,6 @@ t5 ca09b654 siti
 t6 c6921409 video
 t7 58a57b3c social
 t8 a0ed355a collegato
+
+v2 4029948a-b36d-4b32-a0f8-3b13cee1d74a app in mano (indicazioni)
+v4 6ff41b3f-5b62-4be3-a909-913cb80be1c4 ricerche sul tavolo (indicazioni)
