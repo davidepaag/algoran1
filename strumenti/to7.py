@@ -61,7 +61,7 @@ input,select{{border-radius:14px}}
  .ch .tx{{position:static!important;transform:none!important;padding:0 6px;left:auto;right:auto}}
  .ch .fr{{position:relative;inset:auto;flex:1 1 auto;width:100%;height:auto;aspect-ratio:auto;min-height:0;margin-top:0;border-radius:24px}}
  .ch .fr img{{transform:none!important}}
- .ch .fr img{{object-position:50% 68%}} .ch .fr img[src*=w12],.ch .fr img[src*=w13],.ch .fr img[src*=w16]{{object-position:50% 25%}} .ch .tx{{flex:none}}
+ .ch .fr img{{object-position:50% 20%}} .ch .fr img[src*=w04],.ch .fr img[src*=w12]{{object-position:50% 26%}} .ch .fr img[src*=w05]{{object-position:50% 45%}} .ch .tx{{flex:none}}
  .ch .fr::after{{display:none}} .ch .amb{{display:none}}
  .ch[data-p=c]{{justify-content:center}}
  .step .ph,.form .ph{{aspect-ratio:9/16}}
