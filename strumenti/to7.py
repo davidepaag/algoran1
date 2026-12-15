@@ -712,3 +712,25 @@ s=open('/tmp/w3/build7.py').read()
 s=s.replace("const ic=[...document.querySelectorAll('.ch')].some(c=>{{const r=c.getBoundingClientRect();return r.top<=4&&r.bottom>=innerHeight-4}});","const __c=document.elementFromPoint(innerWidth/2,innerHeight/2);const ic=!!(__c&&__c.closest('.ch'));",1)
 s=s.replace("const cb=[...document.querySelectorAll('.ch .btn')].some(b=>{{const r=b.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}});","const cb=[...document.querySelectorAll('.ch .btn')].some(b=>{{const r=b.getBoundingClientRect();if(!(r.top<innerHeight&&r.bottom>0))return false;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!e&&b.contains(e)}});",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 20:50 vetrina: cartone animato (episodio 1) e 6 caroselli nuovi ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("""    ('telefonata', "La telefonata che vende", "Cortometraggio · 91 s", "Wairen al telefono in un ufficio anni Ottanta, i colleghi lo guardano"),
+]""","""    ('telefonata', "La telefonata che vende", "Cortometraggio · 91 s", "Wairen al telefono in un ufficio anni Ottanta, i colleghi lo guardano"),
+    ('cartone', "Il colloquio", "Serie a cartoni · episodio 1 · 46 s", "Wairen a cartone animato in un ufficio di vetro, il capo e i colleghi lo guardano stupiti"),
+]""",1)
+s=s.replace("""    ('c4', "Notizia: l'IA regalata a 400 persone", "Wairen in un'aula piena di pacchi regalo, titolo Hanno regalato l'IA a 400 persone"),
+]""","""    ('c4', "Notizia: l'IA regalata a 400 persone", "Wairen in un'aula piena di pacchi regalo, titolo Hanno regalato l'IA a 400 persone"),
+    ('c10', "Tutorial: prima le foto, poi il video", "Wairen seduto su una sedia da regista, titolo 13 foto uguale 1 clip"),
+    ('c5', "Tutorial: da foto a cartone animato", "Wairen vero accanto alla sua versione a cartone animato"),
+    ('c6', "Tutorial: cambiagli posto in una frase", "Wairen su un tetto mentre lo sfondo si strappa e appare un teatro"),
+    ('c7', "Trucco: insegnalo una volta", "Wairen con un quaderno rosso in mano, titolo Insegnalo una volta"),
+    ('c8', "Notizia: la tua IA ha un'email", "Wairen con una lettera rossa davanti alle cassette della posta"),
+    ('c9', "Trucco: la logica inversa", "Wairen seduto con un microfono rosso, titolo Logica inversa"),
+]""",1)
+s=s.replace("5 video · scorri","6 video · scorri",1).replace("4 caroselli · scorri","10 caroselli · scorri",1)
+s=s.replace("#lavori .cars{grid-template-columns:repeat(4,70%)","#lavori .cars{grid-template-columns:repeat(10,70%)",1)
+s=s.replace(".reel{display:grid;grid-template-columns:repeat(5,1fr)",".reel{display:grid;grid-template-columns:repeat(6,1fr)",1)
+s=s.replace(" .reel{grid-template-columns:repeat(5,64%)"," .reel{grid-template-columns:repeat(6,64%)",1)
+s=s.replace(".cars{display:grid;grid-template-columns:repeat(4,1fr)",".cars{display:grid;grid-template-columns:repeat(5,1fr)",1)
+open('/tmp/w3/build7.py','w').write(s)
