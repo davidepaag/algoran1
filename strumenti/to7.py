@@ -833,3 +833,127 @@ open('/tmp/w3/build7.py','w').write(s)
 s=open('/tmp/w3/build7.py').read()
 s=s.replace('loading="lazy"','loading="lazy" decoding="async"')
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 21:40 pacchetto serie TV: caroselli sfogliabili, barra «Prossimo», titoli di coda, striscia, rosso scuro ----
+s=open('/tmp/w3/build7.py').read()
+L=s.split('\n')
+def find(pre):
+    for i,l in enumerate(L):
+        if pre in l: return i
+    raise SystemExit('manca '+pre)
+k=find("const __LS=[...document.querySelectorAll('.ch,.stk')];")
+L[k]=L[k].replace("const __LS=","const __NT=[...document.querySelectorAll('section[id]')].filter(x=>x.querySelector('.eyb'));const __LS=",1).replace("window.__LY=__LS.map(","window.__NXT=__NT.map(x=>x.getBoundingClientRect().top);window.__LY=__LS.map(",1)
+w=find("const W=window.__LY;if(W)")
+L[w]=L[w]+" if(window.__nxu)window.__nxu(window.__NXT);"
+s='\n'.join(L)
+# striscia che scorre
+MQW=['Video','App','Gestionali','Siti','Caroselli','Pubblicità','Ricerche','Foto']
+mq='<div class="mq" aria-hidden="true"><div class="mqi">'+''.join(f'<span>{w}</span><i></i>' for w in MQW*4)+'</div></div>'
+s=s.replace('<section class="alt stk" id="tutto">','<section class="alt stk" id="tutto">\n '+mq,1)
+s=s.replace('<section class="alt stk" id="metodo">','<section class="alt stk" id="metodo">\n '+mq,1)
+# titoli di coda
+coda=('<section id="coda" aria-label="Titoli di coda"><div class="cr">'
+ '<p class="crt">wairen<span>.</span></p><dl>'
+ +''.join(f'<div style="--d:{i*0.22+0.3:.2f}s"><dt>{a}</dt><dd>{b}</dd></div>' for i,(a,b) in enumerate([('Regia','Wairen'),('Voce','Wairen'),('Montaggio','Wairen'),('Foto e caroselli','Wairen'),('Questo sito','Wairen'),('Costruito con',"l'intelligenza artificiale")]))
+ +'</dl><p class="crf" style="--d:1.8s">Il prossimo episodio <em>lo costruisci tu.</em></p>'
+ '<p class="crb" style="--d:2.1s"><a class="btn" href="#prenota">Prenota la chiamata</a></p></div></section>\n')
+s=s.replace('<footer',coda+'<footer',1)
+s=s.replace("/* domande */","""/* serie TV */
+.cars figure{cursor:pointer}
+.cars figure .ph{position:relative}
+.cars figure .ph::after{content:'Sfoglia';position:absolute;left:12px;bottom:12px;padding:7px 14px 7px 30px;border-radius:999px;background:rgba(8,8,8,.82);border:1px solid rgba(255,255,255,.18);color:#fff;font:600 12px/1 var(--body);letter-spacing:.04em}
+.cars figure .ph::before{content:'';position:absolute;left:24px;bottom:22.5px;z-index:1;width:0;height:0;border-left:7px solid var(--red);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.cars figure .ph img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.cars figure:hover .ph img{transform:scale(1.04)}}
+#cv{position:fixed;inset:0;z-index:90;background:#050505;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+#cv.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+#cv .cvh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 18px) 24px 12px}
+#cv .cvh small{display:block;color:var(--red);font:600 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase}
+#cv .cvh b{display:block;color:#fff;font:600 clamp(18px,2.2vw,26px)/1.15 var(--disp);margin-top:6px;letter-spacing:-.01em}
+#cv .cvx{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+#cv .cvw{position:relative;flex:1;min-height:0;display:flex}
+#cv .cvt{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+#cv .cvt::-webkit-scrollbar{display:none}
+#cv .cvs{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:6px 16px;min-height:0}
+#cv .cvs img,#cv .cvs video{display:block;max-width:100%;max-height:100%;width:auto;height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:14px;background:#111;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#cv .cvs video{height:100%}
+#cv .cvp,#cv .cvn{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,10,.85);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+#cv .cvp{left:24px}#cv .cvn{right:24px}
+#cv .cvp[disabled],#cv .cvn[disabled]{opacity:.25;cursor:default}
+#cv .cvf{display:flex;align-items:center;gap:18px;padding:12px 24px calc(env(safe-area-inset-bottom,0px) + 18px)}
+#cv .cvc{flex:none;color:#fff;font:600 13px/1 var(--body);letter-spacing:.08em;min-width:48px}
+#cv .cvr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}
+#cv .cvr::-webkit-scrollbar{display:none}
+#cv .cvr button{flex:none;width:52px;aspect-ratio:4/5;padding:0;border:0;border-radius:6px;overflow:hidden;background:#111;opacity:.45;cursor:pointer;outline:2px solid transparent;outline-offset:1px;transition:opacity .25s,outline-color .25s}
+#cv .cvr button img{width:100%;height:100%;object-fit:cover;display:block}
+#cv .cvr button.on{opacity:1;outline-color:var(--red)}
+@media (max-width:899px){#cv .cvp,#cv .cvn{display:none}#cv .cvh{padding-left:18px;padding-right:14px}#cv .cvs{padding:4px 12px}#cv .cvf{padding-left:18px;padding-right:18px}#cv .cvr button{width:40px}}
+#nx{position:fixed;left:24px;bottom:24px;z-index:52;display:flex;align-items:center;gap:12px;padding:12px 18px 14px 14px;border-radius:14px;background:rgba(10,10,10,.92);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;overflow:hidden;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s ease,transform .35s ease;min-width:220px}
+#nx.on{opacity:1;transform:none;pointer-events:auto}
+#nx::before{content:'';flex:none;width:30px;height:30px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 2l5 3-5 3z' fill='%23fff'/%3E%3C/svg%3E") 55% 50%/12px no-repeat}
+#nx small{display:block;color:#9a9a9a;font:600 10.5px/1 var(--body);letter-spacing:.18em;text-transform:uppercase}
+#nx b{display:block;font:600 16px/1.2 var(--disp);margin-top:5px}
+#nx i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+@media (max-width:899px){
+ #nx{left:50%;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translate(-50%,-8px);min-width:0;padding:8px 14px 9px 9px;gap:8px;border-radius:999px}
+ #nx.on{transform:translate(-50%,0)}
+ #nx::before{width:20px;height:20px;background-size:9px}
+ #nx span{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+ #nx small{font-size:9.5px}#nx b{font-size:13px;margin:0}
+ body.mopen #nx,body.cvopen #nx{opacity:0;pointer-events:none}
+}
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin:0 0 clamp(56px,8vw,96px)}
+.mqi{display:flex;align-items:center;gap:28px;width:max-content;animation:mqm 48s linear infinite!important}
+.mq span{font:600 clamp(24px,3.4vw,46px)/1 var(--disp);letter-spacing:-.02em;text-transform:uppercase;color:#f4f4f4;white-space:nowrap}
+.mq span:nth-of-type(even){color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.4)}
+.mq i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--red)}
+@keyframes mqm{to{transform:translateX(-50%)}}
+#coda{position:relative;z-index:2;background:#050505;padding:20vh 24px 18vh;text-align:center;overflow:hidden;border-top:1px solid var(--line)}
+#coda .cr{max-width:620px;margin:0 auto}
+#coda .cr>*,#coda dl>div{opacity:0;transform:translateY(70px);transition:opacity 1.2s ease var(--d,0s),transform 1.8s cubic-bezier(.16,.8,.2,1) var(--d,0s)!important}
+#coda.on .cr>*,#coda.on dl>div{opacity:1;transform:none}
+#coda .crt{font:600 clamp(44px,7vw,88px)/1 var(--disp);letter-spacing:-.04em;color:#fff;margin:0 0 56px}
+#coda .crt span{color:var(--red)}
+#coda dl{margin:0 0 64px;opacity:1!important;transform:none!important}
+#coda dl>div{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:11px 0}
+#coda dt{text-align:right;color:#8c8c8c;font:600 11.5px/1.9 var(--body);letter-spacing:.2em;text-transform:uppercase}
+#coda dd{text-align:left;margin:0;color:#fff;font:500 clamp(17px,1.8vw,22px)/1.3 var(--disp)}
+#coda .crf{font:400 clamp(30px,4.6vw,56px)/1.05 var(--disp);letter-spacing:-.03em;color:#fff;margin:0 0 36px}
+#coda .crf em{font-style:normal;color:var(--red)}
+#percorso.alt,#prenota{background:linear-gradient(180deg,#070707 0,#1a0405 220px,#1a0405 calc(100% - 220px),#070707 100%)!important}
+#percorso.alt::before,#prenota::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 80% 30%,rgba(215,20,30,.16),transparent 70%)}
+#percorso{position:relative}
+#percorso>.wrap,#prenota>.wrap{position:relative;z-index:1}
+#prenota{--bg:#1a0405}
+#percorso .box,#prenota .wiz{border-color:rgba(215,20,30,.35)!important}
+/* domande */""",1)
+s=s.replace("{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}","""{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}
+{{const CS=__JSON__;const K=['c1','c2','c3','c4','c10','c5','c6','c7','c8','c9'];
+ const cv=document.createElement('div');cv.id='cv';cv.setAttribute('role','dialog');cv.setAttribute('aria-modal','true');cv.setAttribute('aria-label','Carosello');
+ cv.innerHTML='<div class="cvh"><div><small>Carosello</small><b></b></div><button class="cvx" type="button" aria-label="Chiudi">\\u00d7</button></div><div class="cvw"><div class="cvt"></div><button class="cvp" type="button" aria-label="Slide precedente">\\u2039</button><button class="cvn" type="button" aria-label="Slide successiva">\\u203a</button></div><div class="cvf"><span class="cvc"></span><div class="cvr"></div></div>';
+ document.body.appendChild(cv);
+ const T=cv.querySelector('.cvt'),R=cv.querySelector('.cvr'),C=cv.querySelector('.cvc'),P=cv.querySelector('.cvp'),N=cv.querySelector('.cvn');let n=0,cur=-1,last=null;
+ const go=i=>{{i=Math.max(0,Math.min(n-1,i));T.scrollTo({{left:i*T.clientWidth,behavior:'smooth'}})}};
+ const mark=()=>{{const i=Math.round(T.scrollLeft/Math.max(1,T.clientWidth));if(i===cur)return;cur=i;C.textContent=(i+1)+' / '+n;P.disabled=i<=0;N.disabled=i>=n-1;
+  [...R.children].forEach((b,j)=>{{b.classList.toggle('on',j===i);if(j===i)b.scrollIntoView({{block:'nearest',inline:'nearest'}})}});
+  [...T.children].forEach((x,j)=>{{const v=x.querySelector('video');if(v){{if(j===i){{v.play().catch(()=>{{}})}}else v.pause()}}}})}};
+ let q=0;T.addEventListener('scroll',()=>{{if(!q){{q=1;requestAnimationFrame(()=>{{q=0;mark()}})}}}},{{passive:true}});
+ const open=(k,title,from)=>{{const L=CS[k];if(!L)return;last=from;n=L.length;cur=-1;cv.querySelector('.cvh b').textContent=title;
+  T.innerHTML=L.map(([x,t])=>'<div class="cvs">'+(t==='v'?'<video muted loop playsinline preload="metadata" poster="car/'+k+'/'+x+'.webp" src="car/'+k+'/'+x+'.mp4"></video>':'<img src="car/'+k+'/'+x+'.webp" width="720" height="900" alt="Slide '+x+' di '+n+'"'+(x>2?' loading="lazy"':'')+'>')+'</div>').join('');
+  R.innerHTML=L.map(([x],j)=>'<button type="button" aria-label="Vai alla slide '+(j+1)+'"><img src="car/'+k+'/'+x+'.webp" alt="" loading="lazy"></button>').join('');
+  [...R.children].forEach((b,j)=>b.addEventListener('click',()=>go(j)));
+  T.scrollLeft=0;cv.classList.add('on');document.body.classList.add('cvopen');document.body.style.overflow='hidden';requestAnimationFrame(mark);setTimeout(()=>cv.querySelector('.cvx').focus({{preventScroll:true}}),50)}};
+ const close=()=>{{if(!cv.classList.contains('on'))return;cv.classList.remove('on');document.body.classList.remove('cvopen');document.body.style.overflow='';T.querySelectorAll('video').forEach(v=>v.pause());setTimeout(()=>{{if(!cv.classList.contains('on')){{T.innerHTML='';R.innerHTML=''}}}},400);if(last)last.focus({{preventScroll:true}})}};
+ cv.querySelector('.cvx').addEventListener('click',close);P.addEventListener('click',()=>go(cur-1));N.addEventListener('click',()=>go(cur+1));
+ addEventListener('keydown',e=>{{if(!cv.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight'){{e.preventDefault();go(cur+1)}}else if(e.key==='ArrowLeft'){{e.preventDefault();go(cur-1)}}}});
+ addEventListener('resize',()=>{{if(cv.classList.contains('on'))T.scrollLeft=cur*T.clientWidth}});
+ document.querySelectorAll('#lavori .cars figure').forEach((f,i)=>{{f.tabIndex=0;f.setAttribute('role','button');const t=(f.querySelector('figcaption')||{{}}).textContent||'Carosello';f.setAttribute('aria-label','Sfoglia il carosello: '+t);
+  f.addEventListener('click',()=>open(K[i],t,f));f.addEventListener('keydown',e=>{{if(e.key==='Enter'||e.key===' '){{e.preventDefault();open(K[i],t,f)}}}})}});}}
+{{const nx=document.createElement('a');nx.id='nx';nx.innerHTML='<span><small>Prossimo</small><b></b></span><i></i>';document.body.appendChild(nx);
+ const ts=[...document.querySelectorAll('section[id]')].filter(x=>x.querySelector('.eyb'));const lab=ts.map(x=>x.querySelector('.eyb').textContent.trim());let sh=-2,lp='';
+ window.__nxu=T=>{{if(!T)return;const vh=innerHeight;let j=-1;if(scrollY>vh*.8){{for(let i=0;i<T.length;i++){{if(T[i]>vh*.35&&T[i]<=vh*1.15){{j=i;break}}}}}}
+  if(j!==sh){{sh=j;if(j<0)nx.classList.remove('on');else{{nx.querySelector('b').textContent=lab[j];nx.href='#'+ts[j].id;nx.classList.add('on')}}}}
+  if(j>=0){{const p=Math.min(1,Math.max(0,1-(T[j]-vh*.35)/(vh*.8))).toFixed(2);if(p!==lp){{lp=p;nx.style.setProperty('--p',p)}}}}}};
+ if(window.__NXT)window.__nxu(window.__NXT);}}
+{{const cd=document.getElementById('coda');if(cd){{const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{cd.classList.add('on');io.disconnect()}}}}),{{threshold:.25}});io.observe(cd)}}}}""".replace('__JSON__','{{"c1":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]],"c2":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"]],"c3":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]],"c4":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]],"c10":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]],"c5":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"v"],[7,"i"]],"c6":[[1,"i"],[2,"v"],[3,"i"],[4,"i"],[5,"v"],[6,"v"],[7,"v"],[8,"i"]],"c7":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"]],"c8":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]],"c9":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]]}}'),1)
+open('/tmp/w3/build7.py','w').write(s)
