@@ -1090,3 +1090,50 @@ import os as _o
 _n=len([f for f in _o.listdir('/tmp/w3/site/st/d')]) if _o.path.isdir('/tmp/w3/site/st/d') else 1
 s=s.replace("N=STN","N="+str(_n),1)
 open('/tmp/w3/build7.py','w').write(s)
+# ---- 23:05 la stanza che scorre diventa l'apertura, con titolo sopra ----
+import re as _re
+s=open('/tmp/w3/build7.py').read()
+_m=_re.search(r'<header class="hero stk" id="top">.*?</header>\n<section id="stanza" aria-hidden="true"><div class="sp"><canvas></canvas><div class="sh"></div></div></section>\n',s,_re.S)
+assert _m
+_w=_re.search(r'<div class="wrap">.*?</div>\n </div>',_m.group(0),_re.S).group(0)
+_w=_w.replace('<div class="wrap">','<div class="wrap hw">',1)
+s=s.replace(_m.group(0),'<section id="stanza" class="top"><span id="top"></span><div class="sp"><canvas aria-label="Wairen seduto a un tavolo nero con un MacBook, su fondo rosso: la telecamera si avvicina mentre scorri" role="img"></canvas><div class="sh"></div><div class="gl"></div>\n '+_w+'\n <div class="scr" aria-hidden="true"><i></i></div></div></section>\n',1)
+s=s.replace("/* domande */","""/* apertura stanza */
+#stanza{height:300svh}
+#stanza>#top{position:absolute;top:0}
+#stanza .gl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,7,7,.9) 0,rgba(7,7,7,.55) 36%,rgba(7,7,7,0) 62%);opacity:calc(1 - var(--p,0)*3)}
+#stanza .hw{position:absolute;left:0;right:0;bottom:12svh;z-index:3;opacity:calc(1 - var(--p,0)*4);transform:translateY(calc(var(--p,0)*-60px));will-change:opacity,transform}
+#stanza .hw h1{max-width:9.5ch}
+#stanza .hw .lead{max-width:520px}
+#stanza .hw .go{display:flex;align-items:center;gap:24px;margin-top:40px;flex-wrap:wrap}
+#stanza .scr{position:absolute;left:50%;bottom:22px;z-index:3;width:22px;height:36px;margin-left:-11px;border:1.5px solid rgba(255,255,255,.55);border-radius:12px;opacity:calc(1 - var(--p,0)*8)}
+#stanza .scr i{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--red);animation:scrd 1.6s ease-in-out infinite}
+@keyframes scrd{0%{transform:translateY(0);opacity:1}70%{transform:translateY(11px);opacity:0}100%{opacity:0}}
+#stanza .hw{pointer-events:none}#stanza .hw a,#stanza .hw .chip{pointer-events:auto}
+@media (max-width:899px){
+ #stanza .sh{background:linear-gradient(0deg,#070707 0,rgba(7,7,7,.92) 30%,rgba(7,7,7,.35) 52%,rgba(7,7,7,0) 66%),linear-gradient(180deg,rgba(7,7,7,.6) 0,rgba(7,7,7,0) 20%)}
+ #stanza .gl{display:none}
+ #stanza .hw{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+ #stanza .hw h1{font-size:38px;max-width:11ch}
+ #stanza .hw .lead{margin-top:12px}
+ #stanza .hw .go{margin-top:22px;gap:14px}
+ #stanza .hw .btn{width:100%}
+ #stanza .hw .chips{width:100%;justify-content:center;gap:10px}
+}
+@media (max-width:899px) and (max-height:700px){#stanza .hw h1{font-size:32px}#stanza .hw .go{margin-top:14px}#stanza .scr{display:none}#stanza .hw{bottom:24px}}
+/* domande */""",1)
+s=s.replace("new IntersectionObserver(e=>{{if(e[0].isIntersecting)go()}},{{rootMargin:'150% 0px'}}).observe(S);","go();",1)
+s=s.replace("want=Math.round(p*(N-1));dr()}}","want=Math.round(p*(N-1));S.style.setProperty('--p',p.toFixed(3));dr()}}",1)
+s=s.replace("<head>","<head>\n<link rel=\"preload\" as=\"image\" href=\"st/d/000.webp\" media=\"(min-width:900px)\"><link rel=\"preload\" as=\"image\" href=\"st/m/000.webp\" media=\"(max-width:899px)\">",1)
+open('/tmp/w3/build7.py','w').write(s)
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("cx.drawImage(g,(W-w)*(dk?.7:.5),(H-h)*.3,w,h)","cx.drawImage(g,(W-w)*(dk?.7:.5),(H-h)*.3-(dk?0:H*.15),w,h)",1)
+s=s.replace(" #stanza .hw{bottom:calc(64px + env(safe-area-inset-bottom,0px))}"," #stanza .hw{bottom:calc(22px + env(safe-area-inset-bottom,0px))}\n #stanza .scr{display:none}",1)
+s=s.replace(" #stanza .hw .go{margin-top:22px;gap:14px}"," #stanza .hw .go{margin-top:20px;gap:12px}",1)
+open('/tmp/w3/build7.py','w').write(s)
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("go();","go();{{const fx=()=>{{S.style.marginTop='0px';const t=S.getBoundingClientRect().top+scrollY;if(t>0)S.style.marginTop=(-t)+'px'}};fx();addEventListener('resize',fx)}}",1)
+open('/tmp/w3/build7.py','w').write(s)
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("#stanza{height:300svh}","#stanza{height:300svh;padding:0!important}\n@media (max-width:899px){#stanza .hw .lead{font-size:16px!important;line-height:24px!important}}\n@media (max-width:899px) and (max-height:700px){#stanza .hw .lead{font-size:15px!important;line-height:22px!important}}",1)
+open('/tmp/w3/build7.py','w').write(s)
