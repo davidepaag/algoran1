@@ -74,3 +74,39 @@ R('<link rel="preload" href="font/instrument-serif-latin-400-normal.woff2" as="f
  f'<link rel="preload" href="font/{slug}-latin-{W}-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="font/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>')
 open('/tmp/w3/build7.py','w').write(s)
 print('ok',K)
+s=open('/tmp/w3/build7.py').read()
+TILES=[("Gestionali su misura","Clienti, ordini, magazzino, turni: il programma fatto sulla tua azienda, non il contrario."),
+("App per l'azienda","Le abbiamo costruite per aziende che oggi le gestiscono e le modificano da sole."),
+("Ricerche fatte dall'IA","Concorrenti, mercato, prezzi: le fai fare all'IA e ti torna un rapporto pronto da leggere."),
+("Pubblicità che lavorano da sole","Testi, immagini e controllo delle campagne, collegati e automatizzati."),
+("Siti e pagine che vendono","Come questa: scritta, disegnata e messa online con l'IA."),
+("Video e foto","Spot, contenuti e un personaggio come me, con la sua voce."),
+("Contenuti per i social","Caroselli, storie e piani del mese, preparati in automatico."),
+("Tutto collegato","Gli strumenti che si passano il lavoro uno con l'altro, senza che tu debba copiare e incollare.")]
+tiles=''.join(f'<article class="tile2 rv"><span class="n2">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(TILES))
+sec=f'''<section class="alt stk" id="tutto">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>Non solo video. <em>Puoi costruire tutto.</em></h2>
+   <p class="mu">Con lo stesso metodo abbiamo costruito gestionali, app per aziende che oggi se le gestiscono da sole, ricerche e pubblicità automatizzate. Ecco cosa puoi mettere nella tua lista.</p>
+  </div>
+  <div class="tiles">{tiles}</div>
+  <div class="go rv" style="margin-top:48px"><a class="btn" href="#prenota">Dimmi cosa vuoi costruire</a></div>
+ </div>
+</section>
+'''
+a=s.index('<section class="alt stk" id="metodo">')
+s=s[:a]+sec+s[a:]
+s=s.replace("/* scorrimento a strati",""".tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.tile2{background:var(--g2);border:1px solid var(--line);border-radius:24px;padding:28px;min-height:240px;display:flex;flex-direction:column}
+.tile2 .n2{font:600 14px/1 var(--body);color:var(--red);letter-spacing:.04em}
+.tile2 h3{margin-top:auto;padding-top:48px;font:600 22px/1.15 var(--disp);letter-spacing:-.03em}
+.tile2 p{margin-top:10px;font-size:15px;line-height:22px;color:var(--mu)}
+@media (max-width:1100px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:899px){.tiles{gap:10px;margin-top:40px}.tile2{padding:20px;min-height:200px;border-radius:20px}.tile2 h3{font-size:18px;padding-top:28px}.tile2 p{font-size:14px;line-height:20px}}
+/* scorrimento a strati""",1)
+R_old='<p class="lead">Impari a usare l\'intelligenza artificiale sul tuo progetto vero, finché non lo sai rifare da solo.</p>'
+assert R_old in s
+s=s.replace(R_old,'<p class="lead">Gestionali, app, ricerche, pubblicità, video: impari a costruirli con l\'intelligenza artificiale, e poi li gestisci da solo.</p>')
+s=s.replace('<li><a href="#lavori">I lavori</a></li>','<li><a href="#lavori">I lavori</a></li><li><a href="#tutto">Cosa costruisci</a></li>')
+open('/tmp/w3/build7.py','w').write(s)

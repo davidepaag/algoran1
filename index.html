@@ -94,6 +94,13 @@ input,select{border-radius:14px}
  .tx .disp{font-size:34px} .tx p:not(.disp){margin-top:14px;font-size:16px;line-height:24px} .tx .sign{font-size:22px!important}
  .ch[data-p=c] .tx .disp{font-size:40px}
 }
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.tile2{background:var(--g2);border:1px solid var(--line);border-radius:24px;padding:28px;min-height:240px;display:flex;flex-direction:column}
+.tile2 .n2{font:600 14px/1 var(--body);color:var(--red);letter-spacing:.04em}
+.tile2 h3{margin-top:auto;padding-top:48px;font:600 22px/1.15 var(--disp);letter-spacing:-.03em}
+.tile2 p{margin-top:10px;font-size:15px;line-height:22px;color:var(--mu)}
+@media (max-width:1100px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:899px){.tiles{gap:10px;margin-top:40px}.tile2{padding:20px;min-height:200px;border-radius:20px}.tile2 h3{font-size:18px;padding-top:28px}.tile2 p{font-size:14px;line-height:20px}}
 /* scorrimento a strati: ogni sezione si ferma e la successiva ci scivola sopra */
 .stk{position:sticky;z-index:1;background:var(--bg);box-shadow:0 -32px 64px rgba(0,0,0,.55)}
 .ch.card{background:var(--bg)}
@@ -279,7 +286,7 @@ footer a{color:#bdbdbd}
 <body>
 <nav class="nav" id="nav"><div class="wrap">
  <a class="logo" href="#top">wairen<b>.</b></a>
- <ul class="links"><li><a href="#lavori">I lavori</a></li><li><a href="#metodo">Il metodo</a></li><li><a href="#percorso">Il percorso</a></li><li><a href="#domande">Domande</a></li></ul>
+ <ul class="links"><li><a href="#lavori">I lavori</a></li><li><a href="#tutto">Cosa costruisci</a></li><li><a href="#metodo">Il metodo</a></li><li><a href="#percorso">Il percorso</a></li><li><a href="#domande">Domande</a></li></ul>
  <a class="btn" href="#prenota">Prenota la chiamata</a>
 </div></nav>
 
@@ -287,7 +294,7 @@ footer a{color:#bdbdbd}
  <div class="card2"><picture><source media="(min-width:900px)" srcset="img/w02.webp"><img src="img/w01.webp" alt="Wairen alla scrivania di notte, sotto una lampada, con una lista scritta a mano" fetchpriority="high"></picture><div class="shade"></div></div>
  <div class="wrap">
   <h1>La lista che rimandi, <em>costruiscila.</em></h1>
-  <p class="lead">Impari a usare l'intelligenza artificiale sul tuo progetto vero, finché non lo sai rifare da solo.</p>
+  <p class="lead">Gestionali, app, ricerche, pubblicità, video: impari a costruirli con l'intelligenza artificiale, e poi li gestisci da solo.</p>
   <div class="go"><a class="btn" href="#prenota">Prenota la chiamata</a><div class="chips"><span class="chip">4 posti a gennaio</span><span class="chip">Online o in sede</span></div></div>
  </div>
 </header>
@@ -316,6 +323,16 @@ footer a{color:#bdbdbd}
  </div>
 </section>
 
+<section class="alt stk" id="tutto">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>Non solo video. <em>Puoi costruire tutto.</em></h2>
+   <p class="mu">Con lo stesso metodo abbiamo costruito gestionali, app per aziende che oggi se le gestiscono da sole, ricerche e pubblicità automatizzate. Ecco cosa puoi mettere nella tua lista.</p>
+  </div>
+  <div class="tiles"><article class="tile2 rv"><span class="n2">01</span><h3>Gestionali su misura</h3><p>Clienti, ordini, magazzino, turni: il programma fatto sulla tua azienda, non il contrario.</p></article><article class="tile2 rv"><span class="n2">02</span><h3>App per l'azienda</h3><p>Le abbiamo costruite per aziende che oggi le gestiscono e le modificano da sole.</p></article><article class="tile2 rv"><span class="n2">03</span><h3>Ricerche fatte dall'IA</h3><p>Concorrenti, mercato, prezzi: le fai fare all'IA e ti torna un rapporto pronto da leggere.</p></article><article class="tile2 rv"><span class="n2">04</span><h3>Pubblicità che lavorano da sole</h3><p>Testi, immagini e controllo delle campagne, collegati e automatizzati.</p></article><article class="tile2 rv"><span class="n2">05</span><h3>Siti e pagine che vendono</h3><p>Come questa: scritta, disegnata e messa online con l'IA.</p></article><article class="tile2 rv"><span class="n2">06</span><h3>Video e foto</h3><p>Spot, contenuti e un personaggio come me, con la sua voce.</p></article><article class="tile2 rv"><span class="n2">07</span><h3>Contenuti per i social</h3><p>Caroselli, storie e piani del mese, preparati in automatico.</p></article><article class="tile2 rv"><span class="n2">08</span><h3>Tutto collegato</h3><p>Gli strumenti che si passano il lavoro uno con l'altro, senza che tu debba copiare e incollare.</p></article></div>
+  <div class="go rv" style="margin-top:48px"><a class="btn" href="#prenota">Dimmi cosa vuoi costruire</a></div>
+ </div>
+</section>
 <section class="alt stk" id="metodo">
  <div class="wrap">
   <div class="head rv">
