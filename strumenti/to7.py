@@ -56,6 +56,7 @@ input,select{{border-radius:14px}}
  .lead{{font-size:17px;line-height:26px}}
  .go{{gap:16px}}
  .btn{{min-height:54px}}
+ .stk{{position:relative!important;top:auto!important}}
  .ch{{display:flex;flex-direction:column;padding:68px 10px 84px;position:sticky;height:100svh!important;min-height:0!important;gap:16px}}
  .ch .tx{{position:static!important;transform:none!important;padding:0 6px;left:auto;right:auto}}
  .ch .fr{{position:relative;inset:auto;flex:1 1 auto;width:100%;height:auto;aspect-ratio:auto;min-height:0;margin-top:0;border-radius:24px}}
@@ -173,6 +174,10 @@ s=s.replace("/* scorrimento a strati",""".vrow{display:grid;grid-auto-flow:colum
 .vs.in .pin:nth-of-type(2) i{transition-delay:1.1s}.vs.in .pin:nth-of-type(2) u{transition-delay:1.35s}.vs.in .pin:nth-of-type(2) b{transition-delay:1.55s}
 .vs.in .pin:nth-of-type(3) i{transition-delay:1.9s}.vs.in .pin:nth-of-type(3) u{transition-delay:2.15s}.vs.in .pin:nth-of-type(3) b{transition-delay:2.35s}
 .vs .pimg img{transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.6,.2,1)}.vs.in .pimg img,.vs.in.pimg img{transform:none}
+.pin i{width:10px!important;height:10px!important;background:#fff!important;box-shadow:0 0 0 4px rgba(215,20,30,.55)!important}
+.pin u{width:22px!important;height:1px!important;background:rgba(255,255,255,.75)!important}
+.pin b{background:rgba(10,10,10,.62)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);color:#fff;font:500 12px/1.2 var(--body)!important;letter-spacing:.01em;padding:6px 10px!important;border-radius:8px!important}
+@media (max-width:899px){.pin b{font-size:10.5px!important;padding:5px 8px!important}.pin u{width:14px!important}.pin i{width:8px!important;height:8px!important;box-shadow:0 0 0 3px rgba(215,20,30,.55)!important}}
 @media (max-width:899px){.vrow{grid-auto-columns:88%;gap:12px;margin-top:40px}.pin b{font-size:11px;padding:6px 9px}.pin u{width:16px}.pin i{width:11px;height:11px}.vt h3{font-size:21px}.vt p{font-size:15px;line-height:22px}.varr{display:none}}
 /* scorrimento a strati""",1)
 s=s.replace('</body>','''<script>(function(){{var r=document.querySelector('.vrow');if(!r)return;document.querySelectorAll('.varr button').forEach(function(b){{b.addEventListener('click',function(){{var w=r.querySelector('.vs').getBoundingClientRect().width+20;r.scrollBy({{left:w*+b.dataset.d,behavior:'smooth'}})}})}})}})();</script>
@@ -253,7 +258,7 @@ psec=f'''<section class="stk" id="piattaforma">
 '''
 s=open('/tmp/w3/build7.py').read()
 a=s.index('<section class="alt stk" id="sicurezza">')
-s=s[:a]+psec+s[a:]
+pass  # piattaforma tolta (Davide 16:32: sembra finta)
 s=s.replace("/* scorrimento a strati",""".pbig{aspect-ratio:16/9;margin-top:56px}
 .ptiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
 .pt .pq{aspect-ratio:4/5}
@@ -262,7 +267,7 @@ s=s.replace("/* scorrimento a strati",""".pbig{aspect-ratio:16/9;margin-top:56px
 .pnote{margin-top:24px;font-size:12px;color:var(--mu)}
 @media (max-width:899px){.pbig{margin-top:36px;border-radius:18px}.ptiles{grid-template-columns:repeat(4,78%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:calc(var(--side)*-1);padding-right:var(--side);gap:12px}.ptiles::-webkit-scrollbar{display:none}.pt{scroll-snap-align:start}.pt h3{font-size:18px}.pt p{font-size:14px;line-height:20px}}
 /* scorrimento a strati""",1)
-s=s.replace('<li><a href="#tutto">Cosa costruisci</a></li>','<li><a href="#tutto">Cosa costruisci</a></li><li><a href="#piattaforma">La piattaforma</a></li>',1)
+
 
 s=s.replace('<section class="ch card" data-p="c"><div class="tx rv">','<section class="ch" data-p="b"><div class="amb" style="background-image:url(img/w16.webp)"></div><div class="fr"><img src="img/w16.webp" alt="Wairen davanti a una vetrina dove ogni pezzo si vende a parte, col suo cartellino rosso" loading="lazy"></div><div class="tx rv">',1)
 s=s.replace("Wairen in un capannone buio tra computer e telecamere scollegati, con due cavi rossi in mano","Wairen in una galleria buia tra strumenti esposti e scollegati, con un cavo rosso staccato in mano")
