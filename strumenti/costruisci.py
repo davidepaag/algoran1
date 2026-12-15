@@ -2,15 +2,15 @@ import sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
 
 css = r"""
-@font-face{font-family:Anton;src:url(font/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Pinyon;src:url(font/pinyon-script-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(font/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(font/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:Inter;src:url(font/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:Inter;src:url(font/inter-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Poppins;src:url(font/poppins-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(font/poppins-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(font/poppins-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(font/poppins-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Poppins;src:url(font/poppins-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Caveat;src:url(font/caveat-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
 /* 70% nero, 20% grafite, 10% rosso Wairen */
 :root{--bg:#070707;--g1:#121212;--g2:#1a1a1a;--line:#262626;--tx:#f4f4f4;--mu:#a6a6a6;--red:#d7141e;--red2:#b30f18;
---disp:Anton,Impact,'Arial Narrow',sans-serif;--body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+--disp:Poppins,system-ui,sans-serif;--body:Poppins,system-ui,-apple-system,'Segoe UI',sans-serif;
 --pad:128px;--side:24px;--max:1200px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -20,15 +20,15 @@ a{color:inherit}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--side)}
 section{padding:var(--pad) 0}
+/* scorrimento a strati: ogni sezione si ferma e la successiva ci scivola sopra */
+.stk{position:sticky;background:var(--bg);box-shadow:0 -32px 64px rgba(0,0,0,.55)}
 .alt{background:var(--g1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 /* scala dei titoli: display 104/96, h2 72/72, h3 20/28 */
-h1,h2,.disp{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:0;line-height:.96}
-h1{font-size:clamp(52px,7.2vw,104px)}
-h2{font-size:clamp(40px,5vw,72px);line-height:1;max-width:14ch}
+h1,h2,.disp{font-family:var(--disp);font-weight:700;letter-spacing:-.04em;line-height:1}
+h1{font-size:clamp(44px,6.2vw,92px)}
+h2{font-size:clamp(36px,4.4vw,64px);line-height:1.02;max-width:16ch}
 /* firma: grassetto bianco + corsivo rosso scritto a mano sotto, come nei video */
-.sig,h1 em,h2 em,.disp em{display:block;font-family:Pinyon,'Brush Script MT',cursive;font-style:normal;font-weight:400;text-transform:none;
-color:var(--red);font-size:1.18em;line-height:.9;margin:0 0 0 .45em;transform:rotate(-4deg);transform-origin:0 50%;letter-spacing:0;
-clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.4s cubic-bezier(.6,.1,.3,1) .25s;padding-right:.2em;width:max-content;max-width:100%}
+.sig,h1 em,h2 em,.disp em{display:block;font-family:Caveat,'Segoe Print',cursive;font-style:normal;font-weight:700;color:var(--red);font-size:1.12em;line-height:1;letter-spacing:0;margin-top:.04em;clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.2s cubic-bezier(.6,.1,.3,1) .25s;padding-right:.15em;width:max-content;max-width:100%}
 .in em,.in .sig,.rv.in em{clip-path:inset(-20% -10% -20% 0)}
 .hero em{animation:write 1.6s cubic-bezier(.6,.1,.3,1) .5s both}
 @keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -10% -20% 0)}}
@@ -46,8 +46,8 @@ background:var(--red);color:#fff;font:600 16px/24px var(--body);text-decoration:
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .nav.on{background:rgba(7,7,7,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{font:400 28px/1 var(--disp);letter-spacing:.04em;text-decoration:none}
-.logo b{color:var(--red);font-weight:400}
+.logo{font:800 24px/1 var(--disp);letter-spacing:.02em;text-decoration:none}
+.logo b{color:var(--red)}
 .links{display:flex;gap:32px;list-style:none}
 .links a{font:500 15px/24px var(--body);color:#cfcfcf;text-decoration:none}
 .links a:hover{color:#fff}
@@ -70,14 +70,14 @@ background:var(--red);color:#fff;font:600 16px/24px var(--body);text-decoration:
 .copy p+p{margin-top:16px}
 .copy .lead+p{margin-top:24px}
 .copy p{color:#cfcfcf}
-.sign{margin-top:32px;font:400 28px/1 var(--disp);text-transform:uppercase;color:#fff}
+.sign{margin-top:32px;font:700 36px/1.1 Caveat,cursive;color:var(--red)}
 /* tre quadri del problema */
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
 .tri figure .ph{aspect-ratio:4/5}
 .tri figcaption{margin-top:20px}
 .tri figcaption p{margin-top:8px;font-size:16px;line-height:24px;color:var(--mu)}
 .verdict{margin-top:96px;padding-top:48px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}
-.verdict .disp{font-size:clamp(36px,4.4vw,64px);line-height:1}
+.verdict .disp{font-size:clamp(32px,3.6vw,52px);line-height:1.05}
 .verdict p{color:#cfcfcf}
 /* vetrina dei lavori */
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap}
@@ -85,7 +85,7 @@ background:var(--red);color:#fff;font:600 16px/24px var(--body);text-decoration:
 .vc{position:relative;aspect-ratio:9/16;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:#000}
 .vc video,.vc img{width:100%;height:100%;object-fit:cover}
 .cap{margin-top:16px}
-.cap b{display:block;font:400 20px/24px var(--disp);text-transform:uppercase}
+.cap b{display:block;font:700 18px/24px var(--disp);letter-spacing:-.02em}
 .cap span{font-size:13px;line-height:20px;color:var(--mu)}
 .vc .tag{position:absolute;top:12px;left:12px;font:600 11px/16px var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;padding:4px 8px;border-radius:2px}
 .cars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
@@ -94,15 +94,15 @@ background:var(--red);color:#fff;font:600 16px/24px var(--body);text-decoration:
 .extra{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-top:16px}
 .extra .ph{aspect-ratio:1/1}
 .note{border:1px solid var(--line);border-radius:4px;background:var(--g2);padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
-.note .disp{font-size:clamp(32px,3.4vw,48px);line-height:1}
+.note .disp{font-size:clamp(28px,3vw,44px);line-height:1.05}
 .note p{color:#cfcfcf}
 .stats{display:flex;gap:48px;flex-wrap:wrap}
-.stats b{display:block;font:400 56px/1 var(--disp);color:var(--red)}
+.stats b{display:block;font:700 48px/1 var(--disp);letter-spacing:-.04em;color:var(--red)}
 .stats span{font-size:13px;line-height:20px;color:var(--mu)}
 /* metodo */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;counter-reset:s}
 .step .ph{aspect-ratio:3/4}
-.step .n{display:block;margin:24px 0 8px;font:400 48px/1 var(--disp);color:var(--red)}
+.step .n{display:block;margin:24px 0 8px;font:700 40px/1 var(--disp);letter-spacing:-.04em;color:var(--red)}
 .step p{margin-top:8px;font-size:16px;line-height:24px;color:var(--mu)}
 /* confronto */
 .cmp{margin-top:64px;border-top:1px solid var(--line)}
@@ -119,10 +119,10 @@ background:var(--red);color:#fff;font:600 16px/24px var(--body);text-decoration:
 .incl li::before{content:"";position:absolute;left:0;top:30px;width:16px;height:2px;background:var(--red)}
 .box{background:var(--g2);border:1px solid var(--line);border-radius:4px;padding:48px}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.nums b{display:block;font:400 72px/1 var(--disp);color:#fff}
+.nums b{display:block;font:700 64px/1 var(--disp);letter-spacing:-.04em;color:#fff}
 .nums span{display:block;margin-top:8px;font-size:13px;line-height:20px;color:var(--mu)}
 .promise{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
-.promise strong{display:block;font:400 32px/1.05 var(--disp);text-transform:uppercase;color:var(--red)}
+.promise strong{display:block;font:700 28px/1.15 var(--disp);letter-spacing:-.03em;color:#fff}
 .promise p{margin-top:12px;font-size:16px;line-height:24px;color:#cfcfcf}
 .box .small{margin-top:24px}
 .box .btn{margin-top:32px;width:100%}
@@ -131,7 +131,7 @@ background:var(--red);color:#fff;font:600 16px/24px var(--body);text-decoration:
 .wide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .wide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,7,.9) 0%,rgba(7,7,7,.5) 45%,rgba(7,7,7,.1) 75%)}
 .wide .wrap{position:relative;z-index:2;width:100%}
-.wide .disp{font-size:clamp(44px,6vw,88px);max-width:10ch}
+.wide .disp{font-size:clamp(40px,5.2vw,76px);max-width:11ch}
 .wide p{margin-top:24px;color:#d6d6d6;max-width:460px}
 /* modulo */
 .form{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:start}
@@ -144,7 +144,7 @@ input:focus,select:focus{border-color:#fff;outline:none}
 .ck input{width:20px;min-height:20px;height:20px;margin-top:0;accent-color:var(--red);flex:none}
 #err{color:#ff6b6b;font-size:14px;min-height:20px}
 #ok{display:none;margin-top:40px;padding:32px;border:1px solid var(--line);border-left:3px solid var(--red);background:var(--g2);border-radius:4px}
-#ok strong{display:block;font:400 32px/1 var(--disp);text-transform:uppercase;margin-bottom:12px}
+#ok strong{display:block;font:700 28px/1.1 var(--disp);letter-spacing:-.03em;margin-bottom:12px}
 .form .ph{aspect-ratio:4/5}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
@@ -176,9 +176,11 @@ footer a{color:#bdbdbd}
  .lead{font-size:18px;line-height:28px}
  .links,.nav .btn{display:none}
  .nav .wrap{height:64px}
- .hero{align-items:flex-end;padding-bottom:48px}
- .hero picture img{object-position:50% 20%}
- .hero::after{background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,.88) 34%,rgba(7,7,7,0) 62%)}
+ .hero{display:block;min-height:0;padding:0 0 56px}
+ .hero picture{position:relative;display:block;height:64svh;min-height:420px}
+ .hero picture img{object-position:50% 28%}
+ .hero::after{bottom:auto;height:64svh;min-height:420px;background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 28%),linear-gradient(180deg,rgba(7,7,7,.55) 0%,rgba(7,7,7,0) 18%)}
+ .hero .wrap{margin-top:-24px}
  .hero .go{margin-top:32px}
  .hero .btn{width:100%}
  .split,.offer,.form,.faq,.verdict{grid-template-columns:1fr;gap:48px}
@@ -254,8 +256,8 @@ html = f'''<!DOCTYPE html>
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#070707">
-<link rel="preload" href="font/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="font/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d7141e'/%3E%3Ctext x='16' y='24' font-family='Impact,Arial' font-size='22' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <style>{css}</style>
 </head>
@@ -266,7 +268,7 @@ html = f'''<!DOCTYPE html>
  <a class="btn" href="#prenota">Prenota la chiamata</a>
 </div></nav>
 
-<header class="hero" id="top">
+<header class="hero stk" id="top">
  <picture><source media="(min-width:900px)" srcset="img/w02.webp"><img src="img/w01.webp" alt="Wairen alla scrivania di notte, sotto una lampada, con una lista scritta a mano" fetchpriority="high"></picture>
  <div class="wrap">
   <h1>La lista che rimandi, <em>costruiscila.</em></h1>
@@ -275,7 +277,7 @@ html = f'''<!DOCTYPE html>
  </div>
 </header>
 
-<section id="regole">
+<section class="stk" id="regole">
  <div class="wrap split">
   <div class="copy rv">
    <h2>Le regole <em>sono cambiate.</em></h2>
@@ -287,7 +289,7 @@ html = f'''<!DOCTYPE html>
  </div>
 </section>
 
-<section class="alt" id="problema">
+<section class="alt stk" id="problema">
  <div class="wrap">
   <h2 class="rv">Ce l'hai anche tu, <em>una lista così.</em></h2>
   <div class="tri">
@@ -302,7 +304,7 @@ html = f'''<!DOCTYPE html>
  </div>
 </section>
 
-<section id="lavori">
+<section class="stk" id="lavori">
  <div class="wrap">
   <div class="head rv">
    <h2>Io non esisto. <em>Guarda cosa ho fatto.</em></h2>
@@ -321,7 +323,7 @@ html = f'''<!DOCTYPE html>
  </div>
 </section>
 
-<section class="alt" id="metodo">
+<section class="alt stk" id="metodo">
  <div class="wrap">
   <div class="head rv">
    <h2>Dalla lista al <em>lavoro finito.</em></h2>
@@ -331,7 +333,7 @@ html = f'''<!DOCTYPE html>
  </div>
 </section>
 
-<section id="confronto">
+<section class="stk" id="confronto">
  <div class="wrap">
   <h2 class="rv">Perché non è <em>un altro corso.</em></h2>
   <p class="lead rv">Per costruire la tua lista hai quattro strade. Tre le conosci già.</p>
@@ -344,7 +346,7 @@ html = f'''<!DOCTYPE html>
  </div>
 </section>
 
-<section class="alt" id="percorso">
+<section class="alt stk" id="percorso">
  <div class="wrap offer">
   <div class="rv">
    <h2>Il percorso di <em>gennaio.</em></h2>
@@ -365,7 +367,7 @@ html = f'''<!DOCTYPE html>
  </div>
 </section>
 
-<section class="wide" id="rimandare">
+<section class="wide stk" id="rimandare">
  <img src="img/w13.webp" alt="Wairen seduto a terra accanto a un cassettone impolverato, fogli del calendario sparsi" loading="lazy">
  <div class="wrap rv">
   <p class="disp">La lista non si accorcia <em>da sola.</em></p>
@@ -373,7 +375,7 @@ html = f'''<!DOCTYPE html>
  </div>
 </section>
 
-<section id="prenota">
+<section class="stk" id="prenota">
  <div class="wrap form">
   <div class="rv">
    <h2>Prenota la <em>chiamata.</em></h2>
@@ -399,7 +401,7 @@ html = f'''<!DOCTYPE html>
  </div>
 </section>
 
-<section class="alt" id="domande">
+<section class="alt stk" id="domande">
  <div class="wrap faq">
   <h2 class="rv">Le domande <em>di adesso.</em></h2>
   <div class="rv">{faq}</div>
@@ -422,6 +424,9 @@ const nav=document.getElementById('nav'),fix=document.getElementById('fix'),pren
 const onScroll=()=>{{nav.classList.toggle('on',scrollY>40);const pr=pren.getBoundingClientRect();
  fix.classList.toggle('on',scrollY>innerHeight*.9&&!(pr.top<innerHeight&&pr.bottom>0));}};
 addEventListener('scroll',onScroll,{{passive:true}});onScroll();
+const stk=[...document.querySelectorAll('.stk')];
+const pin=()=>stk.forEach(el=>{{el.style.top=Math.min(0,innerHeight-el.offsetHeight)+'px'}});
+pin();addEventListener('resize',pin);addEventListener('load',pin);new ResizeObserver(pin).observe(document.body);
 const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}}),{{threshold:.15}});
 document.querySelectorAll('.rv').forEach(s=>io.observe(s));
 const vo=new IntersectionObserver(es=>es.forEach(e=>{{const v=e.target;if(e.isIntersecting){{v.play().catch(()=>{{}})}}else v.pause()}}),{{threshold:.4}});
