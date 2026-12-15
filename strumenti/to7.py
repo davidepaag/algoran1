@@ -359,3 +359,14 @@ for a,b in [("Wairen alla scrivania di notte, sotto una lampada, con una lista s
  ("Wairen porge la cornetta di un telefono rosso","Wairen su fondo rosso porge il telefono con una chiamata in arrivo")]:
     s=s.replace(a,b)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 17:33 controllo completo ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("<s>I video gratis</s>","<s>I tutorial in rete</s>",1)
+s=s.replace('<meta property="og:image" content="img/og.jpg">','<meta property="og:image" content="https://algoran1.pages.dev/img/og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:url" content="https://algoran1.pages.dev/">\n<meta property="og:locale" content="it_IT">\n<meta name="twitter:card" content="summary_large_image">\n<link rel="canonical" href="https://algoran1.pages.dev/">\n<meta name="theme-color" content="#000000">',1)
+import re as _re
+s=_re.sub(r'(<div class="fr"><img src="img/w\d+\.webp" alt="[^"]*")( loading="lazy")?>',lambda m:m.group(1)+' width="1080" height="1920" decoding="async"'+(m.group(2) or '')+'>',s)
+open('/tmp/w3/build7.py','w').write(s)
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */","footer p a{display:inline-block;padding:12px 2px}\n/* domande */",1)
+open('/tmp/w3/build7.py','w').write(s)
