@@ -251,15 +251,15 @@ psec=f'''<section class="stk" id="piattaforma">
   </div>
   <div class="ptop">{_pt(PL[0],'pmain')}{_pt(PL[1],'pside')}</div>
   <div class="ptiles">{''.join(_pt(x) for x in PL[2:])}</div>
-  <p class="pnote">Schermate ridisegnate con l'IA partendo da quelle vere della piattaforma.</p>
+  <p class="pnote">Foto e schermate ricostruite con l'IA partendo dalla piattaforma vera.</p>
  </div>
 </section>
 '''
 s=open('/tmp/w3/build7.py').read()
 a=s.index('<section class="alt stk" id="sicurezza">')
 s=s[:a]+psec+s[a:]
-s=s.replace("/* scorrimento a strati",""".ptop{display:grid;grid-template-columns:1.85fr 1fr;gap:16px;margin-top:56px;align-items:start}
-.ptiles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+s=s.replace("/* scorrimento a strati",""".ptop{display:grid;grid-template-columns:1.87fr 1fr;gap:16px;margin-top:56px;align-items:start}
+.ptiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;align-items:start}
 .pt .pimg{aspect-ratio:auto!important;height:auto!important;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0a0a0a}
 .pt .pimg img{display:block;width:100%;height:auto!important;position:static!important;object-fit:contain}
 .pt h3{margin-top:16px;font:600 20px/1.15 var(--disp);letter-spacing:-.03em}
