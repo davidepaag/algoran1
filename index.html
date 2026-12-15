@@ -303,8 +303,7 @@ input,select{border-radius:14px}
  .lead{font-size:17px;line-height:26px}
  .go{gap:16px}
  .btn{min-height:54px}
- .stk{position:relative!important;top:auto!important}
- .ch{display:flex;flex-direction:column;padding:72px 10px 40px;position:relative!important;top:auto!important;height:auto!important;min-height:0!important;gap:28px}
+ .ch{display:flex;flex-direction:column;padding:72px 10px 40px;position:sticky;height:auto!important;min-height:0!important;gap:28px}
  .ch .tx{position:static!important;transform:none!important;padding:0 6px;left:auto;right:auto}
  .ch .fr{position:relative;inset:auto;flex:none;width:100%;height:auto;aspect-ratio:9/16;min-height:0;margin-top:0;border-radius:24px}
  .ch .fr img{transform:none!important}
@@ -484,7 +483,7 @@ const nav=document.getElementById('nav'),fix=document.getElementById('fix'),pren
 const onScroll=()=>{nav.classList.toggle('on',scrollY>40);const pr=pren.getBoundingClientRect();
  fix.classList.toggle('on',scrollY>innerHeight*.9&&!(pr.top<innerHeight&&pr.bottom>0));};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-const stk=[...document.querySelectorAll('.stk')];
+const stk=[...document.querySelectorAll('.stk,.ch')];
 const pin=()=>stk.forEach(el=>{el.style.top=Math.min(0,innerHeight-el.offsetHeight)+'px'});
 pin();addEventListener('resize',pin);addEventListener('load',pin);new ResizeObserver(pin).observe(document.body);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});

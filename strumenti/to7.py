@@ -55,8 +55,7 @@ input,select{{border-radius:14px}}
  .lead{{font-size:17px;line-height:26px}}
  .go{{gap:16px}}
  .btn{{min-height:54px}}
- .stk{{position:relative!important;top:auto!important}}
- .ch{{display:flex;flex-direction:column;padding:72px 10px 40px;position:relative!important;top:auto!important;height:auto!important;min-height:0!important;gap:28px}}
+ .ch{{display:flex;flex-direction:column;padding:72px 10px 40px;position:sticky;height:auto!important;min-height:0!important;gap:28px}}
  .ch .tx{{position:static!important;transform:none!important;padding:0 6px;left:auto;right:auto}}
  .ch .fr{{position:relative;inset:auto;flex:none;width:100%;height:auto;aspect-ratio:9/16;min-height:0;margin-top:0;border-radius:24px}}
  .ch .fr img{{transform:none!important}}
@@ -77,6 +76,7 @@ R('<div class="go"><a class="btn" href="#prenota">Prenota la chiamata</a><span c
 R('<a class="logo" href="#top">WAIREN<b>.</b></a>\n <ul','<a class="logo" href="#top">wairen<b>.</b></a>\n <ul')
 R('<link rel="preload" href="font/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="font/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>',
  f'<link rel="preload" href="font/{slug}-latin-{W}-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="font/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>')
+s=s.replace("const stk=[...document.querySelectorAll('.stk')];","const stk=[...document.querySelectorAll('.stk,.ch')];")
 open('/tmp/w3/build7.py','w').write(s)
 print('ok',K)
 s=open('/tmp/w3/build7.py').read()
@@ -117,6 +117,7 @@ R_old='<p class="lead">Impari a usare l\'intelligenza artificiale sul tuo proget
 assert R_old in s
 s=s.replace(R_old,'<p class="lead">Gestionali, app, ricerche, pubblicità, video: impari a costruirli con l\'intelligenza artificiale, e poi li gestisci da solo.</p>')
 s=s.replace('<li><a href="#lavori">I lavori</a></li>','<li><a href="#lavori">I lavori</a></li><li><a href="#tutto">Cosa costruisci</a></li>')
+s=s.replace("const stk=[...document.querySelectorAll('.stk')];","const stk=[...document.querySelectorAll('.stk,.ch')];")
 open('/tmp/w3/build7.py','w').write(s)
 
 # ---- sezione "da vicino": foto con indicazioni come nei caroselli ----
@@ -164,6 +165,7 @@ s=s.replace("/* scorrimento a strati",""".vrow{display:grid;grid-auto-flow:colum
 /* scorrimento a strati""",1)
 s=s.replace('</body>','''<script>(function(){{var r=document.querySelector('.vrow');if(!r)return;document.querySelectorAll('.varr button').forEach(function(b){{b.addEventListener('click',function(){{var w=r.querySelector('.vs').getBoundingClientRect().width+20;r.scrollBy({{left:w*+b.dataset.d,behavior:'smooth'}})}})}})}})();</script>
 </body>''',1)
+s=s.replace("const stk=[...document.querySelectorAll('.stk')];","const stk=[...document.querySelectorAll('.stk,.ch')];")
 open('/tmp/w3/build7.py','w').write(s)
 
 # ---- sezione sicurezza: fuffa, paura e urgenza ----
@@ -196,4 +198,5 @@ s=s.replace("/* scorrimento a strati",""".sicg{display:grid;grid-template-column
 .sicl p{margin-top:8px;font-size:16px;line-height:24px;color:var(--mu)}
 @media (max-width:899px){.sicg{grid-template-columns:1fr;gap:40px}.sicf{order:2}.sicl h3{font-size:19px}.sicl p{font-size:15px;line-height:22px}}
 /* scorrimento a strati""",1)
+s=s.replace("const stk=[...document.querySelectorAll('.stk')];","const stk=[...document.querySelectorAll('.stk,.ch')];")
 open('/tmp/w3/build7.py','w').write(s)
