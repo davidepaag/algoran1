@@ -282,3 +282,69 @@ s=open('/tmp/w3/build7.py').read()
 s=s.replace("footer{padding:64px 0 112px;border-top:1px solid var(--line)}","footer{padding:64px 0 112px;border-top:1px solid var(--line);position:relative;z-index:2;background:#000}",1)
 s=s.replace("fix.classList.toggle('on',scrollY>innerHeight*.9&&!(pr.top<innerHeight&&pr.bottom>0));","const cb=[...document.querySelectorAll('.ch .btn')].some(b=>{{const r=b.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}});\n fix.classList.toggle('on',scrollY>innerHeight*.9&&pr.top>innerHeight&&!cb);",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 16:53 Davide: modulo più moderno (a passi, scelte a pulsante) ----
+s=open('/tmp/w3/build7.py').read()
+a=s.index('   <form id="f" novalidate>'); b=s.index('   </form>',a)+len('   </form>')
+form='''   <form id="f" class="wiz" novalidate>
+    <div class="wbar"><span id="wn">1 di 3</span><i><b id="wb"></b></i></div>
+    <fieldset class="st on" data-s="1">
+     <legend>Qual è la prima voce della tua lista?</legend>
+     <div class="chips2" data-for="cosa"><button type="button">Un sito</button><button type="button">Un'app o un gestionale</button><button type="button">Video e social</button><button type="button">Pubblicità automatiche</button><button type="button">Ricerche con l'IA</button><button type="button">Altro</button></div>
+     <label class="fl"><input id="cosa" name="cosa" placeholder=" "><span>Oppure scrivila tu</span></label>
+     <div class="wnav"><button class="btn wgo" type="button" data-to="2">Avanti</button></div>
+    </fieldset>
+    <fieldset class="st" data-s="2">
+     <legend>Quando vorresti iniziare?</legend>
+     <div class="chips2 one" data-for="quando"><button type="button">A gennaio</button><button type="button">Entro tre mesi</button><button type="button">Più avanti</button></div>
+     <input type="hidden" id="quando" name="quando">
+     <div class="wnav"><button class="wback" type="button" data-to="1">Indietro</button><button class="btn wgo" type="button" data-to="3">Avanti</button></div>
+    </fieldset>
+    <fieldset class="st" data-s="3">
+     <legend>Dove ti chiamiamo?</legend>
+     <label class="fl"><input id="nome" name="nome" autocomplete="given-name" placeholder=" " required><span>Nome</span></label>
+     <label class="fl"><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><span>Telefono</span></label>
+     <label class="fl"><input id="mail" name="mail" type="email" autocomplete="email" placeholder=" " required><span>Email</span></label>
+     <label class="ck" for="priv"><input type="checkbox" id="priv" required><span>Ho letto l'informativa privacy e voglio essere ricontattato per questa richiesta.</span></label>
+     <label class="ck" for="mkt"><input type="checkbox" id="mkt"><span>Voglio ricevere anche le novità di Wairen (facoltativo).</span></label>
+     <div class="wnav"><button class="wback" type="button" data-to="2">Indietro</button><button class="btn" type="submit">Prenota la chiamata</button></div>
+     <p class="wsafe">Ti richiamiamo entro un giorno lavorativo. Niente spam.</p>
+    </fieldset>
+    <p id="err" role="alert"></p>
+   </form>'''
+s=s[:a]+form+s[b:]
+s=s.replace("/* domande */","""/* modulo a passi */
+.wiz{scroll-margin-top:96px;margin-top:40px;display:block;padding:28px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,#141414,#0c0c0c)}
+.wbar{display:flex;align-items:center;gap:14px;font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.wbar i{flex:1;height:3px;border-radius:3px;background:#262626;overflow:hidden}.wbar b{display:block;height:100%;width:33.3%;background:var(--red);border-radius:3px;transition:width .4s ease}
+.st{display:none;border:0;padding:0;margin:24px 0 0;min-width:0}.st.on{display:grid;gap:16px;animation:wIn .45s ease both}
+@keyframes wIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.st legend{padding:0;margin-bottom:16px;font:600 26px/1.15 var(--disp);letter-spacing:-.03em;color:#fff}
+.chips2{display:flex;flex-wrap:wrap;gap:10px}
+.chips2 button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #333;background:#181818;color:#e6e6e6;font:500 15px/1 var(--body);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chips2 button:hover{border-color:#666}
+.chips2 button.sel{background:var(--red);border-color:var(--red);color:#fff}
+.fl{position:relative;display:block}
+.fl input{min-height:58px;padding:22px 18px 8px;border-radius:16px;background:#181818;border:1px solid #333}
+.fl input:focus{border-color:var(--red)}
+.fl span{position:absolute;left:18px;top:19px;font:400 16px/20px var(--body);color:var(--mu);pointer-events:none;transition:all .2s ease}
+.fl input:focus+span,.fl input:not(:placeholder-shown)+span,.fl.has span{top:9px;font-size:12px;line-height:14px;color:#bbb}
+.wiz .ck{margin-top:4px}
+.wnav{display:flex;align-items:center;gap:12px;margin-top:8px}
+.wnav .btn{flex:1}
+.wback{min-height:52px;padding:0 20px;border-radius:999px;border:1px solid #333;background:transparent;color:#ddd;font:500 15px/1 var(--body);cursor:pointer}
+.wsafe{font-size:13px;color:var(--mu)}
+#ok{border-radius:28px}
+@media (max-width:899px){.wiz{padding:20px;border-radius:22px;margin-top:28px}.st legend{font-size:22px}.chips2 button{font-size:14px;min-height:44px;padding:0 15px}}
+/* domande */""",1)
+s=s.replace("f.addEventListener('submit',e=>{{e.preventDefault();","""const wn=document.getElementById('wn'),wb=document.getElementById('wb');
+const go=n=>{{document.querySelectorAll('.st').forEach(x=>x.classList.toggle('on',x.dataset.s==n));wn.textContent=n+' di 3';wb.style.width=(n*33.34)+'%';err.textContent='';const t=f.getBoundingClientRect().top;if(t<0||t>innerHeight*.5)f.scrollIntoView({{behavior:'smooth',block:'start'}});}};
+const fh=()=>f.querySelectorAll('.fl').forEach(l=>l.classList.toggle('has',!!l.querySelector('input').value));f.addEventListener('input',fh);
+f.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.to)));
+f.querySelectorAll('.chips2').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{{
+ const inp=document.getElementById(g.dataset.for);
+ g.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));inp.value=b.textContent==='Altro'?'':b.textContent;fh();
+ if(g.dataset.for==='quando')setTimeout(()=>go(3),250);else if(b.textContent==='Altro')inp.focus();}})));
+f.addEventListener('submit',e=>{{e.preventDefault();""",1)
+s=s.replace("if(miss.length){{err.textContent='Manca '+miss.join(', ')+'.';return}}","if(miss.length){{go(3);err.textContent='Manca '+miss.join(', ')+'.';return}}",1)
+open('/tmp/w3/build7.py','w').write(s)
