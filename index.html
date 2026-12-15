@@ -510,7 +510,7 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;bac
 }
 @media (max-width:899px){
  .nav,.nav.on,#fix,.pin b,.vc .play,#prenota .wiz,#mm{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
- .nav{background:rgba(14,14,14,.94)!important}
+ .nav{background:#0e0e0e!important}
  #fix{background:rgba(12,12,12,.96)!important}
  body::after{display:none}
 
@@ -583,6 +583,34 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;bac
 #percorso>.wrap,#prenota>.wrap{position:relative;z-index:1}
 #prenota{--bg:#1a0405}
 #percorso .box,#prenota .wiz{border-color:rgba(215,20,30,.35)!important}
+/* ordine */
+:root{--G:max(24px,calc((100vw - 1200px)/2 + 24px))}
+@media (min-width:900px){
+ .ch .tx{left:var(--G)!important}
+ .ch .fr{right:var(--G)!important}
+ .ch[data-v=c] .fr{left:var(--G)!important;right:auto!important}
+ .ch[data-v=c] .tx{right:var(--G)!important;left:auto!important}
+ .ch.fin{padding-left:var(--G)!important}
+ .head{display:block!important}
+ .head h2{margin-top:0}
+ .head>.mu,.head>p.mu{margin-top:24px}
+ .head>.mu,section:not(.hero) .lead{font-size:18px!important;line-height:29px!important;max-width:620px!important}
+}
+@media (max-width:899px){
+ .head>.mu,section:not(.hero) .lead{font-size:16px!important;line-height:25px!important;max-width:none!important}
+ .head>.mu{margin-top:14px}
+}
+@media (min-width:900px){.ch .tx p:not(.disp):not(.sign){font-size:18px;line-height:29px}}
+@media (max-width:899px){.ch .tx p:not(.disp):not(.sign){font-size:16px;line-height:25px}}
+@media (max-width:899px){
+ #nx{top:calc(env(safe-area-inset-top,0px) + 10px)!important;height:50px;left:50%!important;transform:translate(-50%,0)!important;background:none!important;border:0!important;border-radius:0!important;padding:0 4px!important;gap:7px!important;z-index:52;max-width:calc(100vw - 190px);opacity:0}
+ #nx.on{opacity:1}
+ #nx span{flex-direction:column;align-items:flex-start;gap:3px!important}
+ #nx small{font-size:8.5px!important;letter-spacing:.16em}
+ #nx b{font-size:12.5px!important;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+ #nx::before{width:18px!important;height:18px!important}
+ #nx i{bottom:9px;height:2px;left:29px;width:calc(100% - 33px)}
+}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
 details{border-bottom:1px solid var(--line)}

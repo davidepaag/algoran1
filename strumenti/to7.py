@@ -822,7 +822,7 @@ s='\n'.join(L)
 # telefono: niente vetro sfocato (costa molto a ogni fotogramma) e niente grana fissa a tutto schermo
 s=s.replace("/* domande */","""@media (max-width:899px){
  .nav,.nav.on,#fix,.pin b,.vc .play,#prenota .wiz,#mm{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
- .nav{background:rgba(14,14,14,.94)!important}
+ .nav{background:#0e0e0e!important}
  #fix{background:rgba(12,12,12,.96)!important}
  body::after{display:none}
 
@@ -956,4 +956,43 @@ s=s.replace("{{const d0=document.querySelector('#domande details');if(d0)d0.open
   if(j>=0){{const p=Math.min(1,Math.max(0,1-(T[j]-vh*.35)/(vh*.8))).toFixed(2);if(p!==lp){{lp=p;nx.style.setProperty('--p',p)}}}}}};
  if(window.__NXT)window.__nxu(window.__NXT);}}
 {{const cd=document.getElementById('coda');if(cd){{const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{cd.classList.add('on');io.disconnect()}}}}),{{threshold:.25}});io.observe(cd)}}}}""".replace('__JSON__','{{"c1":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]],"c2":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"]],"c3":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]],"c4":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]],"c10":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]],"c5":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"v"],[7,"i"]],"c6":[[1,"i"],[2,"v"],[3,"i"],[4,"i"],[5,"v"],[6,"v"],[7,"v"],[8,"i"]],"c7":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"]],"c8":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]],"c9":[[1,"i"],[2,"i"],[3,"i"],[4,"i"],[5,"i"],[6,"i"],[7,"i"],[8,"i"]]}}'),1)
+open('/tmp/w3/build7.py','w').write(s)
+# ---- 21:50 ordine: stessa colonna a sinistra per tutto, titoli di sezione tutti uguali, testi introduttivi uguali ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */","""/* ordine */
+:root{--G:max(24px,calc((100vw - 1200px)/2 + 24px))}
+@media (min-width:900px){
+ .ch .tx{left:var(--G)!important}
+ .ch .fr{right:var(--G)!important}
+ .ch[data-v=c] .fr{left:var(--G)!important;right:auto!important}
+ .ch[data-v=c] .tx{right:var(--G)!important;left:auto!important}
+ .ch.fin{padding-left:var(--G)!important}
+ .head{display:block!important}
+ .head h2{margin-top:0}
+ .head>.mu,.head>p.mu{margin-top:24px}
+ .head>.mu,section:not(.hero) .lead{font-size:18px!important;line-height:29px!important;max-width:620px!important}
+}
+@media (max-width:899px){
+ .head>.mu,section:not(.hero) .lead{font-size:16px!important;line-height:25px!important;max-width:none!important}
+ .head>.mu{margin-top:14px}
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */","""@media (min-width:900px){.ch .tx p:not(.disp):not(.sign){font-size:18px;line-height:29px}}
+@media (max-width:899px){.ch .tx p:not(.disp):not(.sign){font-size:16px;line-height:25px}}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+# ---- 21:55 telefono: «Prossimo» dentro la barra del menu, così non copre mai titoli e pulsanti ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */","""@media (max-width:899px){
+ #nx{top:calc(env(safe-area-inset-top,0px) + 10px)!important;height:50px;left:50%!important;transform:translate(-50%,0)!important;background:none!important;border:0!important;border-radius:0!important;padding:0 4px!important;gap:7px!important;z-index:52;max-width:calc(100vw - 190px);opacity:0}
+ #nx.on{opacity:1}
+ #nx span{flex-direction:column;align-items:flex-start;gap:3px!important}
+ #nx small{font-size:8.5px!important;letter-spacing:.16em}
+ #nx b{font-size:12.5px!important;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+ #nx::before{width:18px!important;height:18px!important}
+ #nx i{bottom:9px;height:2px;left:29px;width:calc(100% - 33px)}
+}
+/* domande */""",1)
 open('/tmp/w3/build7.py','w').write(s)
