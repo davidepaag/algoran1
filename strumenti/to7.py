@@ -375,7 +375,7 @@ open('/tmp/w3/build7.py','w').write(s)
 s=open('/tmp/w3/build7.py').read()
 import re as _re
 _v=iter(['a','b','a','b','c','a','b']);_n=iter(range(1,8))
-s=_re.sub(r'<section class="ch" data-p="(\w)">(<div class="amb"[^>]*></div><div class="fr">)',lambda m:f'<section class="ch" data-p="{m.group(1)}" data-v="{next(_v)}">'+m.group(2)+f'<span class="cn">0{next(_n)}</span>',s)
+s=_re.sub(r'<section class="ch" data-p="(\w)">(<div class="amb"[^>]*></div><div class="fr">)',lambda m:f'<section class="ch" data-p="{m.group(1)}" data-v="{next(_v)}">'+m.group(2)+'',s)
 s=s.replace('<body>\n','<body>\n<div id="prog" aria-hidden="true"></div>\n',1)
 s=s.replace("/* domande */","""#prog{position:fixed;top:0;left:0;width:100%;height:2px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
 .ch .cn{position:absolute;top:14px;right:18px;z-index:3;font:300 40px/1 var(--body);letter-spacing:-.04em;color:rgba(255,255,255,.88);text-shadow:0 2px 12px rgba(0,0,0,.45)}
@@ -414,11 +414,12 @@ import re as _re
 _names=[('lavori','I lavori'),('tutto','Cosa costruisci'),('vicino','Da vicino'),('piattaforma','La piattaforma'),('sicurezza','La sicurezza'),('metodo','Il metodo'),('confronto','Il confronto'),('percorso','Il percorso'),('prenota','La chiamata'),('domande','Le domande')]
 for _i,(_id,_nm) in enumerate(_names,1):
     _a=s.index(f'id="{_id}">');_b=s.index('<h2',_a)
-    s=s[:_b]+f'<p class="eyb"><span>{_i:02d}</span>{_nm}</p>'+s[_b:]
+    s=s[:_b]+f'<p class="eyb">{_nm}</p>'+s[_b:]
 s=s.replace('<div id="prog" aria-hidden="true"></div>','<div id="prog" aria-hidden="true"></div>\n<div id="lb" role="dialog" aria-modal="true" aria-label="Video"><button id="lbx" type="button" aria-label="Chiudi">×</button><figure><video id="lbv" playsinline loop muted></video><figcaption id="lbc"></figcaption></figure></div>',1)
 s=s.replace("/* domande */","""/* 18:08 */
 .eyb{display:flex;align-items:center;gap:12px;margin:0 0 22px;font:500 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a}
-.eyb span{color:var(--red);font-weight:600}
+.eyb{white-space:nowrap}
+.eyb::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
 .eyb::after{content:'';flex:0 0 56px;height:1px;background:#3a3a3a}
 .alt{border-top-color:transparent!important;border-bottom-color:transparent!important;background:linear-gradient(180deg,var(--bg) 0,var(--g1) 200px,var(--g1) calc(100% - 200px),var(--bg) 100%)!important}
 .vc{cursor:pointer}
@@ -483,9 +484,20 @@ s=s.replace("/* domande */",""".hero .hv{position:absolute;inset:0;width:100%;he
 .hero picture{opacity:0;transition:opacity .6s ease}
 .hero.nov picture{opacity:1}
 .hero .hv{transition:none}
-@media (min-width:900px){.hero .hv{inset:0 auto 0 0;width:120%;object-position:50% 12%}}
-@media (max-width:899px){.hero .hv{object-position:50% 22%}}
+@media (min-width:900px){.hero .hv{inset:auto 0 0 auto;width:74%;height:auto;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(180deg,transparent 0,#000 20%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(180deg,transparent 0,#000 20%);mask-composite:intersect}}
+@media (max-width:899px){.hero .hv,.hero picture img{object-position:50% 50%!important}.hero .card2{height:54svh!important}}
 /* domande */""",1)
 s=s.replace("{{const d0=document.querySelector('#domande details');","""{{const hv=document.querySelector('.hero .hv');if(hv){{const dk=matchMedia('(min-width:900px)').matches;hv.loop=false;hv.src=dk?'vid/hero-d.mp4':'vid/hero-m.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'),{{once:true}});setTimeout(()=>{{if(!hv.classList.contains('on'))document.querySelector('.hero').classList.add('nov')}},2500);hv.play().catch(()=>{{}});}}}}
 {{const d0=document.querySelector('#domande details');""",1)
+open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 18:43 Davide: niente numeri; mentre scorri si deve leggere tutto ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('<div class="stats"><div><b>5</b><span>video da film</span></div><div><b>4</b><span>caroselli</span></div><div><b>1</b><span>sito intero</span></div></div>','',1)
+s=s.replace("/* domande */",""".n2,.n{display:none!important}
+.sicl li{grid-template-columns:1fr!important}
+#fix{transition:transform .35s ease,opacity .35s ease}
+#fix.hid{transform:translateY(140%);opacity:0;pointer-events:none}
+/* domande */""",1)
+s=s.replace("document.getElementById('prog').style.transform=","{{const y=scrollY;fix.classList.toggle('hid',y>(window.__ly||0)+2);if(Math.abs(y-(window.__ly||0))>2)window.__ly=y;}}\n document.getElementById('prog').style.transform=",1)
 open('/tmp/w3/build7.py','w').write(s)

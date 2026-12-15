@@ -311,7 +311,8 @@ footer p a{display:inline-block;padding:12px 2px}
 }
 /* 18:08 */
 .eyb{display:flex;align-items:center;gap:12px;margin:0 0 22px;font:500 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a}
-.eyb span{color:var(--red);font-weight:600}
+.eyb{white-space:nowrap}
+.eyb::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
 .eyb::after{content:'';flex:0 0 56px;height:1px;background:#3a3a3a}
 .alt{border-top-color:transparent!important;border-bottom-color:transparent!important;background:linear-gradient(180deg,var(--bg) 0,var(--g1) 200px,var(--g1) calc(100% - 200px),var(--bg) 100%)!important}
 .vc{cursor:pointer}
@@ -362,8 +363,12 @@ footer p a{display:inline-block;padding:12px 2px}
 .hero picture{opacity:0;transition:opacity .6s ease}
 .hero.nov picture{opacity:1}
 .hero .hv{transition:none}
-@media (min-width:900px){.hero .hv{inset:0 auto 0 0;width:120%;object-position:50% 12%}}
-@media (max-width:899px){.hero .hv{object-position:50% 22%}}
+@media (min-width:900px){.hero .hv{inset:auto 0 0 auto;width:74%;height:auto;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(180deg,transparent 0,#000 20%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(180deg,transparent 0,#000 20%);mask-composite:intersect}}
+@media (max-width:899px){.hero .hv,.hero picture img{object-position:50% 50%!important}.hero .card2{height:54svh!important}}
+.n2,.n{display:none!important}
+.sicl li{grid-template-columns:1fr!important}
+#fix{transition:transform .35s ease,opacity .35s ease}
+#fix.hid{transform:translateY(140%);opacity:0;pointer-events:none}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
 details{border-bottom:1px solid var(--line)}
@@ -484,15 +489,15 @@ input,select{border-radius:14px}
  </div>
 </header>
 
-<section class="ch" data-p="t" data-v="a"><div class="amb" style="background-image:url(img/w15.webp)"></div><div class="fr"><span class="cn">01</span><img src="img/w15.webp" alt="Wairen in un loft luminoso, dietro di lui un sito, un'app, una telecamera e un rapporto fatti da una persona sola" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Le regole <em>sono cambiate.</em></p><p>Fino a ieri, per un sito, un video o un'app servivano un'agenzia, un budget e mesi di attesa. Oggi gli strumenti per costruirli esistono e costano poco.</p><p class="sign">Tu da che parte stai?</p></div></section>
-<section class="ch" data-p="t" data-v="b"><div class="amb" style="background-image:url(img/w03.webp)"></div><div class="fr"><span class="cn">02</span><img src="img/w03.webp" alt="Wairen mostra il telefono con la lista delle cose da fare: il sito, l'app per le prenotazioni, i video" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Ce l'hai anche tu, <em>una lista così.</em></p><p>Il sito da rifare, l'app per le prenotazioni, i video che vedi fare agli altri.</p></div></section>
-<section class="ch" data-p="b" data-v="a"><div class="amb" style="background-image:url(img/w04.webp)"></div><div class="fr"><span class="cn">03</span><img src="img/w04.webp" alt="Wairen seduto tra scatole mai aperte con il cartellino del prezzo rosso e fatture per terra" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Ogni anno <em>un pezzo nuovo.</em></p><p>Il corso, il programma del momento, il preventivo dell'agenzia. E la lista resta uguale.</p></div></section>
-<section class="ch" data-p="b" data-v="b"><div class="amb" style="background-image:url(img/w16.webp)"></div><div class="fr"><span class="cn">04</span><img src="img/w16.webp" alt="Wairen davanti a una vetrina dove ogni pezzo si vende a parte, col suo cartellino rosso" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Non è colpa tua. <em>È il sistema dei pezzi.</em></p><p>Chi ti vende un pezzo alla volta guadagna proprio quando torni a ricomprarne un altro.</p></div></section>
-<section class="ch" data-p="t" data-v="c"><div class="amb" style="background-image:url(img/w05.webp)"></div><div class="fr"><span class="cn">05</span><img src="img/w05.webp" alt="Wairen in una galleria buia tra strumenti esposti e scollegati, con un cavo rosso staccato in mano" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Gli strumenti ci sono. <em>Nessuno li collega.</em></p><p>Quello che manca è sapere come si ragiona con l'IA e come si mettono in fila gli strumenti, fino al lavoro finito.</p></div></section>
+<section class="ch" data-p="t" data-v="a"><div class="amb" style="background-image:url(img/w15.webp)"></div><div class="fr"><img src="img/w15.webp" alt="Wairen in un loft luminoso, dietro di lui un sito, un'app, una telecamera e un rapporto fatti da una persona sola" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Le regole <em>sono cambiate.</em></p><p>Fino a ieri, per un sito, un video o un'app servivano un'agenzia, un budget e mesi di attesa. Oggi gli strumenti per costruirli esistono e costano poco.</p><p class="sign">Tu da che parte stai?</p></div></section>
+<section class="ch" data-p="t" data-v="b"><div class="amb" style="background-image:url(img/w03.webp)"></div><div class="fr"><img src="img/w03.webp" alt="Wairen mostra il telefono con la lista delle cose da fare: il sito, l'app per le prenotazioni, i video" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Ce l'hai anche tu, <em>una lista così.</em></p><p>Il sito da rifare, l'app per le prenotazioni, i video che vedi fare agli altri.</p></div></section>
+<section class="ch" data-p="b" data-v="a"><div class="amb" style="background-image:url(img/w04.webp)"></div><div class="fr"><img src="img/w04.webp" alt="Wairen seduto tra scatole mai aperte con il cartellino del prezzo rosso e fatture per terra" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Ogni anno <em>un pezzo nuovo.</em></p><p>Il corso, il programma del momento, il preventivo dell'agenzia. E la lista resta uguale.</p></div></section>
+<section class="ch" data-p="b" data-v="b"><div class="amb" style="background-image:url(img/w16.webp)"></div><div class="fr"><img src="img/w16.webp" alt="Wairen davanti a una vetrina dove ogni pezzo si vende a parte, col suo cartellino rosso" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Non è colpa tua. <em>È il sistema dei pezzi.</em></p><p>Chi ti vende un pezzo alla volta guadagna proprio quando torni a ricomprarne un altro.</p></div></section>
+<section class="ch" data-p="t" data-v="c"><div class="amb" style="background-image:url(img/w05.webp)"></div><div class="fr"><img src="img/w05.webp" alt="Wairen in una galleria buia tra strumenti esposti e scollegati, con un cavo rosso staccato in mano" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Gli strumenti ci sono. <em>Nessuno li collega.</em></p><p>Quello che manca è sapere come si ragiona con l'IA e come si mettono in fila gli strumenti, fino al lavoro finito.</p></div></section>
 <section class="stk" id="lavori">
  <div class="wrap">
   <div class="head rv">
-   <p class="eyb"><span>01</span>I lavori</p><h2>Io non esisto. <em>Guarda cosa ho fatto.</em></h2>
+   <p class="eyb">I lavori</p><h2>Io non esisto. <em>Guarda cosa ho fatto.</em></h2>
    <p class="mu">Viso, voce, video, foto e caroselli: è tutto costruito con l'intelligenza artificiale, con lo stesso metodo che impari tu.</p>
   </div>
   <div class="sub rv"><span class="n2">01</span><h3>Video da film</h3><em>5 video · scorri</em></div>
@@ -505,7 +510,7 @@ input,select{border-radius:14px}
    <div class="note rv">
     <p class="disp">Anche questa pagina <em>è fatta con l'IA.</em></p>
     <p>Le foto, i testi e il codice di questo sito sono stati costruiti con l'intelligenza artificiale. Se ci siamo riusciti con un personaggio che non esiste, pensa a cosa puoi costruire tu con la tua lista.</p>
-    <div class="stats"><div><b>5</b><span>video da film</span></div><div><b>4</b><span>caroselli</span></div><div><b>1</b><span>sito intero</span></div></div>
+    
    </div>
   </div>
  </div>
@@ -514,7 +519,7 @@ input,select{border-radius:14px}
 <section class="alt stk" id="tutto">
  <div class="wrap">
   <div class="head rv">
-   <p class="eyb"><span>02</span>Cosa costruisci</p><h2>Non solo video. <em>Puoi costruire tutto.</em></h2>
+   <p class="eyb">Cosa costruisci</p><h2>Non solo video. <em>Puoi costruire tutto.</em></h2>
    <p class="mu">Con lo stesso metodo abbiamo costruito gestionali, app per aziende che oggi se le gestiscono da sole, ricerche e pubblicità automatizzate. Ecco cosa puoi mettere nella tua lista.</p>
   </div>
   <div class="tiles"><article class="tile2 rv"><div class="ph"><img src="img/t1.webp" alt="Wairen: Gestionali su misura" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">01</span><h3>Gestionali su misura</h3><p>Clienti, ordini, magazzino, turni: il programma fatto sulla tua azienda, non il contrario.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t2.webp" alt="Wairen: App per l'azienda" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">02</span><h3>App per l'azienda</h3><p>Le abbiamo costruite per aziende che oggi le gestiscono e le modificano da sole.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t3.webp" alt="Wairen: Ricerche fatte dall'IA" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">03</span><h3>Ricerche fatte dall'IA</h3><p>Concorrenti, mercato, prezzi: le fai fare all'IA e ti torna un rapporto pronto da leggere.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t4.webp" alt="Wairen: Pubblicità che lavorano da sole" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">04</span><h3>Pubblicità che lavorano da sole</h3><p>Testi, immagini e controllo delle campagne, collegati e automatizzati.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t5.webp" alt="Wairen: Siti e pagine che vendono" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">05</span><h3>Siti e pagine che vendono</h3><p>Come questa: scritta, disegnata e messa online con l'IA.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t6.webp" alt="Wairen: Video e foto" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">06</span><h3>Video e foto</h3><p>Spot, contenuti e un personaggio come me, con la sua voce.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t7.webp" alt="Wairen: Contenuti per i social" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">07</span><h3>Contenuti per i social</h3><p>Caroselli, storie e piani del mese, preparati in automatico.</p></div></article><article class="tile2 rv"><div class="ph"><img src="img/t8.webp" alt="Wairen: Tutto collegato" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">08</span><h3>Tutto collegato</h3><p>Gli strumenti che si passano il lavoro uno con l'altro, senza che tu debba copiare e incollare.</p></div></article></div>
@@ -524,7 +529,7 @@ input,select{border-radius:14px}
 <section class="stk" id="vicino">
  <div class="wrap">
   <div class="head rv">
-   <p class="eyb"><span>03</span>Da vicino</p><h2>Guardale da vicino. <em>Funzionano così.</em></h2>
+   <p class="eyb">Da vicino</p><h2>Guardale da vicino. <em>Funzionano così.</em></h2>
    <p class="mu">Otto cose che puoi costruire, spiegate punto per punto. Scorri di lato.</p>
   </div>
   <div class="vrow"><article class="vs rv"><figure class="pimg"><img src="img/v1.webp" alt="Wairen: Un gestionale fatto su misura" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:20%;top:29%"><i></i><u></u><b>Ordini in tempo reale</b></span><span class="pin" data-s="r" style="left:9%;top:56.5%"><i></i><u></u><b>Il magazzino, sempre giusto</b></span><span class="pin" data-s="l" style="left:49%;top:42%"><i></i><u></u><b>Avvisi automatici</b></span></figure><div class="vt"><span class="n2">01 / 08</span><h3>Un gestionale fatto su misura</h3><p>Ordini, magazzino e avvisi in un solo schermo, costruito sul tuo modo di lavorare e non su quello di un programma qualunque.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v2.webp" alt="Wairen: Un'app tutta per la tua azienda" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:54%;top:70%"><i></i><u></u><b>Prenota con un tocco</b></span><span class="pin" data-s="l" style="left:46%;top:73.5%"><i></i><u></u><b>I clienti in ordine</b></span><span class="pin" data-s="l" style="left:47%;top:81.5%"><i></i><u></u><b>Quanto incassi oggi</b></span></figure><div class="vt"><span class="n2">02 / 08</span><h3>Un'app tutta per la tua azienda</h3><p>Prenotazioni, clienti e incassi in tasca. La costruisci con l'IA e la cambi quando vuoi, senza aspettare nessuno.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v3.webp" alt="Wairen: Pubblicità che lavorano da sole" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:30%;top:15%"><i></i><u></u><b>Gli annunci girano da soli</b></span><span class="pin" data-s="l" style="left:86%;top:37%"><i></i><u></u><b>Le vendite salgono</b></span><span class="pin" data-s="r" style="left:62%;top:56%"><i></i><u></u><b>Tutto sotto controllo</b></span></figure><div class="vt"><span class="n2">03 / 08</span><h3>Pubblicità che lavorano da sole</h3><p>Gli annunci si creano, partono e si correggono da soli. Tu guardi i numeri e decidi.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v4.webp" alt="Wairen: Ricerche che fa l'IA al posto tuo" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:22%;top:71%"><i></i><u></u><b>Dove sono i concorrenti</b></span><span class="pin" data-s="l" style="left:55%;top:60%"><i></i><u></u><b>Cosa conta, già segnato</b></span><span class="pin" data-s="l" style="left:88%;top:40%"><i></i><u></u><b>Il rapporto, pronto</b></span></figure><div class="vt"><span class="n2">04 / 08</span><h3>Ricerche che fa l'IA al posto tuo</h3><p>Concorrenti, prezzi, zone: l'IA raccoglie, confronta e ti consegna un rapporto pronto da leggere.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v6.webp" alt="Wairen: Siti e pagine che vendono" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:55%;top:22%"><i></i><u></u><b>In alto, la promessa</b></span><span class="pin" data-s="l" style="left:62%;top:55%"><i></i><u></u><b>Il pulsante che vende</b></span><span class="pin" data-s="l" style="left:75%;top:68%"><i></i><u></u><b>Le prove, una per una</b></span></figure><div class="vt"><span class="n2">05 / 08</span><h3>Siti e pagine che vendono</h3><p>Costruiti pezzo per pezzo con l'IA, come questa pagina: la promessa, le prove, il pulsante.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v7.webp" alt="Wairen: Video da film, senza troupe" loading="lazy" width="900" height="1125"><span class="pin" data-s="l" style="left:86%;top:24%"><i></i><u></u><b>Si gira con l'IA</b></span><span class="pin" data-s="r" style="left:16%;top:40%"><i></i><u></u><b>Già in verticale</b></span><span class="pin" data-s="r" style="left:14%;top:55%"><i></i><u></u><b>Il montaggio</b></span></figure><div class="vt"><span class="n2">06 / 08</span><h3>Video da film, senza troupe</h3><p>Scrivi la scena, l'IA la gira, tu la monti. Gli stessi video che vedi in questa pagina.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v8.webp" alt="Wairen: I social del mese, pronti" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:34%;top:45%"><i></i><u></u><b>Nove post pronti</b></span><span class="pin" data-s="l" style="left:88%;top:25%"><i></i><u></u><b>Il piano del mese</b></span><span class="pin" data-s="l" style="left:45%;top:69%"><i></i><u></u><b>L'ultimo, messo ora</b></span></figure><div class="vt"><span class="n2">07 / 08</span><h3>I social del mese, pronti</h3><p>Post, caroselli e piano editoriale preparati in un pomeriggio, con il tuo stile.</p></div></article><article class="vs rv"><figure class="pimg"><img src="img/v9.webp" alt="Wairen: Tutto collegato" loading="lazy" width="900" height="1125"><span class="pin" data-s="r" style="left:20%;top:33%"><i></i><u></u><b>Sul computer</b></span><span class="pin" data-s="r" style="left:12%;top:88%"><i></i><u></u><b>Sul telefono</b></span><span class="pin" data-s="l" style="left:88%;top:79%"><i></i><u></u><b>Sul tablet</b></span></figure><div class="vt"><span class="n2">08 / 08</span><h3>Tutto collegato</h3><p>Computer, telefono e tablet si passano il lavoro da soli. Tu non copi e incolli più niente.</p></div></article></div>
@@ -534,7 +539,7 @@ input,select{border-radius:14px}
 <section class="stk" id="piattaforma">
  <div class="wrap">
   <div class="head rv">
-   <p class="eyb"><span>04</span>La piattaforma</p><h2>Ci siamo costruiti una piattaforma. <em>Con l'IA.</em></h2>
+   <p class="eyb">La piattaforma</p><h2>Ci siamo costruiti una piattaforma. <em>Con l'IA.</em></h2>
    <p class="mu">Non l'abbiamo comprata: l'abbiamo costruita noi, con lo stesso metodo che impari. Ogni giorno prepara i contenuti, monta i video, legge i numeri e risponde alle domande.</p>
   </div>
   <div class="ptiles"><article class="pt rv "><figure class="pimg"><img src="img/mk1.webp" alt="Il mese, già pianificato" loading="lazy" width="1817" height="2272"></figure><h3>Il mese, già pianificato</h3><p>Ogni post ha il suo giorno, con testo e immagini pronti da pubblicare.</p></article><article class="pt rv "><figure class="pimg"><img src="img/mk2.webp" alt="Un assistente che conosce il lavoro" loading="lazy" width="1817" height="2272"></figure><h3>Un assistente che conosce il lavoro</h3><p>Gli chiedi a voce quanti contenuti sono pronti, e ti risponde.</p></article><article class="pt rv "><figure class="pimg"><img src="img/mk3.webp" alt="Ogni campagna, a che punto è" loading="lazy" width="1817" height="2272"></figure><h3>Ogni campagna, a che punto è</h3><p>Caroselli, testi e foto: vedi cosa è fatto e cosa manca.</p></article><article class="pt rv "><figure class="pimg"><img src="img/mk4.webp" alt="Video montati da soli" loading="lazy" width="1817" height="2272"></figure><h3>Video montati da soli</h3><p>Carichi le clip, l'IA sceglie i pezzi migliori e mette i sottotitoli.</p></article><article class="pt rv "><figure class="pimg"><img src="img/mk5.webp" alt="I numeri, senza fogli di calcolo" loading="lazy" width="1817" height="2272"></figure><h3>I numeri, senza fogli di calcolo</h3><p>Follower, persone raggiunte e interazioni, con il report già pronto.</p></article><article class="pt rv "><figure class="pimg"><img src="img/mk6.webp" alt="Tutto in un posto" loading="lazy" width="1817" height="2272"></figure><h3>Tutto in un posto</h3><p>Clienti, campagne, video e numeri. Apri e vedi subito cosa c'è da fare oggi.</p></article></div>
@@ -545,7 +550,7 @@ input,select{border-radius:14px}
  <div class="wrap sicg">
   <div class="sict">
    <div class="head rv">
-    <p class="eyb"><span>05</span>La sicurezza</p><h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruire.</em></h2>
+    <p class="eyb">La sicurezza</p><h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruire.</em></h2>
     <p class="mu">Ora ti starai chiedendo se è sicuro. Te lo chiedi perché in giro si vende soprattutto fuffa, paura e urgenza: «è pericoloso», «corri prima che sia tardi», «compra questo pezzo e sei a posto». La paura serve a farti ricomprare. La verità è molto più semplice.</p>
    </div>
    <ul class="sicl"><li class="rv"><span class="n2">01</span><div><h3>Mentre costruisci, non va online niente.</h3><p>Lavori in privato, sul tuo progetto. Nessuno vede niente finché non decidi tu che è pronto.</p></div></li><li class="rv"><span class="n2">02</span><div><h3>Esce un pezzo alla volta, dopo le prove.</h3><p>Si prova, si corregge e si riprova. Poi va online, e da lì lo migliori con il tempo.</p></div></li><li class="rv"><span class="n2">03</span><div><h3>È l'IA stessa a insegnarti la sicurezza.</h3><p>Le chiedi di controllare il tuo lavoro, trovare i punti deboli e spiegarti come chiuderli. Noi facciamo così ogni giorno, con prove vere prima di ogni passo.</p></div></li></ul>
@@ -556,7 +561,7 @@ input,select{border-radius:14px}
 <section class="alt stk" id="metodo">
  <div class="wrap">
   <div class="head rv">
-   <p class="eyb"><span>06</span>Il metodo</p><h2>Dalla lista al <em>lavoro finito.</em></h2>
+   <p class="eyb">Il metodo</p><h2>Dalla lista al <em>lavoro finito.</em></h2>
    <p class="mu">Non ti diamo un altro pezzo: impari a costruire partendo da una cosa che ti serve davvero.</p>
   </div>
   <div class="steps"><article class="step rv"><div class="ph"><img src="img/w06.webp" alt="Wairen cerchia di rosso la prima voce della lista scritta su una lavagna di vetro" loading="lazy" width="1080" height="1920"></div><span class="n">01</span><h3>Scegliamo la prima voce</h3><p>Fissiamo insieme cosa saprai costruire alla fine, e lo mettiamo per iscritto.</p></article><article class="step rv"><div class="ph"><img src="img/w07.webp" alt="Un'imprenditrice costruisce la sua app, Wairen dietro di lei le indica lo schermo" loading="lazy" width="1080" height="1920"></div><span class="n">02</span><h3>La costruisci tu</h3><p>Impari usando l'IA sulla tua cosa vera: provi, correggi e ogni volta capisci perché.</p></article><article class="step rv"><div class="ph"><img src="img/w08.webp" alt="Visti dall'alto: computer, telecamera, telefono e tablet collegati in fila da un solo cavo rosso" loading="lazy" width="1080" height="1920"></div><span class="n">03</span><h3>Colleghiamo gli strumenti</h3><p>Li mettiamo in fila, così lavorano uno dopo l'altro fino al lavoro finito.</p></article><article class="step rv"><div class="ph"><img src="img/w09.webp" alt="Wairen si allontana da un grande plastico bianco finito, all'alba" loading="lazy" width="1080" height="1920"></div><span class="n">04</span><h3>Poi la rifai da solo</h3><p>Quando hai finito sai rifarla, e passi alla voce dopo senza dipendere da nessuno.</p></article></div>
@@ -565,7 +570,7 @@ input,select{border-radius:14px}
 
 <section class="stk" id="confronto">
  <div class="wrap">
-  <p class="eyb"><span>07</span>Il confronto</p><h2 class="rv">Perché non è <em>un altro corso.</em></h2>
+  <p class="eyb">Il confronto</p><h2 class="rv">Perché non è <em>un altro corso.</em></h2>
   <p class="lead rv">Per costruire la tua lista hai quattro strade. Tre le conosci già.</p>
   <div class="cmp rv">
    <div class="r"><h3><s>Il corso a ore</s></h3><p>Ti spiega gli strumenti uno alla volta. Finite le ore, resti da solo davanti alla tua cosa.</p></div>
@@ -579,7 +584,7 @@ input,select{border-radius:14px}
 <section class="alt stk" id="percorso">
  <div class="wrap offer">
   <div class="rv">
-   <p class="eyb"><span>08</span>Il percorso</p><h2>Il percorso di <em>gennaio.</em></h2>
+   <p class="eyb">Il percorso</p><h2>Il percorso di <em>gennaio.</em></h2>
    <p class="lead">Non lezioni da guardare: ti affianchiamo mentre costruisci, finché non è finita e la sai rifare da solo.</p>
    <ul class="incl">
     <li>Affiancamento sul tuo progetto vero, una voce alla volta</li>
@@ -597,12 +602,12 @@ input,select{border-radius:14px}
  </div>
 </section>
 
-<section class="ch" data-p="b" data-v="a"><div class="amb" style="background-image:url(img/w12.webp)"></div><div class="fr"><span class="cn">06</span><img src="img/w12.webp" alt="Wairen all'alba su un tetto con la lista tutta spuntata in rosso" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Il 31 gennaio <em>la riapri.</em></p><p>E la prima voce è spuntata, fatta con le tue mani. Sai già come fare la seconda.</p></div></section>
-<section class="ch" data-p="t" data-v="b"><div class="amb" style="background-image:url(img/w13.webp)"></div><div class="fr"><span class="cn">07</span><img src="img/w13.webp" alt="Wairen chiude un cassetto nero con dentro il foglio della lista" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">La lista non si accorcia <em>da sola.</em></p><p>Oppure la rimetti nel cassetto e tra un anno la riapri uguale.</p><p><a class="btn" href="#prenota">Prenota la chiamata</a></p></div></section>
+<section class="ch" data-p="b" data-v="a"><div class="amb" style="background-image:url(img/w12.webp)"></div><div class="fr"><img src="img/w12.webp" alt="Wairen all'alba su un tetto con la lista tutta spuntata in rosso" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Il 31 gennaio <em>la riapri.</em></p><p>E la prima voce è spuntata, fatta con le tue mani. Sai già come fare la seconda.</p></div></section>
+<section class="ch" data-p="t" data-v="b"><div class="amb" style="background-image:url(img/w13.webp)"></div><div class="fr"><img src="img/w13.webp" alt="Wairen chiude un cassetto nero con dentro il foglio della lista" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">La lista non si accorcia <em>da sola.</em></p><p>Oppure la rimetti nel cassetto e tra un anno la riapri uguale.</p><p><a class="btn" href="#prenota">Prenota la chiamata</a></p></div></section>
 <section class="stk" id="prenota">
  <div class="wrap form">
   <div class="rv">
-   <p class="eyb"><span>09</span>La chiamata</p><h2>Prenota la <em>chiamata.</em></h2>
+   <p class="eyb">La chiamata</p><h2>Prenota la <em>chiamata.</em></h2>
    <p class="lead">Ci racconti la tua lista, ti spieghiamo come funziona e quanto costa nel tuo caso. Se il percorso non fa per te, te lo diciamo subito.</p>
    <form id="f" class="wiz" novalidate>
     <div class="wbar"><span id="wn">1 di 3</span><i><b id="wb"></b></i></div>
@@ -638,7 +643,7 @@ input,select{border-radius:14px}
 
 <section class="alt stk" id="domande">
  <div class="wrap faq">
-  <p class="eyb"><span>10</span>Le domande</p><h2 class="rv">Le domande <em>di adesso.</em></h2>
+  <p class="eyb">Le domande</p><h2 class="rv">Le domande <em>di adesso.</em></h2>
   <div class="rv"><details><summary>Quanto costa?</summary><p>Dipende da quante persone siete e da cosa vuoi costruire: in un posto entrano fino a 8 persone, che si dividono la spesa. Te lo diciamo in chiamata, con i numeri davanti.</p></details><details><summary>Devo saper programmare?</summary><p>No. Devi saper spiegare cosa vuoi, come lo spiegheresti a un collega bravo. Il resto lo impari facendo, sulla tua cosa.</p></details><details><summary>Ho già fatto un corso e non mi è servito</summary><p>Un corso ti spiega gli strumenti uno alla volta e poi ti lascia solo. Qui costruisci una cosa tua dall'inizio alla fine, con qualcuno accanto, finché non la sai rifare.</p></details><details><summary>Quanto tempo mi serve?</summary><p>Dipende dalla voce che scegli. Lo stabiliamo insieme in chiamata, con un calendario che sta dentro la tua settimana vera.</p></details><details><summary>E se non ci arrivo?</summary><p>All'inizio fissiamo insieme il traguardo e lo scriviamo. Se non ci arrivi, continuiamo con te finché non ci arrivi.</p></details><details><summary>Online o in sede?</summary><p>Online, affiancato sul tuo progetto, se sei da solo. In sede, nella tua azienda, se siete una squadra.</p></details><details><summary>Chi è Wairen?</summary><p>Un personaggio creato con l'intelligenza artificiale: viso, voce, video e foto. In chiamata e durante il percorso ti affiancano persone vere.</p></details></div>
  </div>
 </section>
@@ -660,6 +665,7 @@ const onScroll=()=>{nav.classList.toggle('on',scrollY>40);const pr=pren.getBound
  const cb=[...document.querySelectorAll('.ch .btn')].some(b=>{const r=b.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
  const ic=[...document.querySelectorAll('.ch')].some(c=>{const r=c.getBoundingClientRect();return r.top<=4&&r.bottom>=innerHeight-4});
  fix.classList.toggle('on',scrollY>innerHeight*.9&&pr.top>innerHeight&&!cb&&!ic);
+ {const y=scrollY;fix.classList.toggle('hid',y>(window.__ly||0)+2);if(Math.abs(y-(window.__ly||0))>2)window.__ly=y;}
  document.getElementById('prog').style.transform='scaleX('+Math.min(1,scrollY/(document.documentElement.scrollHeight-innerHeight))+')';};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const stk=[...document.querySelectorAll('.stk,.ch')];
