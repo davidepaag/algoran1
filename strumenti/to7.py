@@ -1159,3 +1159,18 @@ open('/tmp/w3/build7.py','w').write(s)
 s=open('/tmp/w3/build7.py').read()
 s=s.replace("/* domande */",".eyb{display:none!important}\n/* domande */",1)
 open('/tmp/w3/build7.py','w').write(s)
+# ---- 23:50 trailer di 15 s in cima a «I lavori» ----
+s=open('/tmp/w3/build7.py').read()
+_a='<p class="mu">Viso, voce, video, foto e caroselli: è tutto costruito con l\'intelligenza artificiale, con lo stesso metodo che impari tu.</p>\n  </div>\n'
+assert _a in s
+s=s.replace(_a,_a+'  <figure class="trl rv"><video muted playsinline loop preload="none" aria-label="Trailer di Wairen: video e caroselli fatti con l\'intelligenza artificiale"></video><span class="trb">Trailer</span></figure>\n',1)
+s=s.replace("/* domande */","""/* trailer */
+.trl{position:relative;margin:8px 0 56px;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.trl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.trl .trb{position:absolute;left:18px;top:16px;z-index:2;padding:7px 12px;border-radius:999px;background:var(--red);color:#fff;font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:899px){.trl{aspect-ratio:9/16;max-height:82svh;margin:4px auto 40px;border-radius:22px}}
+/* domande */""",1)
+_j="{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}"
+s=s.replace(_j,_j+"""
+{{const t=document.querySelector('.trl video');if(t){{const dk=matchMedia('(min-width:900px)').matches;t.poster=dk?'img/trl-d.jpg':'img/trl-m.jpg';let set=0;new IntersectionObserver(e=>{{if(e[0].isIntersecting){{if(!set){{t.src=dk?'vid/trailer-d.mp4':'vid/trailer-m.mp4';set=1}}t.play().catch(()=>{{}})}}else t.pause()}},{{threshold:.35}}).observe(t)}}}}""",1)
+open('/tmp/w3/build7.py','w').write(s)
