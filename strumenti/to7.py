@@ -33,9 +33,9 @@ input,select{{border-radius:14px}}
 .nav{{top:12px;left:12px;right:12px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(16,16,16,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}}
 .nav.on{{background:rgba(16,16,16,.82);border-color:rgba(255,255,255,.1)}}
 .nav .wrap{{height:64px;max-width:none;padding:0 8px 0 24px}}
-.btn::after{{content:"→";display:grid;place-items:center;width:40px;height:40px;margin-right:-22px;border-radius:50%;background:#fff;color:var(--red);font-size:17px;line-height:1}}
-.btn{{padding:0 28px 0 26px}}
-.nav .btn::after{{width:34px;height:34px;margin-right:-14px}}
+.btn::after{{content:none}}
+.btn{{padding:0 30px}}
+
 .chips{{display:flex;gap:8px;flex-wrap:wrap}}
 .chip{{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);font:500 13px/20px var(--body);color:#d4d4d4}}
 .hero{{padding:12px}}
@@ -45,11 +45,12 @@ input,select{{border-radius:14px}}
 @media (max-width:899px){{
  .nav{{top:10px;left:10px;right:10px}} .nav .wrap{{height:48px;padding:0 6px 0 16px}} .logo{{font-size:19px}}
  .hero{{padding:0 0 40px}}
- .hero .card2{{position:relative;inset:auto;margin:70px 10px 0;border-radius:28px;height:auto;min-height:0;aspect-ratio:9/16}}
- .hero picture{{position:absolute;inset:0;height:100%;min-height:0}} .hero picture img{{object-position:55% 12%}}
+ .hero .card2{{position:relative;inset:auto;margin:66px 10px 0;border-radius:28px;height:33svh;min-height:250px;aspect-ratio:auto}}
+ .hero picture{{position:absolute;inset:0;height:100%;min-height:0}} .hero picture img{{object-position:50% 47%}}
  .hero .shade{{display:none}}
  .hero::after{{display:none}}
- .hero .wrap{{margin-top:28px;position:relative;z-index:2}}
+ .hero .wrap{{margin-top:20px;position:relative;z-index:2}}
+ .hero h1{{font-size:38px}} .hero .lead{{margin-top:12px;font-size:16px;line-height:23px}} .hero .go{{margin-top:18px!important}}
  h1{{font-size:44px}} h2{{font-size:38px}}
  .lead{{font-size:17px;line-height:26px}}
  .go{{gap:16px}}
