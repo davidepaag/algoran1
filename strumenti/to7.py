@@ -734,3 +734,53 @@ s=s.replace(".reel{display:grid;grid-template-columns:repeat(5,1fr)",".reel{disp
 s=s.replace(" .reel{grid-template-columns:repeat(5,64%)"," .reel{grid-template-columns:repeat(6,64%)",1)
 s=s.replace(".cars{display:grid;grid-template-columns:repeat(4,1fr)",".cars{display:grid;grid-template-columns:repeat(5,1fr)",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 20:55 usabilità e conversione: menu telefono, barre di scorrimento, modulo che ricorda, pulsanti al modulo ----
+s=open('/tmp/w3/build7.py').read()
+JS4=r"""
+{{const nw=document.querySelector('.nav .wrap');const mb=document.createElement('button');mb.className='mbtn';mb.type='button';mb.setAttribute('aria-label','Apri il menu');mb.setAttribute('aria-expanded','false');mb.innerHTML='<i></i><i></i>';nw.appendChild(mb);
+ const mm=document.createElement('div');mm.id='mm';mm.setAttribute('aria-hidden','true');const ul=document.querySelector('.nav .links').cloneNode(true);ul.className='mml';mm.appendChild(ul);const mbk=document.querySelector('.nav .btn').cloneNode(true);mbk.classList.add('mmb');mm.appendChild(mbk);document.body.appendChild(mm);
+ const tg=o=>{{document.body.classList.toggle('mopen',o);mb.setAttribute('aria-expanded',o);mm.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''}};
+ mb.addEventListener('click',()=>tg(!document.body.classList.contains('mopen')));mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>tg(false)));addEventListener('keydown',e=>{{if(e.key==='Escape')tg(false)}});}}
+{{document.querySelectorAll('#reel,#lavori .cars,#tutto .tiles,.vrow,.ptiles').forEach(r=>{{const b=document.createElement('div');b.className='sbar';b.innerHTML='<i></i>';r.after(b);const up=()=>{{const sw=r.scrollWidth,cw=r.clientWidth;if(sw<=cw+4){{b.style.display='none';return}}b.style.display='';const w=cw/sw;const x=r.scrollLeft/(sw-cw)*(1-w);b.firstChild.style.width=(w*100)+'%';b.firstChild.style.transform='translateX('+(x/w*100)+'%)'}};r.addEventListener('scroll',()=>requestAnimationFrame(up),{{passive:true}});addEventListener('resize',up);up();setTimeout(up,1500)}});}}
+{{const K='wairen-modulo';const ids=['nome','tel','mail'];
+ let done=false;const save=()=>{{if(done)return;try{{const d={{}};f.querySelectorAll('input[id]').forEach(i=>{{if(i.type==='checkbox')d[i.id]=i.checked;else d[i.id]=i.value}});d.__s=+(pren.dataset.step||1);localStorage.setItem(K,JSON.stringify(d))}}catch(e){{}}}};
+ try{{const d=JSON.parse(localStorage.getItem(K)||'null');if(d){{f.querySelectorAll('input[id]').forEach(i=>{{if(!(i.id in d))return;if(i.type==='checkbox')i.checked=!!d[i.id];else i.value=d[i.id]}});
+  f.querySelectorAll('.chips2').forEach(g=>{{const v=(document.getElementById(g.dataset.for)||{{}}).value;g.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',!!v&&b.textContent===v))}});fh();if(d.__s>1&&d.__s<=3)go(d.__s);}}}}catch(e){{}}
+ f.addEventListener('input',save);f.addEventListener('change',save);f.addEventListener('click',()=>setTimeout(save,300));
+ f.addEventListener('submit',()=>setTimeout(()=>{{if(document.getElementById('ok').style.display==='block'){{done=true;try{{localStorage.removeItem(K)}}catch(e){{}}}}}},50));}}
+{{const fq=document.querySelector('#domande .faq');if(fq){{const p=document.createElement('p');p.className='faqcta';const a=document.querySelector('.nav .btn').cloneNode(true);p.appendChild(a);fq.appendChild(p)}}}}
+{{const toForm=e=>{{if(innerWidth>=900)return;const w=document.querySelector('#prenota .wiz')||document.getElementById('f');if(!w)return;e.preventDefault();document.body.classList.remove('mopen');document.body.style.overflow='';const y=w.getBoundingClientRect().top+scrollY-100;scrollTo({{top:y,behavior:'smooth'}})}};
+ document.addEventListener('click',e=>{{const a=e.target.closest('a[href="#prenota"]');if(a)toForm(e)}});}}
+"""
+s=s.replace("{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}","{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}setTimeout(()=>{{"+JS4+"}},0);",1)
+s=s.replace("/* domande */",""".mbtn{display:none}
+#mm{display:none}
+@media (max-width:899px){
+.mbtn{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;margin-right:-6px;background:none;border:0;cursor:pointer;padding:0 10px}
+.mbtn i{display:block;height:2px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.6,0,.2,1)}
+.mbtn i:last-child{width:60%;margin-left:auto;background:var(--red)}
+.mopen .mbtn i:first-child{transform:translateY(4px) rotate(45deg)}
+.mopen .mbtn i:last-child{width:100%;background:#fff;transform:translateY(-4px) rotate(-45deg)}
+#mm{display:flex;flex-direction:column;justify-content:center;position:fixed;inset:0;z-index:49;background:rgba(5,5,5,.97);padding:96px 28px 40px;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.mopen #mm{opacity:1;pointer-events:auto}
+.mml{list-style:none;display:flex;flex-direction:column;gap:6px}
+.mml a{display:block;padding:12px 0;font:600 34px/1.1 var(--disp);letter-spacing:-.03em;color:#fff;text-decoration:none;transform:translateY(16px);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+.mopen .mml a{transform:none;opacity:1}
+.mopen .mml li:nth-child(2) a{transition-delay:.05s}.mopen .mml li:nth-child(3) a{transition-delay:.1s}.mopen .mml li:nth-child(4) a{transition-delay:.15s}.mopen .mml li:nth-child(5) a{transition-delay:.2s}
+.mml a::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin:0 14px 6px 0;vertical-align:middle}
+#mm .mmb{display:flex!important;margin-top:36px;justify-content:center}
+.mopen #fix{opacity:0;pointer-events:none}
+.sbar{height:2px;margin-top:18px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;margin-right:var(--side)}
+.sbar i{display:block;height:100%;background:var(--red);border-radius:2px;transition:width .2s}
+}
+@media (min-width:900px){.sbar{display:none!important}}
+.faqcta{margin-top:40px;display:flex}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 21:00 statistiche Cloudflare Web Analytics (senza cookie). Il token è pubblico per natura ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("</body>","""<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "d5ba9aa43d384c8c8c63fec3ffe3eafb"}}'></script>
+</body>""",1)
+open('/tmp/w3/build7.py','w').write(s)
