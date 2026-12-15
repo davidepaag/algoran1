@@ -284,6 +284,31 @@ input:focus,select:focus{border-color:#fff;outline:none}
 #ok{border-radius:28px}
 @media (max-width:899px){.wiz{padding:20px;border-radius:22px;margin-top:28px}.st legend{font-size:22px}.chips2 button{font-size:14px;min-height:44px;padding:0 15px}}
 footer p a{display:inline-block;padding:12px 2px}
+#prog{position:fixed;top:0;left:0;width:100%;height:2px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.ch .cn{position:absolute;top:14px;right:18px;z-index:3;font:300 40px/1 var(--body);letter-spacing:-.04em;color:rgba(255,255,255,.88);text-shadow:0 2px 12px rgba(0,0,0,.45)}
+@media (min-width:900px){.ch .cn{top:auto;bottom:20px;right:22px;font-size:48px}}
+@keyframes kb{from{scale:1}to{scale:1.08}}
+.ch.in .fr img{animation:kb 16s ease-out forwards}
+@media (max-width:899px){
+.ch{padding:64px 10px 16px!important;gap:16px!important}
+.ch .fr{flex:1 1 auto!important}
+.ch .tx{height:38svh;display:flex;flex-direction:column;justify-content:flex-start}
+.ch .tx p:not(.disp):not(.sign){font-size:16px;line-height:1.5;color:#d6d6d6;max-width:34ch}
+.ch[data-v=a] .fr{position:absolute!important;inset:64px 10px 10px!important;width:auto!important;height:auto!important}
+.ch[data-v=a] .fr img{object-position:50% 30%!important}
+.ch[data-v=a] .fr::after{display:block!important;content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.95) 0,rgba(0,0,0,.78) 32%,rgba(0,0,0,.35) 52%,transparent 68%)}
+.ch[data-v=a] .tx{position:absolute!important;left:28px!important;right:28px!important;top:auto!important;bottom:30px!important;height:auto;z-index:2;padding:0!important}
+.ch[data-v=c] .tx{order:-1;height:auto;padding-top:8px}
+.ch[data-v=c] .tx .disp{font-size:54px!important;line-height:.96}
+.ch[data-v=c] .fr{order:2}
+.ch[data-v=c] .tx p:not(.disp){margin-top:14px}
+#tutto .tiles{grid-template-columns:1fr 1fr!important;overflow:visible!important;margin-right:0!important;padding-right:0!important;gap:10px!important}
+#tutto .tile2{border-radius:18px}
+#tutto .tile2 .ph{aspect-ratio:1/1}
+#tutto .tile2 p{display:none}
+#tutto .tile2 .tt{padding:12px 14px 14px}
+#tutto .tile2 h3{font-size:16px;margin-top:6px}
+}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
 details{border-bottom:1px solid var(--line)}
@@ -387,6 +412,7 @@ input,select{border-radius:14px}
 </style>
 </head>
 <body>
+<div id="prog" aria-hidden="true"></div>
 <nav class="nav" id="nav"><div class="wrap">
  <a class="logo" href="#top">wairen<b>.</b></a>
  <ul class="links"><li><a href="#lavori">I lavori</a></li><li><a href="#tutto">Cosa costruisci</a></li><li><a href="#metodo">Il metodo</a></li><li><a href="#percorso">Il percorso</a></li><li><a href="#domande">Domande</a></li></ul>
@@ -402,11 +428,11 @@ input,select{border-radius:14px}
  </div>
 </header>
 
-<section class="ch" data-p="t"><div class="amb" style="background-image:url(img/w15.webp)"></div><div class="fr"><img src="img/w15.webp" alt="Wairen in un loft luminoso, dietro di lui un sito, un'app, una telecamera e un rapporto fatti da una persona sola" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Le regole <em>sono cambiate.</em></p><p>Fino a ieri, per un sito, un video o un'app servivano un'agenzia, un budget e mesi di attesa. Oggi gli strumenti per costruirli esistono e costano poco.</p><p class="sign">Tu da che parte stai?</p></div></section>
-<section class="ch" data-p="t"><div class="amb" style="background-image:url(img/w03.webp)"></div><div class="fr"><img src="img/w03.webp" alt="Wairen mostra il telefono con la lista delle cose da fare: il sito, l'app per le prenotazioni, i video" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Ce l'hai anche tu, <em>una lista così.</em></p><p>Il sito da rifare, l'app per le prenotazioni, i video che vedi fare agli altri.</p></div></section>
-<section class="ch" data-p="b"><div class="amb" style="background-image:url(img/w04.webp)"></div><div class="fr"><img src="img/w04.webp" alt="Wairen seduto tra scatole mai aperte con il cartellino del prezzo rosso e fatture per terra" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Ogni anno <em>un pezzo nuovo.</em></p><p>Il corso, il programma del momento, il preventivo dell'agenzia. E la lista resta uguale.</p></div></section>
-<section class="ch" data-p="b"><div class="amb" style="background-image:url(img/w16.webp)"></div><div class="fr"><img src="img/w16.webp" alt="Wairen davanti a una vetrina dove ogni pezzo si vende a parte, col suo cartellino rosso" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Non è colpa tua. <em>È il sistema dei pezzi.</em></p><p>Chi ti vende un pezzo alla volta guadagna proprio quando torni a ricomprarne un altro.</p></div></section>
-<section class="ch" data-p="t"><div class="amb" style="background-image:url(img/w05.webp)"></div><div class="fr"><img src="img/w05.webp" alt="Wairen in una galleria buia tra strumenti esposti e scollegati, con un cavo rosso staccato in mano" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Gli strumenti ci sono. <em>Nessuno li collega.</em></p><p>Quello che manca è sapere come si ragiona con l'IA e come si mettono in fila gli strumenti, fino al lavoro finito.</p></div></section>
+<section class="ch" data-p="t" data-v="a"><div class="amb" style="background-image:url(img/w15.webp)"></div><div class="fr"><span class="cn">01</span><img src="img/w15.webp" alt="Wairen in un loft luminoso, dietro di lui un sito, un'app, una telecamera e un rapporto fatti da una persona sola" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Le regole <em>sono cambiate.</em></p><p>Fino a ieri, per un sito, un video o un'app servivano un'agenzia, un budget e mesi di attesa. Oggi gli strumenti per costruirli esistono e costano poco.</p><p class="sign">Tu da che parte stai?</p></div></section>
+<section class="ch" data-p="t" data-v="b"><div class="amb" style="background-image:url(img/w03.webp)"></div><div class="fr"><span class="cn">02</span><img src="img/w03.webp" alt="Wairen mostra il telefono con la lista delle cose da fare: il sito, l'app per le prenotazioni, i video" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Ce l'hai anche tu, <em>una lista così.</em></p><p>Il sito da rifare, l'app per le prenotazioni, i video che vedi fare agli altri.</p></div></section>
+<section class="ch" data-p="b" data-v="a"><div class="amb" style="background-image:url(img/w04.webp)"></div><div class="fr"><span class="cn">03</span><img src="img/w04.webp" alt="Wairen seduto tra scatole mai aperte con il cartellino del prezzo rosso e fatture per terra" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Ogni anno <em>un pezzo nuovo.</em></p><p>Il corso, il programma del momento, il preventivo dell'agenzia. E la lista resta uguale.</p></div></section>
+<section class="ch" data-p="b" data-v="b"><div class="amb" style="background-image:url(img/w16.webp)"></div><div class="fr"><span class="cn">04</span><img src="img/w16.webp" alt="Wairen davanti a una vetrina dove ogni pezzo si vende a parte, col suo cartellino rosso" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Non è colpa tua. <em>È il sistema dei pezzi.</em></p><p>Chi ti vende un pezzo alla volta guadagna proprio quando torni a ricomprarne un altro.</p></div></section>
+<section class="ch" data-p="t" data-v="c"><div class="amb" style="background-image:url(img/w05.webp)"></div><div class="fr"><span class="cn">05</span><img src="img/w05.webp" alt="Wairen in una galleria buia tra strumenti esposti e scollegati, con un cavo rosso staccato in mano" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Gli strumenti ci sono. <em>Nessuno li collega.</em></p><p>Quello che manca è sapere come si ragiona con l'IA e come si mettono in fila gli strumenti, fino al lavoro finito.</p></div></section>
 <section class="stk" id="lavori">
  <div class="wrap">
   <div class="head rv">
@@ -515,8 +541,8 @@ input,select{border-radius:14px}
  </div>
 </section>
 
-<section class="ch" data-p="b"><div class="amb" style="background-image:url(img/w12.webp)"></div><div class="fr"><img src="img/w12.webp" alt="Wairen all'alba su un tetto con la lista tutta spuntata in rosso" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Il 31 gennaio <em>la riapri.</em></p><p>E la prima voce è spuntata, fatta con le tue mani. Sai già come fare la seconda.</p></div></section>
-<section class="ch" data-p="t"><div class="amb" style="background-image:url(img/w13.webp)"></div><div class="fr"><img src="img/w13.webp" alt="Wairen chiude un cassetto nero con dentro il foglio della lista" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">La lista non si accorcia <em>da sola.</em></p><p>Oppure la rimetti nel cassetto e tra un anno la riapri uguale.</p><p><a class="btn" href="#prenota">Prenota la chiamata</a></p></div></section>
+<section class="ch" data-p="b" data-v="a"><div class="amb" style="background-image:url(img/w12.webp)"></div><div class="fr"><span class="cn">06</span><img src="img/w12.webp" alt="Wairen all'alba su un tetto con la lista tutta spuntata in rosso" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">Il 31 gennaio <em>la riapri.</em></p><p>E la prima voce è spuntata, fatta con le tue mani. Sai già come fare la seconda.</p></div></section>
+<section class="ch" data-p="t" data-v="b"><div class="amb" style="background-image:url(img/w13.webp)"></div><div class="fr"><span class="cn">07</span><img src="img/w13.webp" alt="Wairen chiude un cassetto nero con dentro il foglio della lista" width="1080" height="1920" decoding="async" loading="lazy"></div><div class="tx rv"><p class="disp">La lista non si accorcia <em>da sola.</em></p><p>Oppure la rimetti nel cassetto e tra un anno la riapri uguale.</p><p><a class="btn" href="#prenota">Prenota la chiamata</a></p></div></section>
 <section class="stk" id="prenota">
  <div class="wrap form">
   <div class="rv">
@@ -576,7 +602,9 @@ input,select{border-radius:14px}
 const nav=document.getElementById('nav'),fix=document.getElementById('fix'),pren=document.getElementById('prenota');
 const onScroll=()=>{nav.classList.toggle('on',scrollY>40);const pr=pren.getBoundingClientRect();
  const cb=[...document.querySelectorAll('.ch .btn')].some(b=>{const r=b.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
- fix.classList.toggle('on',scrollY>innerHeight*.9&&pr.top>innerHeight&&!cb);};
+ const ic=[...document.querySelectorAll('.ch')].some(c=>{const r=c.getBoundingClientRect();return r.top<=4&&r.bottom>=innerHeight-4});
+ fix.classList.toggle('on',scrollY>innerHeight*.9&&pr.top>innerHeight&&!cb&&!ic);
+ document.getElementById('prog').style.transform='scaleX('+Math.min(1,scrollY/(document.documentElement.scrollHeight-innerHeight))+')';};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const stk=[...document.querySelectorAll('.stk,.ch')];
 let VH=document.documentElement.clientHeight,VW=innerWidth;

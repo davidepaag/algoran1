@@ -370,3 +370,40 @@ open('/tmp/w3/build7.py','w').write(s)
 s=open('/tmp/w3/build7.py').read()
 s=s.replace("/* domande */","footer p a{display:inline-block;padding:12px 2px}\n/* domande */",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 18:00 Davide «vai proviamo»: migliorie di design ----
+s=open('/tmp/w3/build7.py').read()
+import re as _re
+_v=iter(['a','b','a','b','c','a','b']);_n=iter(range(1,8))
+s=_re.sub(r'<section class="ch" data-p="(\w)">(<div class="amb"[^>]*></div><div class="fr">)',lambda m:f'<section class="ch" data-p="{m.group(1)}" data-v="{next(_v)}">'+m.group(2)+f'<span class="cn">0{next(_n)}</span>',s)
+s=s.replace('<body>\n','<body>\n<div id="prog" aria-hidden="true"></div>\n',1)
+s=s.replace("/* domande */","""#prog{position:fixed;top:0;left:0;width:100%;height:2px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.ch .cn{position:absolute;top:14px;right:18px;z-index:3;font:300 40px/1 var(--body);letter-spacing:-.04em;color:rgba(255,255,255,.88);text-shadow:0 2px 12px rgba(0,0,0,.45)}
+@media (min-width:900px){.ch .cn{top:auto;bottom:20px;right:22px;font-size:48px}}
+@keyframes kb{from{scale:1}to{scale:1.08}}
+.ch.in .fr img{animation:kb 16s ease-out forwards}
+@media (max-width:899px){
+.ch{padding:64px 10px 16px!important;gap:16px!important}
+.ch .fr{flex:1 1 auto!important}
+.ch .tx{height:38svh;display:flex;flex-direction:column;justify-content:flex-start}
+.ch .tx p:not(.disp):not(.sign){font-size:16px;line-height:1.5;color:#d6d6d6;max-width:34ch}
+.ch[data-v=a] .fr{position:absolute!important;inset:64px 10px 10px!important;width:auto!important;height:auto!important}
+.ch[data-v=a] .fr img{object-position:50% 30%!important}
+.ch[data-v=a] .fr::after{display:block!important;content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.95) 0,rgba(0,0,0,.78) 32%,rgba(0,0,0,.35) 52%,transparent 68%)}
+.ch[data-v=a] .tx{position:absolute!important;left:28px!important;right:28px!important;top:auto!important;bottom:30px!important;height:auto;z-index:2;padding:0!important}
+.ch[data-v=c] .tx{order:-1;height:auto;padding-top:8px}
+.ch[data-v=c] .tx .disp{font-size:54px!important;line-height:.96}
+.ch[data-v=c] .fr{order:2}
+.ch[data-v=c] .tx p:not(.disp){margin-top:14px}
+#tutto .tiles{grid-template-columns:1fr 1fr!important;overflow:visible!important;margin-right:0!important;padding-right:0!important;gap:10px!important}
+#tutto .tile2{border-radius:18px}
+#tutto .tile2 .ph{aspect-ratio:1/1}
+#tutto .tile2 p{display:none}
+#tutto .tile2 .tt{padding:12px 14px 14px}
+#tutto .tile2 h3{font-size:16px;margin-top:6px}
+}
+/* domande */""",1)
+old="fix.classList.toggle('on',scrollY>innerHeight*.9&&pr.top>innerHeight&&!cb);"
+assert old in s
+s=s.replace(old,"const ic=[...document.querySelectorAll('.ch')].some(c=>{{const r=c.getBoundingClientRect();return r.top<=4&&r.bottom>=innerHeight-4}});\n fix.classList.toggle('on',scrollY>innerHeight*.9&&pr.top>innerHeight&&!cb&&!ic);\n document.getElementById('prog').style.transform='scaleX('+Math.min(1,scrollY/(document.documentElement.scrollHeight-innerHeight))+')';",1)
+open('/tmp/w3/build7.py','w').write(s)
