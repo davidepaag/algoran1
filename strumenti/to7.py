@@ -553,3 +553,36 @@ s=s.replace("/* domande */","""@media (max-width:899px){
 }
 /* domande */""",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 19:30 secondo collaudo: sezione dopo i capitoli non spostata, etichette leggibili, schermi bassi ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */","""@media (max-width:899px){
+.ch+:not(.ch){top:0!important}
+.pin b{font-size:11.5px!important}
+}
+@media (max-width:899px) and (max-height:700px) and (orientation:portrait){
+.hero .card2{height:36svh!important;min-height:0!important;max-height:none!important}
+.hero h1{font-size:30px!important}
+.hero .lead{font-size:14px!important}
+.hero .wrap{padding-top:14px!important}
+.hero .go{margin-top:14px!important}
+}
+@media (max-height:500px) and (orientation:landscape){
+.ch{position:relative!important;height:auto!important;min-height:100svh!important}
+.ch .tx{opacity:1!important}.ch .fr{opacity:1!important}
+}
+@media (min-width:900px){
+.nav a:not(.btn){padding:10px 6px}
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 19:35 rete lenta: se il video non parte in tempo resta la foto e il video non parte più (niente doppia faccia) ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("setTimeout(()=>{{if(!hv.classList.contains('on'))document.querySelector('.hero').classList.add('nov')}},2500)","setTimeout(()=>{{if(!hv.classList.contains('on')){{document.querySelector('.hero').classList.add('nov');hv.pause();hv.removeAttribute('src');hv.load();hv.style.display='none'}}}},2500)",1)
+open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 19:38 icona per la schermata Home del telefono ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('<meta name="theme-color" content="#070707">','<link rel="apple-touch-icon" href="img/icona.png">',1)
+open('/tmp/w3/build7.py','w').write(s)

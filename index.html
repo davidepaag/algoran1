@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://algoran1.pages.dev/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#070707">
+<link rel="apple-touch-icon" href="img/icona.png">
 <link rel="preload" href="font/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d7141e'/%3E%3Ctext x='16' y='24' font-family='Impact,Arial' font-size='22' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
@@ -393,6 +393,24 @@ footer p a{display:inline-block;padding:12px 2px}
 @media (max-width:899px){
 .ch+:not(.ch){border-top:1px solid rgba(255,255,255,.14);border-radius:28px 28px 0 0;box-shadow:0 -30px 60px rgba(0,0,0,.9);position:relative;z-index:2}
 }
+@media (max-width:899px){
+.ch+:not(.ch){top:0!important}
+.pin b{font-size:11.5px!important}
+}
+@media (max-width:899px) and (max-height:700px) and (orientation:portrait){
+.hero .card2{height:36svh!important;min-height:0!important;max-height:none!important}
+.hero h1{font-size:30px!important}
+.hero .lead{font-size:14px!important}
+.hero .wrap{padding-top:14px!important}
+.hero .go{margin-top:14px!important}
+}
+@media (max-height:500px) and (orientation:landscape){
+.ch{position:relative!important;height:auto!important;min-height:100svh!important}
+.ch .tx{opacity:1!important}.ch .fr{opacity:1!important}
+}
+@media (min-width:900px){
+.nav a:not(.btn){padding:10px 6px}
+}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
 details{border-bottom:1px solid var(--line)}
@@ -707,7 +725,7 @@ const lbClose=()=>{lb.classList.remove('on');lbv.pause();lbv.removeAttribute('sr
 document.querySelectorAll('.vc').forEach(c=>c.addEventListener('click',()=>{const v=c.querySelector('video'),src=v.querySelector('source').src;const cap=c.parentElement.querySelector('.cap b');
  lbv.src=src;lbv.poster=v.poster;lbc.textContent=cap?cap.textContent:'';lb.classList.add('on');document.body.style.overflow='hidden';lbv.play().catch(()=>{});}));
 document.getElementById('lbx').addEventListener('click',lbClose);lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});addEventListener('keydown',e=>{if(e.key==='Escape')lbClose()});
-{const hv=document.querySelector('.hero .hv');if(hv){const dk=matchMedia('(min-width:900px)').matches;hv.loop=false;hv.src=dk?'vid/hero-d.mp4':'vid/hero-m.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'),{once:true});setTimeout(()=>{if(!hv.classList.contains('on'))document.querySelector('.hero').classList.add('nov')},2500);hv.play().catch(()=>{});}}
+{const hv=document.querySelector('.hero .hv');if(hv){const dk=matchMedia('(min-width:900px)').matches;hv.loop=false;hv.src=dk?'vid/hero-d.mp4':'vid/hero-m.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'),{once:true});setTimeout(()=>{if(!hv.classList.contains('on')){document.querySelector('.hero').classList.add('nov');hv.pause();hv.removeAttribute('src');hv.load();hv.style.display='none'}},2500);hv.play().catch(()=>{});}}
 {const d0=document.querySelector('#domande details');if(d0)d0.open=true;}
 const f=document.getElementById('f'),err=document.getElementById('err');
 const wn=document.getElementById('wn'),wb=document.getElementById('wb');
