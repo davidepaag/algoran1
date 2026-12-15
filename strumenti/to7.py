@@ -586,3 +586,48 @@ open('/tmp/w3/build7.py','w').write(s)
 s=open('/tmp/w3/build7.py').read()
 s=s.replace('<meta name="theme-color" content="#070707">','<link rel="apple-touch-icon" href="img/icona.png">',1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 19:40 design da serie: titoli che si accendono, bande da cinema, vetrina stile Netflix, barrato che si disegna ----
+s=open('/tmp/w3/build7.py').read()
+JS=r"""
+{{const hs=[...document.querySelectorAll('section h2')];
+ hs.forEach(h=>{{const walk=n=>{{[...n.childNodes].forEach(c=>{{if(c.nodeType===3){{const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{{if(!t)return;if(/^\s+$/.test(t))f.appendChild(document.createTextNode(t));else{{const sp=document.createElement('span');sp.className='w';sp.textContent=t;f.appendChild(sp)}}}});c.replaceWith(f)}}else if(c.nodeType===1)walk(c)}})}};walk(h);h.__w=[...h.querySelectorAll('.w')];h.classList.add('lit')}});
+ const lit=()=>{{const vh=innerHeight;hs.forEach(h=>{{const r=h.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const p=Math.min(1,Math.max(0,(vh*.9-r.top)/(vh*.4)));const k=Math.ceil(p*h.__w.length);h.__w.forEach((w,i)=>w.classList.toggle('on',i<k))}})}};
+ let q=0;addEventListener('scroll',()=>{{if(!q){{q=1;requestAnimationFrame(()=>{{q=0;lit()}})}}}},{{passive:true}});lit();}}
+{{const c2=document.querySelector('.hero .card2');if(c2){{['t','b'].forEach(x=>{{const d=document.createElement('i');d.className='cbar cbar-'+x;c2.appendChild(d)}})}}}}
+{{const rows=document.querySelectorAll('.cmp .r');const io2=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('on');io2.unobserve(e.target)}}}}),{{threshold:.7}});rows.forEach(r=>io2.observe(r));}}
+{{const reel=document.getElementById('reel');if(reel){{const fs=[...reel.querySelectorAll('.vf')];const dk=matchMedia('(min-width:900px)').matches;
+ vo.disconnect();
+ const setCur=f=>{{fs.forEach(x=>{{const v=x.querySelector('video');const on=x===f;x.classList.toggle('cur',on);if(on){{v.preload='auto';v.play().catch(()=>{{}})}}else{{v.pause()}}}})}};
+ if(dk){{fs.forEach(f=>f.addEventListener('mouseenter',()=>{{reel.classList.add('hov');setCur(f)}}));reel.addEventListener('mouseleave',()=>{{reel.classList.remove('hov');setCur(null)}});}}
+ else{{reel.classList.add('mob');const pick=()=>{{const r=reel.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){{setCur(null);return}}const cx=r.left+r.width*.4;let b=null,bd=1e9;fs.forEach(f=>{{const fr=f.getBoundingClientRect();const d=Math.abs(fr.left+fr.width/2-cx);if(d<bd){{bd=d;b=f}}}});if(!b.classList.contains('cur'))setCur(b)}};
+  reel.addEventListener('scroll',()=>requestAnimationFrame(pick),{{passive:true}});addEventListener('scroll',()=>requestAnimationFrame(pick),{{passive:true}});pick();}}
+}}}}
+"""
+s=s.replace("{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}","{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}"+JS,1)
+s=s.replace("/* domande */","""h2.lit .w{transition:color .35s ease}
+h2.lit .w:not(.on){color:#3a3a3a!important}
+h2.lit em .w:not(.on){color:#4d1013!important}
+.hero .card2{position:relative;overflow:hidden}
+.cbar{position:absolute;left:0;right:0;height:14%;background:#000;z-index:3;pointer-events:none;animation:cbo 1.8s cubic-bezier(.7,0,.2,1) .5s both}
+.cbar-t{top:0;transform-origin:50% 0}.cbar-b{bottom:0;transform-origin:50% 100%}
+@keyframes cbo{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+.cmp .r h3 s{text-decoration:none;position:relative;display:inline-block}
+.cmp .r h3 s::after{content:'';position:absolute;left:-2px;right:-2px;top:52%;height:3px;border-radius:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s cubic-bezier(.6,0,.2,1) .25s}
+.cmp .r.on h3 s::after{transform:scaleX(1)}
+.cmp .r:not(.us) p{transition:opacity .6s ease .9s}
+.cmp .r.on:not(.us) p{opacity:.55}
+.reel .vf{transition:opacity .45s ease,transform .45s ease}
+.reel .vc video{transition:opacity .3s}
+@media (min-width:900px){
+.reel{overflow:visible}
+.reel.hov .vf:not(.cur){opacity:.4;transform:scale(.97)}
+.reel .vf.cur{transform:scale(1.07);z-index:2}
+.reel .vf.cur .vc{box-shadow:0 30px 60px rgba(0,0,0,.7);border-color:rgba(255,255,255,.25)}
+}
+@media (max-width:899px){
+.reel.mob .vf:not(.cur){opacity:.45;transform:scale(.94)}
+.reel.mob .vf.cur .vc{border-color:rgba(255,255,255,.25)}
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
