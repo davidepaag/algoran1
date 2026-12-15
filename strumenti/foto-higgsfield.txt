@@ -26,3 +26,4 @@ v2 4029948a-b36d-4b32-a0f8-3b13cee1d74a app in mano (indicazioni)
 v4 6ff41b3f-5b62-4be3-a909-913cb80be1c4 ricerche sul tavolo (indicazioni)
 v3 bf14396e-e3a3-4af4-b23f-216946ed12ae sala pubblicità (indicazioni)
 v5 fe05a1ce-cb4e-40fd-aba6-925fee9be8a2 sicurezza, stanza chiusa
+v1 7cbb024e-8c6a-41d6-a44d-430ca3a5a4b7 gestionale sul muro (indicazioni)
