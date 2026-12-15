@@ -611,6 +611,25 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;bac
  #nx::before{width:18px!important;height:18px!important}
  #nx i{bottom:9px;height:2px;left:29px;width:calc(100% - 33px)}
 }
+/* misure testo */
+@media (max-width:899px){
+ section p,section li,.faq p{font-size:17px;line-height:27px}
+ .head>.mu,section:not(.hero) .lead,.ch .tx p:not(.disp):not(.sign){font-size:17px!important;line-height:27px!important}
+ figcaption,.cap span,p.small,.pt p,.vt p,.tt p,.step p,.cmp .r p,.sicl p,.incl li,.pnote,.nums span,.chips2 button,#prenota label,#prenota input,#prenota textarea{font-size:15px!important;line-height:22px!important}
+ .eyb,.tag,.pin b,#coda dt,.cvh small,.n2{font-size:12px!important}
+ .btn,button.btn,a.btn{font-size:16px!important}
+ .hero .lead{font-size:16px!important;line-height:24px!important}
+ footer p,footer a,footer span{font-size:13px!important;line-height:20px!important}
+}
+@media (max-width:899px) and (max-height:700px) and (orientation:portrait){.hero .lead{font-size:15px!important;line-height:22px!important}}
+@media (min-width:900px){
+ section p,section li,.faq p{font-size:17px;line-height:28px}
+ figcaption,.cap span,p.small,.pnote{font-size:15px!important;line-height:22px!important}
+ .pt p,.vt p,.tt p,.step p,.cmp .r p,.sicl p{font-size:16px!important;line-height:25px!important}
+ .btn{font-size:16px}
+ .eyb,#coda dt,.n2{font-size:12px!important}
+ footer p,footer a,footer span{font-size:13px!important}
+}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
 details{border-bottom:1px solid var(--line)}

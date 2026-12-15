@@ -996,3 +996,26 @@ s=s.replace("/* domande */","""@media (max-width:899px){
 }
 /* domande */""",1)
 open('/tmp/w3/build7.py','w').write(s)
+# ---- 22:00 scritte più grandi (Apple: testo 17 pt, minimo 11; Lighthouse: almeno 12 px) ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */","""/* misure testo */
+@media (max-width:899px){
+ section p,section li,.faq p{font-size:17px;line-height:27px}
+ .head>.mu,section:not(.hero) .lead,.ch .tx p:not(.disp):not(.sign){font-size:17px!important;line-height:27px!important}
+ figcaption,.cap span,p.small,.pt p,.vt p,.tt p,.step p,.cmp .r p,.sicl p,.incl li,.pnote,.nums span,.chips2 button,#prenota label,#prenota input,#prenota textarea{font-size:15px!important;line-height:22px!important}
+ .eyb,.tag,.pin b,#coda dt,.cvh small,.n2{font-size:12px!important}
+ .btn,button.btn,a.btn{font-size:16px!important}
+ .hero .lead{font-size:16px!important;line-height:24px!important}
+ footer p,footer a,footer span{font-size:13px!important;line-height:20px!important}
+}
+@media (max-width:899px) and (max-height:700px) and (orientation:portrait){.hero .lead{font-size:15px!important;line-height:22px!important}}
+@media (min-width:900px){
+ section p,section li,.faq p{font-size:17px;line-height:28px}
+ figcaption,.cap span,p.small,.pnote{font-size:15px!important;line-height:22px!important}
+ .pt p,.vt p,.tt p,.step p,.cmp .r p,.sicl p{font-size:16px!important;line-height:25px!important}
+ .btn{font-size:16px}
+ .eyb,#coda dt,.n2{font-size:12px!important}
+ footer p,footer a,footer span{font-size:13px!important}
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
