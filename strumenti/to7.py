@@ -45,25 +45,27 @@ input,select{{border-radius:14px}}
 @media (max-width:899px){{
  .nav{{top:10px;left:10px;right:10px}} .nav .wrap{{height:48px;padding:0 6px 0 16px}} .logo{{font-size:19px}}
  .hero{{padding:0 0 40px}}
- .hero .card2{{position:relative;inset:auto;margin:0;border-radius:0 0 28px 28px;height:66svh;min-height:440px}}
- .hero picture{{height:100%;min-height:0}} .hero picture img{{object-position:50% 18%}}
- .hero .shade{{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(7,7,7,.85),rgba(7,7,7,0));z-index:1;pointer-events:none}}
+ .hero .card2{{position:relative;inset:auto;margin:70px 10px 0;border-radius:28px;height:56svh;min-height:400px}}
+ .hero picture{{position:absolute;inset:0;height:100%;min-height:0}} .hero picture img{{object-position:55% 12%}}
+ .hero .shade{{display:none}}
  .hero::after{{display:none}}
- .hero .wrap{{margin-top:-96px;position:relative;z-index:2}}
- h1{{font-size:46px}} h2{{font-size:38px}}
+ .hero .wrap{{margin-top:28px;position:relative;z-index:2}}
+ h1{{font-size:44px}} h2{{font-size:38px}}
  .lead{{font-size:17px;line-height:26px}}
  .go{{gap:16px}}
  .btn{{min-height:54px}}
- .ch .fr{{inset:auto 0 0 0;height:56svh}} .ch .fr img{{object-position:50% 42%}}
- .ch .fr::after{{background:linear-gradient(180deg,#000 0,rgba(0,0,0,0) 28%)!important}}
- .ch .amb{{display:none}}
- .ch .tx{{top:84px!important;bottom:auto!important;transform:none!important}}
- .ch[data-p=c] .tx{{top:50%!important;transform:translateY(-50%)!important}}
- .tx .disp{{font-size:34px}} .tx p:not(.disp){{margin-top:14px;font-size:16px;line-height:24px}} .tx .sign{{font-size:22px!important}}
+ .stk{{position:relative!important;top:auto!important}}
+ .ch{{display:flex;flex-direction:column;padding:72px 10px 86px}}
+ .ch .tx{{position:static!important;transform:none!important;padding:0 6px;left:auto;right:auto}}
+ .ch .fr{{position:relative;inset:auto;flex:1;min-height:0;margin-top:20px;border-radius:24px}}
+ .ch .fr img{{object-position:50% 35%}}
+ .ch .fr::after{{display:none}} .ch .amb{{display:none}}
+ .ch[data-p=c]{{justify-content:center}}
+ .tx .disp{{font-size:34px}} .tx p:not(.disp){{margin-top:12px;font-size:16px;line-height:24px}} .tx .sign{{font-size:22px!important;margin-top:14px}}
  .ch[data-p=c] .tx .disp{{font-size:40px}}
 }}
 """
-R("/* scorrimento a strati",css_add+"/* scorrimento a strati")
+i_=s.index('"""\n\nVIDS'); s=s[:i_]+css_add+s[i_:]
 # apertura: foto in una carta arrotondata
 R("<picture><source","<div class=\"card2\"><picture><source")
 R("fetchpriority=\"high\"></picture>","fetchpriority=\"high\"></picture><div class=\"shade\"></div></div>")
