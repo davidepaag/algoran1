@@ -473,3 +473,15 @@ document.querySelectorAll('.vc').forEach(c=>c.addEventListener('click',()=>{{con
 document.getElementById('lbx').addEventListener('click',lbClose);lb.addEventListener('click',e=>{{if(e.target===lb)lbClose()}});addEventListener('keydown',e=>{{if(e.key==='Escape')lbClose()}});
 {{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}""",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 18:18 video in loop nell'apertura (MAGI-2) ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('<div class="shade"></div></div>','<video class="hv" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><div class="shade"></div></div>',1)
+s=s.replace("/* domande */",""".hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;opacity:0;transition:opacity .8s ease}
+.hero .hv.on{opacity:1}
+@media (min-width:900px){.hero .hv{inset:0 auto 0 0;width:132%;object-position:50% 40%}}
+@media (max-width:899px){.hero .hv{object-position:50% 12%}}
+/* domande */""",1)
+s=s.replace("{{const d0=document.querySelector('#domande details');","""{{const hv=document.querySelector('.hero .hv');if(hv){{const dk=matchMedia('(min-width:900px)').matches;hv.loop=!dk;hv.src=dk?'vid/hero-d.mp4':'vid/hero-m.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'),{{once:true}});hv.play().catch(()=>{{}});}}}}
+{{const d0=document.querySelector('#domande details');""",1)
+open('/tmp/w3/build7.py','w').write(s)
