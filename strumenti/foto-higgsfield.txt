@@ -13,3 +13,11 @@
 13 https://d8j0ntlcm91z4.cloudfront.net/user_300zYnQahGMtkkt5hEZMNq4hMHI/hf_20261215_145120_a9955d25-0a3a-4cda-9985-5d4c0739ef43.9bed41305329b12662a7a0178b409ff241847c6ce79f7bea4079c0d0565a0817.png
 14 https://d8j0ntlcm91z4.cloudfront.net/user_300zYnQahGMtkkt5hEZMNq4hMHI/hf_20261215_145117_839ffd5b-0427-4812-8507-e8162a805118.a07f9cfd38ef7d558208cfba7a83ad5a17a321cafa89d54f5bcc522320855582.png
 15 7092ea05-f304-45eb-99e6-642bb363e746
+t1 0608e5c0 gestionali
+t2 194b47b0 app azienda
+t3 2672f52b ricerche
+t4 a08fc102 pubblicita
+t5 ca09b654 siti
+t6 c6921409 video
+t7 58a57b3c social
+t8 a0ed355a collegato

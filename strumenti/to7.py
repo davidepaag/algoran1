@@ -83,7 +83,7 @@ TILES=[("Gestionali su misura","Clienti, ordini, magazzino, turni: il programma 
 ("Video e foto","Spot, contenuti e un personaggio come me, con la sua voce."),
 ("Contenuti per i social","Caroselli, storie e piani del mese, preparati in automatico."),
 ("Tutto collegato","Gli strumenti che si passano il lavoro uno con l'altro, senza che tu debba copiare e incollare.")]
-tiles=''.join(f'<article class="tile2 rv"><span class="n2">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(TILES))
+tiles=''.join(f'<article class="tile2 rv"><div class="ph"><img src="img/t{i+1}.webp" alt="Wairen: {t}" loading="lazy" width="900" height="1125"></div><div class="tt"><span class="n2">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></div></article>' for i,(t,d) in enumerate(TILES))
 sec=f'''<section class="alt stk" id="tutto">
  <div class="wrap">
   <div class="head rv">
@@ -98,12 +98,15 @@ sec=f'''<section class="alt stk" id="tutto">
 a=s.index('<section class="alt stk" id="metodo">')
 s=s[:a]+sec+s[a:]
 s=s.replace("/* scorrimento a strati",""".tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
-.tile2{background:var(--g2);border:1px solid var(--line);border-radius:24px;padding:28px;min-height:240px;display:flex;flex-direction:column}
-.tile2 .n2{font:600 14px/1 var(--body);color:var(--red);letter-spacing:.04em}
-.tile2 h3{margin-top:auto;padding-top:48px;font:600 22px/1.15 var(--disp);letter-spacing:-.03em}
-.tile2 p{margin-top:10px;font-size:15px;line-height:22px;color:var(--mu)}
-@media (max-width:1100px){.tiles{grid-template-columns:1fr 1fr}}
-@media (max-width:899px){.tiles{gap:10px;margin-top:40px}.tile2{padding:20px;min-height:200px;border-radius:20px}.tile2 h3{font-size:18px;padding-top:28px}.tile2 p{font-size:14px;line-height:20px}}
+.tile2{background:var(--g2);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.tile2 .ph{aspect-ratio:4/5;border:0;border-radius:0}
+.tile2 .ph img{transition:transform .8s ease}.tile2:hover .ph img{transform:scale(1.04)}
+.tile2 .tt{padding:20px 22px 24px}
+.tile2 .n2{font:600 13px/1 var(--body);color:var(--red);letter-spacing:.04em}
+.tile2 h3{margin-top:12px;font:600 21px/1.15 var(--disp);letter-spacing:-.03em}
+.tile2 p{margin-top:8px;font-size:15px;line-height:22px;color:var(--mu)}
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(8,46%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(var(--side)*-1);padding-right:var(--side)}.tiles::-webkit-scrollbar{display:none}.tile2{scroll-snap-align:start}}
+@media (max-width:899px){.tiles{grid-template-columns:repeat(8,78%);gap:12px;margin-top:40px}.tile2 h3{font-size:19px}.tile2 p{font-size:14px;line-height:20px}}
 /* scorrimento a strati""",1)
 R_old='<p class="lead">Impari a usare l\'intelligenza artificiale sul tuo progetto vero, finché non lo sai rifare da solo.</p>'
 assert R_old in s
