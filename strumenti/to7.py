@@ -670,3 +670,45 @@ s=open('/tmp/w3/build7.py').read()
 s=s.replace("/* domande */","""@media (min-width:900px){.ch.fin{padding-left:max(40px,calc((100vw - 1150px)/2))!important}}
 /* domande */""",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 20:05 design 3: menu che segue, domande morbide, modulo che reagisce, pulsante in vetro ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("const go=n=>{{document.querySelectorAll('.st')","const go=n=>{{pren.dataset.step=n;document.querySelectorAll('.st')",1)
+JS3=r"""
+{{const ls=[...document.querySelectorAll('.nav .links a')];const cur=()=>{{const e=document.elementFromPoint(innerWidth/2,innerHeight*.4);const sec=e&&e.closest('section[id],header[id]');const id=sec?sec.id:'';ls.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id))}};
+ let q3=0;addEventListener('scroll',()=>{{if(!q3){{q3=1;requestAnimationFrame(()=>{{q3=0;cur()}})}}}},{{passive:true}});setTimeout(cur,300);}}
+{{document.querySelectorAll('#domande details').forEach(d=>{{const sm=d.querySelector('summary'),bd=d.querySelector('p');sm.addEventListener('click',ev=>{{ev.preventDefault();if(d.__a)return;
+ if(!d.open){{d.open=true;const h=bd.offsetHeight;d.__a=bd.animate([{{height:'0px',opacity:0}},{{height:h+'px',opacity:1}}],{{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'}});d.__a.onfinish=()=>{{d.__a=null}}}}
+ else{{d.classList.add('closing');const h=bd.offsetHeight;d.__a=bd.animate([{{height:h+'px',opacity:1}},{{height:'0px',opacity:0}}],{{duration:300,easing:'ease-in'}});d.__a.onfinish=()=>{{d.open=false;d.classList.remove('closing');d.__a=null}}}}}})}});}}
+"""
+s=s.replace("{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}","{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}"+JS3,1)
+s=s.replace("/* domande */","""@media (min-width:900px){
+.nav .links a{position:relative}
+.nav .links a::after{content:'';position:absolute;left:6px;right:6px;bottom:2px;height:2px;border-radius:2px;background:var(--red);transform:scaleX(0);transition:transform .4s cubic-bezier(.6,0,.2,1)}
+.nav .links a.cur{color:#fff}
+.nav .links a.cur::after{transform:scaleX(1)}
+}
+#domande details p{overflow:hidden}
+#domande details[open] p{animation:none}
+#domande summary::after{content:"+"!important;transition:transform .35s cubic-bezier(.6,0,.2,1);transform-origin:50% 50%;display:inline-block;width:20px;text-align:center}
+#domande details[open]:not(.closing) summary::after{transform:rotate(45deg)}
+#prenota .form>.ph img{transition:scale 1.4s cubic-bezier(.2,.7,.2,1);scale:1}
+#prenota[data-step="2"] .form>.ph img{scale:1.07}
+#prenota[data-step="3"] .form>.ph img{scale:1.14}
+#ok{animation:okin .8s cubic-bezier(.2,.7,.2,1) both}
+#ok strong{animation:okin .8s cubic-bezier(.2,.7,.2,1) .15s both}
+#ok strong::before{content:'';display:block;width:44px;height:44px;margin-bottom:18px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat;animation:okc .6s cubic-bezier(.3,1.6,.5,1) .35s both}
+@keyframes okin{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes okc{from{transform:scale(0)}to{transform:scale(1)}}
+@media (max-width:899px){
+#fix{background:rgba(12,12,12,.9)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(215,20,30,.9)!important;color:#fff!important;box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.04)!important}
+#fix::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:10px;flex:none}
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 20:10 pulsante fisso: i capitoli nascosti sotto le sezioni non lo bloccano più ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("const ic=[...document.querySelectorAll('.ch')].some(c=>{{const r=c.getBoundingClientRect();return r.top<=4&&r.bottom>=innerHeight-4}});","const __c=document.elementFromPoint(innerWidth/2,innerHeight/2);const ic=!!(__c&&__c.closest('.ch'));",1)
+s=s.replace("const cb=[...document.querySelectorAll('.ch .btn')].some(b=>{{const r=b.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}});","const cb=[...document.querySelectorAll('.ch .btn')].some(b=>{{const r=b.getBoundingClientRect();if(!(r.top<innerHeight&&r.bottom>0))return false;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!e&&b.contains(e)}});",1)
+open('/tmp/w3/build7.py','w').write(s)
