@@ -518,3 +518,26 @@ s=s.replace("/* domande */","""@media (max-width:899px){
 s=s.replace("document.getElementById('prog').style.transform=","""{{const cs=document.querySelectorAll('.ch');cs.forEach((c,i)=>{{const n=c.nextElementSibling;let k=0;if(n&&n.classList.contains('ch')){{const t=n.getBoundingClientRect().top;k=Math.min(1,Math.max(0,1-t/innerHeight));}}c.style.setProperty('--k',k.toFixed(3));}});}}
  document.getElementById('prog').style.transform=""",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 19:00 scorrimento fluido su iPhone: niente filtri per fotogramma, un solo calcolo per fotogramma ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("addEventListener('scroll',onScroll,{{passive:true}});","let __rq=0;addEventListener('scroll',()=>{{if(!__rq){{__rq=1;requestAnimationFrame(()=>{{__rq=0;onScroll()}})}}}},{{passive:true}});",1)
+s=s.replace("fix.classList.toggle('hid',y>(window.__ly||0)+2);if(Math.abs(y-(window.__ly||0))>2)window.__ly=y;","const d=y-(window.__ly||0);if(d>40){{fix.classList.add('hid');window.__ly=y}}else if(d<-40){{fix.classList.remove('hid');window.__ly=y}}",1)
+s=s.replace("/* domande */","""@media (max-width:899px){
+.ch .fr,.ch .tx{filter:none!important;opacity:calc(1 - var(--k,0)*.7);will-change:transform,opacity}
+.pin b,.vc .play,#prenota .wiz{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pin b,.vc .play{background:rgba(10,10,10,.82)!important}
+#prenota .wiz{background:rgba(14,14,14,.9)!important}
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 19:05 il capitolo che arriva ha un bordo visibile, il testo sotto sparisce prima di essere tagliato ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */","""@media (max-width:899px){
+.ch .tx{opacity:calc(1 - var(--k,0)*4)}
+.ch .fr{opacity:calc(1 - var(--k,0)*.8)}
+.ch+.ch{border-top:1px solid rgba(255,255,255,.14);border-radius:28px 28px 0 0;box-shadow:0 -30px 60px rgba(0,0,0,.9)!important}
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
