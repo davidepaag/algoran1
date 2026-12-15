@@ -541,3 +541,15 @@ s=s.replace("/* domande */","""@media (max-width:899px){
 }
 /* domande */""",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 19:15 collaudo: lo strato sotto si scurisce anche se arriva una sezione normale, e sparisce quando e coperto ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("if(n&&n.classList.contains('ch')){{","if(n){{",1)
+s=s.replace("c.style.setProperty('--k',k.toFixed(3));","c.style.setProperty('--k',k.toFixed(3));",1)
+s=s.replace("document.getElementById('prog').style.transform=","""{{document.querySelectorAll('.ch,.stk').forEach(c=>{{const n=c.nextElementSibling;const hide=!!n&&n.getBoundingClientRect().top<=0&&c.getBoundingClientRect().bottom<=innerHeight+2;const v=hide?'hidden':'';if(c.style.visibility!==v)c.style.visibility=v;}});}}
+ document.getElementById('prog').style.transform=""",1)
+s=s.replace("/* domande */","""@media (max-width:899px){
+.ch+:not(.ch){border-top:1px solid rgba(255,255,255,.14);border-radius:28px 28px 0 0;box-shadow:0 -30px 60px rgba(0,0,0,.9);position:relative;z-index:2}
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
