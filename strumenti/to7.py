@@ -47,7 +47,7 @@ input,select{{border-radius:14px}}
  .nav{{top:10px;left:10px;right:10px}} .nav .wrap{{height:48px;padding:0 6px 0 16px}} .logo{{font-size:19px}}
  .hero{{padding:0 0 28px;position:relative!important;top:auto!important}}
  .hero .card2{{position:relative;inset:auto;margin:72px 10px 0;border-radius:28px;height:44svh;min-height:300px;aspect-ratio:auto}}
- .hero picture{{position:absolute;inset:0;height:100%;min-height:0}} .hero picture img{{object-position:50% 52%}}
+ .hero picture{{position:absolute;inset:0;height:100%;min-height:0}} .hero picture img{{object-position:50% 12%}}
  .hero .shade{{display:none}}
  .hero::after{{display:none}}
  .hero .wrap{{margin-top:20px;position:relative;z-index:2}}
@@ -346,4 +346,16 @@ f.querySelectorAll('.chips2').forEach(g=>g.querySelectorAll('button').forEach(b=
  if(g.dataset.for==='quando')setTimeout(()=>go(3),250);else if(b.textContent==='Altro')inp.focus();}})));
 f.addEventListener('submit',e=>{{e.preventDefault();""",1)
 s=s.replace("if(miss.length){{err.textContent='Manca '+miss.join(', ')+'.';return}}","if(miss.length){{go(3);err.textContent='Manca '+miss.join(', ')+'.';return}}",1)
+open('/tmp/w3/build7.py','w').write(s)
+
+# ---- 17:12 Laura/Davide: foto moderne e coerenti col testo, alt aggiornati ----
+s=open('/tmp/w3/build7.py').read()
+for a,b in [("Wairen alla scrivania di notte, sotto una lampada, con una lista scritta a mano","Wairen in un grande studio buio con un foglio in mano, dietro di lui il sito, l'app e la telecamera della sua lista in costruzione"),
+ ("A sinistra una fila di persone che compra scatole grigie, a destra Wairen al banco di lavoro","Wairen in un loft luminoso, dietro di lui un sito, un'app, una telecamera e un rapporto fatti da una persona sola"),
+ ("Wairen tiene una lista scritta a mano lunghissima che si srotola lungo un corridoio","Wairen mostra il telefono con la lista delle cose da fare: il sito, l'app per le prenotazioni, i video"),
+ ("Wairen in poltrona mentre centinaia di scontrini gli piovono addosso","Wairen seduto tra scatole mai aperte con il cartellino del prezzo rosso e fatture per terra"),
+ ("Wairen cerchia di rosso una riga della lista appesa al muro","Wairen cerchia di rosso la prima voce della lista scritta su una lavagna di vetro"),
+ ("Wairen seduto a terra accanto a un cassettone impolverato, fogli del calendario sparsi","Wairen chiude un cassetto nero con dentro il foglio della lista"),
+ ("Wairen porge la cornetta di un telefono rosso","Wairen su fondo rosso porge il telefono con una chiamata in arrivo")]:
+    s=s.replace(a,b)
 open('/tmp/w3/build7.py','w').write(s)
