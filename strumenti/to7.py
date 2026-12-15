@@ -784,3 +784,52 @@ s=open('/tmp/w3/build7.py').read()
 s=s.replace("</body>","""<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "d5ba9aa43d384c8c8c63fec3ffe3eafb"}}'></script>
 </body>""",1)
 open('/tmp/w3/build7.py','w').write(s)
+# ---- 22:05 bug telefono: 6° video andava a capo (5 colonne), primo video tagliato, testo sopra il menu ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, viewport-fit=cover"',1)
+s=s.replace(" .reel{grid-template-columns:repeat(5,72%)}"," .reel{grid-template-columns:repeat(6,72%)}",1)
+s=s.replace("/* domande */","""@media (max-width:899px){
+ .reel,#lavori .cars,.tiles,.vrow,.ptiles{margin-left:calc(var(--side)*-1);padding-left:var(--side);scroll-padding-left:var(--side)}
+ .reel.mob .vf:not(.cur){transform:scale(.94);transform-origin:50% 50%}
+ body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 30px);background:linear-gradient(#0a0a0a 55%,rgba(10,10,10,0));z-index:49;pointer-events:none}
+ #prog{z-index:51;top:env(safe-area-inset-top,0px)}
+ .nav{top:calc(env(safe-area-inset-top,0px) + 10px)}
+ .hero{margin-top:env(safe-area-inset-top,0px)}
+ #mm{padding-top:calc(96px + env(safe-area-inset-top,0px))}
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+# ---- 22:08 scorrimento più leggero: prima tutte le letture, poi tutte le scritture (niente ricalcoli forzati) ----
+s=open('/tmp/w3/build7.py').read()
+L=s.split('\n')
+def find(pre):
+    for i,l in enumerate(L):
+        if l.startswith(pre): return i
+    raise SystemExit('manca '+pre)
+i=find(" {{const cs=document.querySelectorAll('.ch');cs.forEach((c,i)=>")
+j=find(" {{document.querySelectorAll('.ch,.stk').forEach(c=>")
+L[i]=""" {{const W=window.__LY;if(W){{W.forEach(([c,r,nt])=>{{if(c.classList.contains('ch')){{const k=nt===null?0:Math.min(1,Math.max(0,1-nt/__vh));const ks=k.toFixed(3);if(c.__k!==ks){{c.__k=ks;c.style.setProperty('--k',ks)}}if(r.top<=__vh&&r.top>=-__vh){{const es=Math.min(1,Math.max(0,r.top/__vh)).toFixed(3);if(c.__e!==es){{c.__e=es;c.style.setProperty('--e',es)}}}}}}const v=(nt!==null&&nt<=0&&r.bottom<=__vh+2)?'hidden':'';if(c.style.visibility!==v)c.style.visibility=v;}})}}}}"""
+L[j]=""
+k=find("const onScroll=()=>{{")
+L[k]=L[k].replace("const onScroll=()=>{{","const __LS=[...document.querySelectorAll('.ch,.stk')];let __vh=innerHeight;const onScroll=()=>{{__vh=innerHeight;window.__LY=__LS.map(c=>{{const n=c.nextElementSibling;return [c,c.getBoundingClientRect(),n?n.getBoundingClientRect().top:null]}});",1)
+p=find(" const par=()=>{{")
+L[p]=" const par=()=>{{}};"
+q=find(" let q2=0;addEventListener('scroll'")
+L[q]=L[q].replace("let q2=0;addEventListener('scroll',()=>{{if(!q2){{q2=1;requestAnimationFrame(()=>{{q2=0;par()}})}}}},{{passive:true}});par();","",1)
+c=find("{{const ls=[...document.querySelectorAll('.nav .links a')];const cur=()=>{{")
+L[c]=L[c].replace("const cur=()=>{{","const cur=()=>{{if(innerWidth<900)return;",1)
+s='\n'.join(L)
+# telefono: niente vetro sfocato (costa molto a ogni fotogramma) e niente grana fissa a tutto schermo
+s=s.replace("/* domande */","""@media (max-width:899px){
+ .nav,.nav.on,#fix,.pin b,.vc .play,#prenota .wiz,#mm{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .nav{background:rgba(14,14,14,.94)!important}
+ #fix{background:rgba(12,12,12,.96)!important}
+ body::after{display:none}
+
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+# ---- 22:10 immagini decodificate fuori dal disegno ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('loading="lazy"','loading="lazy" decoding="async"')
+open('/tmp/w3/build7.py','w').write(s)
