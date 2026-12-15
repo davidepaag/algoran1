@@ -44,3 +44,4 @@ pl5 95ee72ff assistente
 # 15/12 piattaforma ridisegnata da screenshot veri (sfocati), nano_banana_3 2k, 4,5 cr
 pl1 c6a715e0 panoramica · pl2 4c5b6160 calendario · pl3 1b66e24e campagne · pl4 c9bee432 montaggio · pl5 881961a1 numeri · pl6 55d46059 assistente
 # 15/12 16:48 mockup fotografici piattaforma, nano_banana_3 2k, 3 cr: mk1 17b52163 Wairen portatile · mk2 1322f656 telefono assistente · mk3 7bc77245 monitor calendario · mk4 bf0f66fe tablet numeri
+# 15/12 17:08 mockup tutti con Wairen 4:5 (+3,75 cr): mk1 87cadca4 calendario · mk2 00172664 telefono · mk3 ae9b10f1 campagne · mk4 8dd0e933 montaggio · mk5 2feaa39a tablet numeri · mk6 17b52163 portatile

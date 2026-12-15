@@ -249,8 +249,7 @@ psec=f'''<section class="stk" id="piattaforma">
    <h2>Ci siamo costruiti una piattaforma. <em>Con l'IA.</em></h2>
    <p class="mu">Non l'abbiamo comprata: l'abbiamo costruita noi, con lo stesso metodo che impari. Ogni giorno prepara i contenuti, monta i video, legge i numeri e risponde alle domande.</p>
   </div>
-  <div class="ptop">{_pt(PL[0],'pmain')}{_pt(PL[1],'pside')}</div>
-  <div class="ptiles">{''.join(_pt(x) for x in PL[2:])}</div>
+  <div class="ptiles">{''.join(_pt(x) for x in PL)}</div>
   <p class="pnote">Foto e schermate ricostruite con l'IA partendo dalla piattaforma vera.</p>
  </div>
 </section>
@@ -259,14 +258,14 @@ s=open('/tmp/w3/build7.py').read()
 a=s.index('<section class="alt stk" id="sicurezza">')
 s=s[:a]+psec+s[a:]
 s=s.replace("/* scorrimento a strati",""".ptop{display:grid;grid-template-columns:1.87fr 1fr;gap:16px;margin-top:56px;align-items:start}
-.ptiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;align-items:start}
+.ptiles{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 20px;margin-top:56px;align-items:start}
 .pt .pimg{aspect-ratio:auto!important;height:auto!important;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0a0a0a}
 .pt .pimg img{display:block;width:100%;height:auto!important;position:static!important;object-fit:contain}
 .pt h3{margin-top:16px;font:600 20px/1.15 var(--disp);letter-spacing:-.03em}
 .pt p{margin-top:6px;font-size:15px;line-height:22px;color:var(--mu);max-width:46ch}
 .pnote{margin-top:28px;font-size:12px;color:var(--mu)}
 @media (max-width:899px){.ptop{grid-template-columns:1fr;gap:36px;margin-top:36px}.pside{width:78%}
- .ptiles{grid-template-columns:repeat(4,86%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:calc(var(--side)*-1);padding-right:var(--side);gap:12px;margin-top:36px}
+ .ptiles{grid-template-columns:repeat(6,84%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:calc(var(--side)*-1);padding-right:var(--side);gap:12px;margin-top:36px}
  .ptiles::-webkit-scrollbar{display:none}.pt{scroll-snap-align:start}.pt h3{font-size:18px}.pt p{font-size:14px;line-height:20px}.pt .pimg{border-radius:14px}}
 /* scorrimento a strati""",1)
 
