@@ -47,3 +47,4 @@ pl1 c6a715e0 panoramica · pl2 4c5b6160 calendario · pl3 1b66e24e campagne · p
 # 15/12 17:08 mockup tutti con Wairen 4:5 (+3,75 cr): mk1 87cadca4 calendario · mk2 00172664 telefono · mk3 ae9b10f1 campagne · mk4 8dd0e933 montaggio · mk5 2feaa39a tablet numeri · mk6 17b52163 portatile
 # 15/12 17:13 foto moderne (Laura: vintage/non coerenti), 13 img 9,75 cr: w01 1fbd73c2 · w02 11acaba3 · w03 5dd1c6bb · w04 728a8bc3 · w15 4f41fb93 · w06 255b96ac · w13 2b3f5b58 · w14 e4d9b267 · t3 710e60ca (scartate 0d1280e6 e9b6d5b4 1bcefdd3 01d17936)
 # 15/12 18:18 video apertura MAGI-2 5 s (25 cr): telefono d1f995ed · computer b3f58e7c
+# 15/12 18:35 apertura «da serie» fondo rosso + MacBook: foto 47afb51c/ea40dd70, con mela a645e92b/116445c0, video MAGI-2 2a470389 (16:9) 4742a226 (9:16). Prove scartate: finestra 526b0387/13ba09d5, ambienti 1aca391f 368a074f 8c8bad10

@@ -479,9 +479,9 @@ s=open('/tmp/w3/build7.py').read()
 s=s.replace('<div class="shade"></div></div>','<video class="hv" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><div class="shade"></div></div>',1)
 s=s.replace("/* domande */",""".hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;opacity:0;transition:opacity .8s ease}
 .hero .hv.on{opacity:1}
-@media (min-width:900px){.hero .hv{inset:0 auto 0 0;width:132%;object-position:50% 40%}}
-@media (max-width:899px){.hero .hv{object-position:50% 12%}}
+@media (min-width:900px){.hero .hv{inset:0 auto 0 0;width:120%;object-position:50% 12%}}
+@media (max-width:899px){.hero .hv{object-position:50% 34%}}
 /* domande */""",1)
-s=s.replace("{{const d0=document.querySelector('#domande details');","""{{const hv=document.querySelector('.hero .hv');if(hv){{const dk=matchMedia('(min-width:900px)').matches;hv.loop=!dk;hv.src=dk?'vid/hero-d.mp4':'vid/hero-m.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'),{{once:true}});hv.play().catch(()=>{{}});}}}}
+s=s.replace("{{const d0=document.querySelector('#domande details');","""{{const hv=document.querySelector('.hero .hv');if(hv){{const dk=matchMedia('(min-width:900px)').matches;hv.loop=false;hv.src=dk?'vid/hero-d.mp4':'vid/hero-m.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'),{{once:true}});hv.play().catch(()=>{{}});}}}}
 {{const d0=document.querySelector('#domande details');""",1)
 open('/tmp/w3/build7.py','w').write(s)
