@@ -45,7 +45,7 @@ input,select{{border-radius:14px}}
 @media (max-width:899px){{
  .nav{{top:10px;left:10px;right:10px}} .nav .wrap{{height:48px;padding:0 6px 0 16px}} .logo{{font-size:19px}}
  .hero{{padding:0 0 40px}}
- .hero .card2{{position:relative;inset:auto;margin:70px 10px 0;border-radius:28px;height:56svh;min-height:400px}}
+ .hero .card2{{position:relative;inset:auto;margin:70px 10px 0;border-radius:28px;height:auto;min-height:0;aspect-ratio:9/16}}
  .hero picture{{position:absolute;inset:0;height:100%;min-height:0}} .hero picture img{{object-position:55% 12%}}
  .hero .shade{{display:none}}
  .hero::after{{display:none}}
@@ -55,12 +55,14 @@ input,select{{border-radius:14px}}
  .go{{gap:16px}}
  .btn{{min-height:54px}}
  .stk{{position:relative!important;top:auto!important}}
- .ch{{display:flex;flex-direction:column;padding:72px 10px 86px}}
+ .ch{{display:flex;flex-direction:column;padding:72px 10px 40px;position:relative!important;top:auto!important;height:auto!important;min-height:0!important}}
  .ch .tx{{position:static!important;transform:none!important;padding:0 6px;left:auto;right:auto}}
- .ch .fr{{position:relative;inset:auto;flex:1;min-height:0;margin-top:20px;border-radius:24px}}
+ .ch .fr{{position:relative;inset:auto;flex:none;width:100%;height:auto;aspect-ratio:9/16;min-height:0;margin-top:20px;border-radius:24px}}
+ .ch .fr img{{transform:none!important}}
  .ch .fr img{{object-position:50% 35%}}
  .ch .fr::after{{display:none}} .ch .amb{{display:none}}
- .ch[data-p=c]{{justify-content:center}}
+ .ch[data-p=c]{{justify-content:center;min-height:70svh!important}}
+ .step .ph,.form .ph{{aspect-ratio:9/16}}
  .tx .disp{{font-size:34px}} .tx p:not(.disp){{margin-top:12px;font-size:16px;line-height:24px}} .tx .sign{{font-size:22px!important;margin-top:14px}}
  .ch[data-p=c] .tx .disp{{font-size:40px}}
 }}
