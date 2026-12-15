@@ -1155,3 +1155,7 @@ s=s.replace("want=Math.round(p*(N-1));","want=p*(N-1);",1)
 s=s.replace("const near=i=>{{if(ok[i])return i;","const near=i=>{{i=Math.round(i);if(ok[i])return i;",1)
 s=s.replace("g.onload=()=>{{ok[i]=1;dr()}}","g.onload=()=>{{ok[i]=1;last='';dr()}}",1)
 open('/tmp/w3/build7.py','w').write(s)
+# ---- 23:42 Davide: via le etichette .eyb (restano nel codice per la barra «Prossimo») ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */",".eyb{display:none!important}\n/* domande */",1)
+open('/tmp/w3/build7.py','w').write(s)
