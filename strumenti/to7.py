@@ -1390,3 +1390,30 @@ open('/tmp/w3/build7.py','w').write(s)
 s=open('/tmp/w3/build7.py').read()
 s=s.replace('    ("Quanto costa?",','    ("In chiamata mi vendete qualcosa?", "No. La chiamata serve a farti vedere come si costruisce la prima voce della tua lista. Del percorso parliamo solo se sei tu a chiederlo."),\n    ("Quanto costa?",',1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# 00:40 proposte 2-5 dell'analisi (sì di Davide)
+import re as _re
+s=open('/tmp/w3/build7.py').read()
+# 2 manuale dopo la chiamata
+_a=s.find('<section class="stk" id="manuale">');_b=s.find('</section>',_a)+len('</section>')
+_man=s[_a:_b];s=s[:_a]+s[_b:].lstrip('\n')
+_man=_man.replace('<p class="eyb">Il manuale</p><h2>','<p class="eyb">Il manuale</p><p class="mpre">Non sei pronto per la chiamata? Inizia da qui.</p><h2>',1)
+_d=_re.search(r'<section[^>]*id="domande"',s).start()
+s=s[:_d]+_man+'\n\n'+s[_d:]
+# 3 frase sotto il primo pulsante
+s=s.replace('<div class="go"><a class="btn" href="#prenota">Prenota la chiamata</a><div class="chips">','<div class="go"><a class="btn" href="#prenota">Prenota la chiamata</a><p class="hsafe">Ti facciamo vedere come. Non ti vendiamo niente.</p><div class="chips">',1)
+# 4 via le 8 schede di «Puoi costruire tutto»
+_t=s.find('<div class="tiles">');_te=s.find('\n',_t)
+s=s[:_t]+s[_te+1:]
+s=s.replace("Con lo stesso metodo abbiamo costruito gestionali, app per aziende che oggi se le gestiscono da sole, ricerche e pubblicità automatizzate. Ecco cosa puoi mettere nella tua lista.","Con lo stesso metodo abbiamo costruito gestionali, app che le aziende oggi gestiscono da sole, ricerche e pubblicità automatizzate. Qui sotto le vedi da vicino.",1)
+# 5 frasi
+s=s.replace('Sta per uscire il manuale. Dentro','Sta per uscire «Tutto intero». Dentro',1)
+s=s.replace('Chi è in lista lo sa per primo.','Chi è in lista lo riceve per primo, al prezzo di lancio.',1)
+s=s.replace('Claude, e Higgsfield per i video.','Claude, più Higgsfield per i video.',1)
+s=s.replace("con lo stesso metodo che impari tu.</p>","con lo stesso metodo che impari tu. Io sono la faccia: accanto a te ci sono persone vere.</p>",1)
+s=s.replace("/* domande */","""#stanza .hsafe{flex-basis:100%;order:2;margin:2px 0 0;font-size:14px;line-height:20px;color:rgba(255,255,255,.72)}
+#stanza .go .chips{order:3}
+#manuale .mpre{font-size:17px;line-height:26px;color:#bdbdbd;margin:0 0 12px}
+#tutto .head{margin-bottom:0}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
