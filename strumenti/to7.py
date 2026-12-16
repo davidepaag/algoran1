@@ -1658,3 +1658,30 @@ open('/tmp/w3/build7.py','w').write(s)
 s=open('/tmp/w3/build7.py').read()
 s=s.replace('/* domande */','#stanza .hw h1{font-size:clamp(44px,4.6vw,76px)!important;max-width:14ch!important;line-height:.98}\n@media(max-width:700px){#stanza .hw h1{font-size:33px!important;max-width:13ch!important}}\n@media(max-width:380px){#stanza .hw h1{font-size:27px!important}}\n/* domande */',1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# 16/12 09:45 seconda analisi del testo, «Sì, tutte»
+s=open('/tmp/w3/build7.py').read()
+R=[("Ce l'hai anche tu, <em>una lista così.","Intanto la lista <em>delle cose da fare si allunga."),
+("Per costruire la tua lista hai quattro strade","Per spuntare la tua lista hai quattro strade"),
+("«compra questo pezzo e sei a posto»","«compra questo e sei a posto»"),
+("Esce un pezzo alla volta, dopo le prove.","Va online solo dopo le prove."),
+("Non ti diamo un altro pezzo: impari a costruire partendo da una cosa che ti serve davvero.","Si parte da una cosa che ti serve davvero, e la finisci."),
+("Costruiti pezzo per pezzo con l'IA, come questa pagina","Fatti con l'IA, come questa pagina"),
+("è tutto costruito con l'intelligenza artificiale","è tutto fatto con l'intelligenza artificiale"),
+("sono stati costruiti con l'intelligenza artificiale","li abbiamo fatti con l'intelligenza artificiale"),
+("Con lo stesso metodo abbiamo costruito gestionali","Con lo stesso metodo abbiamo fatto gestionali"),
+("Ti richiamiamo entro un giorno lavorativo. Ti facciamo vedere, non ti vendiamo niente.","Ti richiamiamo entro un giorno lavorativo."),
+("Io non esisto. <em>Guarda cosa ho fatto.","Non sono una persona vera. <em>Guarda cosa ho fatto."),
+("Impari usando l'IA sulla tua cosa vera:","Impari usando l'IA sul tuo progetto vero:"),
+("Costruisci la tua cosa vera finché è finita","Costruisci il tuo progetto vero finché è finito"),
+("Ma tu vuoi fare video che fermano chi scorre. Siti in 3D. Un gioco. Un'app per la tua azienda. Qualsiasi cosa ti passi per la testa.","Ma tu vuoi fare video che fermano chi scorre, un sito in 3D, un gioco, l'app per la tua azienda, qualsiasi cosa ti passi per la testa."),
+("Non solo video. <em>Puoi costruire tutto.","Non solo video. <em>Il metodo è lo stesso per tutto."),
+("Gli strumenti ci sono. <em>Nessuno li collega.","Gli strumenti ci sono, <em>ma nessuno ti insegna a collegarli."),
+("Dentro c'è il ragionamento che usiamo","Dentro ci sono il ragionamento che usiamo"),
+("Le domande <em>di adesso.","Le domande <em>che ci fanno tutti."),
+("Non lezioni da guardare: ti affianchiamo mentre costruisci, finché non è finita e la sai rifare da solo.","Niente lezioni da guardare: ti affianchiamo mentre lavori, finché la cosa è finita e la sai rifare."),
+]
+for a,b in R:
+    if a not in s: print('MANCA',a[:50])
+    s=s.replace(a,b)
+open('/tmp/w3/build7.py','w').write(s)
