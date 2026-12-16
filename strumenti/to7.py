@@ -1179,3 +1179,158 @@ s=open('/tmp/w3/build7.py').read()
 import re as _re2
 s=_re2.sub(r'  <figure class="trl rv">.*?</figure>\n','',s,count=1,flags=_re2.S)
 open('/tmp/w3/build7.py','w').write(s)
+# ---- 00:05 sezione manuale «Tutto intero» con lista d'attesa (richiesta di Davide) ----
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('<li><a href="#percorso">Il percorso</a></li>','<li><a href="#percorso">Il percorso</a></li><li><a href="#manuale">Il manuale</a></li>',1)
+_sec='''<section class="stk" id="manuale">
+ <div class="wrap">
+  <div class="mg rv">
+   <figure class="mhero"><img src="img/man/m1.webp" alt="Il kit del manuale Tutto intero: il dossier nero col sigillo di ceralacca rossa, il telefono con Wairen e le carte delle skill" width="1200" height="1494" loading="lazy" decoding="async"><span class="mtag" id="mcd">Esce il 7 gennaio</span></figure>
+   <div class="mtx">
+    <p class="eyb">Il manuale</p><h2>Tutto <em>intero.</em></h2><p class="msub">Il manuale anti-fuffa sull'IA</p>
+    <p class="lead">Il 7 gennaio esce il manuale. Dentro c'è il ragionamento che usiamo ogni giorno e le skill vere, pronte da installare. Non un pezzo da ricomprare tra sei mesi.</p>
+    <ul class="mil">
+     <li><b>Il manuale, 120 pagine.</b><span>Come si pensa e si lavora con l'IA, spiegato con esempi veri.</span></li>
+     <li><b>8 skill pronte da installare.</b><span>Reverse engineering, ruba ogni stile, analisi di mercato, copy, storie e caroselli, video con l'IA, montaggio, come ragionare con l'IA.</span></li>
+     <li><b>La skill per crearne di tue.</b><span>La base e il metodo per trasformare ogni lavoro che rifai in una skill.</span></li>
+     <li><b>9 video.</b><span>Come si installa e si usa ogni skill.</span></li>
+     <li><b>12 mesi di aggiornamenti.</b><span>Quando l'IA cambia, le skill cambiano e tu le ricevi.</span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="mrow rv">
+   <img src="img/man/m2.webp" alt="Wairen con il dito sulle labbra tiene in mano il dossier" loading="lazy" decoding="async">
+   <img src="img/man/m3.webp" alt="Il cofanetto nero chiuso con la ceralacca rossa" loading="lazy" decoding="async">
+   <img src="img/man/m6.webp" alt="Le carte delle skill, ognuna col suo simbolo" loading="lazy" decoding="async">
+   <img src="img/man/m4.webp" alt="Vista dall'alto: il dossier, le carte, una chiave e una penna" loading="lazy" decoding="async">
+   <img src="img/man/m5.webp" alt="Il sigillo di ceralacca e il timbro Riservato da vicino" loading="lazy" decoding="async">
+  </div>
+  <div class="mbox rv">
+   <div class="mpr"><p class="mp"><b>Esce il 7 gennaio.</b> Chi è in lista ha il prezzo di lancio per primo.</p><p class="small">Per usarlo servono gli abbonamenti agli strumenti: Claude, e Higgsfield per i video.</p></div>
+   <form class="mfm" novalidate><label class="mfl"><span>La tua email</span><input type="email" name="email" autocomplete="email" required placeholder="nome@email.it"></label>
+    <label class="mck"><input type="checkbox" name="ok" required><span>Voglio ricevere l'avviso dell'uscita del manuale. Niente altro, e mi cancello quando voglio.</span></label>
+    <button class="btn" type="submit">Avvisami quando esce</button><p class="merr" aria-live="polite"></p></form>
+   <div class="mok" hidden><strong>Sei in lista.</strong><p>Il 7 gennaio ti scriviamo per primo, con il prezzo di lancio.</p></div>
+  </div>
+ </div>
+</section>
+'''
+_i=s.index('<section class="alt stk" id="percorso">');_j=s.index('</section>',_i)+len('</section>\n')
+s=s[:_j]+'\n'+_sec+s[_j:]
+s=s.replace("/* domande */","""/* manuale */
+#manuale .mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+#manuale .mhero{position:relative;margin:0;border-radius:24px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.65)}
+#manuale .mhero img{display:block;width:100%;height:auto}
+#manuale .mtag{position:absolute;left:16px;top:16px;padding:8px 14px;border-radius:999px;background:var(--red);color:#fff;font:600 13px/1 var(--body);letter-spacing:.02em}
+#manuale .mil{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:16px}
+#manuale .mil li{padding-left:22px;position:relative}
+#manuale .mil li::before{content:'';position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+#manuale .mil b{display:block;color:#fff;font-weight:600}
+#manuale .mil span{display:block;color:#a9a9a9;font-size:15px;line-height:22px;margin-top:2px}
+#manuale .mrow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:48px 0}
+#manuale .mrow img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block}
+#manuale .mbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:32px;border-radius:28px;background:linear-gradient(180deg,#151515,#0d0d0d);border:1px solid #232323}
+#manuale .mp{font-size:20px;line-height:28px;color:#e8e8e8;margin:0 0 10px}
+#manuale .mp b{font:600 44px/1 var(--disp);color:#fff;margin-right:8px;letter-spacing:-.02em}
+#manuale .mfm{display:grid;gap:14px}
+#manuale .mfl{display:grid;gap:8px}
+#manuale .mfl span{font-size:13px;color:#9a9a9a}
+#manuale .mfl input{height:54px;border-radius:14px;border:1px solid #333;background:#0b0b0b;color:#fff;padding:0 16px;font:400 16px var(--body)}
+#manuale .mfl input:focus{outline:none;border-color:var(--red)}
+#manuale .mck{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:19px;color:#a0a0a0}
+#manuale .mck input{margin-top:2px;accent-color:#d7141e;width:18px;height:18px;flex:none}
+#manuale .merr{margin:0;min-height:18px;color:#ff6b6b;font-size:13px}
+#manuale .mok strong{display:block;font-size:22px;color:#fff;margin-bottom:6px}
+@media (max-width:899px){
+ #manuale .mg{grid-template-columns:1fr;gap:28px}
+ #manuale .mrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px calc(var(--side)*-1);padding:0 var(--side);gap:10px;scrollbar-width:none}
+ #manuale .mrow::-webkit-scrollbar{display:none}
+ #manuale .mrow img{flex:0 0 62%;scroll-snap-align:start}
+ #manuale .mbox{grid-template-columns:1fr;gap:22px;padding:22px;border-radius:22px}
+ #manuale .mp b{font-size:38px}
+ #manuale .btn{width:100%}
+}
+/* domande */""",1)
+_j2="{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}"
+s=s.replace(_j2,_j2+"""
+{{const M=document.getElementById('manuale');if(M){{const cd=document.getElementById('mcd');const g=Math.ceil((new Date('2027-01-07T00:00:00+01:00')-Date.now())/864e5);if(cd&&g>1)cd.textContent='Esce il 7 gennaio · tra '+g+' giorni';else if(cd&&g===1)cd.textContent='Esce domani, 7 gennaio';else if(cd&&g<=0)cd.textContent='È uscito';
+const fm=M.querySelector('.mfm'),er=M.querySelector('.merr'),ok=M.querySelector('.mok');fm.addEventListener('submit',e=>{{e.preventDefault();const em=fm.email.value.trim();if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(em)){{er.textContent='Scrivi un indirizzo email valido.';return}}if(!fm.ok.checked){{er.textContent='Serve il consenso per avvisarti.';return}}er.textContent='';try{{localStorage.setItem('wairen-manuale',JSON.stringify({{email:em,quando:new Date().toISOString()}}))}}catch(x){{}}fm.hidden=true;ok.hidden=false}})}}}}""",1)
+open('/tmp/w3/build7.py','w').write(s)
+
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */","#manuale .msub{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#d7141e;margin:-6px 0 18px;font-weight:600}\n/* domande */",1)
+open('/tmp/w3/build7.py','w').write(s)
+
+# 00:10 carte delle 9 skill in HTML, stile del libro
+s=open('/tmp/w3/build7.py').read()
+_R='#d7141e'
+_ic={
+1:'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/><circle cx="10" cy="10" r="1.7" fill="R" stroke="none"/>',
+2:'<path d="M5 19 7 13 16 4l4 4-9 9z"/><path d="M14 6l4 4"/><circle cx="5" cy="19" r="1.7" fill="R" stroke="none"/>',
+3:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/><circle cx="12" cy="12" r="1.7" fill="R" stroke="none"/>',
+4:'<path d="M12 3l6 9-6 8-6-8z"/><path d="M12 11v9M5 22h14"/><circle cx="12" cy="11" r="1.7" fill="R" stroke="none"/>',
+5:'<rect x="9" y="2.5" width="11" height="14" rx="1.5"/><rect x="4" y="7" width="11" height="14" rx="1.5" stroke="R"/><path d="M7 12h5M7 15h3"/>',
+6:'<rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 9l16-4.5.8 3"/><path d="M10 12.5v6l5-3z" fill="R" stroke="none"/>',
+7:'<circle cx="6" cy="6.5" r="3"/><circle cx="6" cy="16.5" r="3"/><path d="M8.6 8 21 15M8.6 15 21 8M4 22h16M8 20.5v3M12 20.5v3M16 20.5v3"/><circle cx="12" cy="11.5" r="1.2" fill="R" stroke="none"/>',
+8:'<circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="4" cy="13" r="1.6"/><circle cx="20" cy="13" r="1.6"/><path d="M6.4 6.4 10.5 10M17.6 6.4 13.5 10M12 14.5V18M5.5 13.5l4.6-1M18.5 13.5l-4.6-1"/><circle cx="12" cy="12" r="2.6" fill="#fff" stroke="none"/>',
+9:'<circle cx="7" cy="12" r="4"/><path d="M11 12h10M18 12v3.5M21 12v3"/><circle cx="7" cy="12" r="1.7" fill="R" stroke="none"/>'}
+_sk=[("Reverse engineering","Smonta un risultato e capisci come è fatto.","reverse-engineering"),
+("Ruba ogni stile","Prendi uno stile e rifallo sul tuo materiale.","ruba-ogni-stile"),
+("Analisi di mercato","Concorrenti, prezzi e dove c'è spazio.","analisi-di-mercato"),
+("Copy","Testi in italiano che suonano umani.","copy"),
+("Storie e caroselli","Gancio, slide e parola da commentare.","storie-e-caroselli"),
+("Video con l'IA","Personaggi coerenti e scene da film.","video-con-ia"),
+("Montaggio","Tagli, ritmo, sottotitoli e suono.","montaggio"),
+("Come ragionare con l'IA","La regista che guida tutte le altre.","ragionare-con-ia"),
+("Crea le tue","La chiave per costruire le tue skill.","crea-le-tue")]
+_h='<div class="skw"><p class="skt">Le 9 skill del kit<span>Una carta per ognuna. Si installano e lavorano con te.</span></p><div class="skc rv">'
+for i,(t,d,f) in enumerate(_sk,1):
+    ic=_ic[i].replace('"R"','"'+(('#fff') if i==8 else _R)+'"')
+    _h+=('<article class="sk%s" style="--i:%d"><p class="skh"><span>SKILL %02d</span><span>RISERVATO</span></p>'
+         '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
+         '<h3>%s</h3><p class="skd">%s</p><p class="skf"><span>%s/SKILL.md</span><i></i></p></article>')%(' sr' if i==8 else '',i-1,i,ic,t,d,f)
+_h+='</div></div>\n  <div class="mrow rv">'
+s=s.replace('<div class="mrow rv">',_h,1)
+s=s.replace('<img src="img/man/m6.webp" alt="Le carte delle skill, ognuna col suo simbolo" loading="lazy" decoding="async">\n','',1)
+s=s.replace("/* domande */","""#manuale .mrow{grid-template-columns:repeat(4,1fr)}
+#manuale .mp{font-size:22px;line-height:31px}
+#manuale .mp b{font:600 22px/31px var(--body);letter-spacing:0;margin-right:4px}
+#manuale .skw{margin:72px 0 8px}
+#manuale .skt{font:700 30px/1.05 var(--disp);color:#fff;margin:0 0 22px;letter-spacing:-.01em}
+#manuale .skt span{display:block;font:400 16px/24px var(--body);color:#9a9a9a;margin-top:8px;letter-spacing:0}
+#manuale .skc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px;max-width:900px}
+#manuale .sk{position:relative;aspect-ratio:5/7;border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column;
+ background:linear-gradient(160deg,#262626 0%,#161616 55%,#101010 100%);border:1px solid #2d2d2d;
+ box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+ opacity:0;transform:translateY(30px) rotateX(8deg);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s;transition-delay:calc(var(--i)*80ms)}
+#manuale .sk::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+ background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 5px)}
+#manuale .skc.in .sk{opacity:1;transform:none}
+#manuale .skc.in .sk:hover{transform:translateY(-8px) rotate(-1deg);border-color:#4a1013;box-shadow:0 28px 60px rgba(0,0,0,.7),0 0 0 1px rgba(215,20,30,.35);transition-delay:0s}
+#manuale .sk.sr{background:linear-gradient(160deg,#e0262f 0%,#b5121a 55%,#8e0c12 100%);border-color:#e0262f}
+#manuale .skh{display:flex;justify-content:space-between;margin:0;font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#bdbdbd}
+#manuale .skh span:first-child{color:#d7141e}
+#manuale .sk.sr .skh span{color:#fff}
+#manuale .sk svg{width:62px;height:62px;margin:30px 0 auto}
+#manuale .sk h3{font:700 28px/1 var(--disp);letter-spacing:-.035em;color:#fff;margin:22px 0 10px}
+#manuale .skd{font-size:14px;line-height:20px;color:#c9c9c9;margin:0}
+#manuale .sk.sr .skd{color:#ffe3e4}
+#manuale .skf span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#manuale .skf{gap:10px;display:flex;justify-content:space-between;align-items:center;margin:26px 0 0;font:400 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#7d7d7d}
+#manuale .sk.sr .skf{color:#ffd0d2}
+#manuale .skf i{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff4a52,#a50d14 70%);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#manuale .sk.sr .skf i{background:radial-gradient(circle at 35% 30%,#3a3a3a,#0c0c0c 70%)}
+@media (max-width:899px){
+ #manuale .skw{margin:48px 0 0}
+ #manuale .skt{font-size:24px}
+ #manuale .skc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--side)*-1);padding:6px var(--side) 26px;gap:12px;scrollbar-width:none}
+ #manuale .skc::-webkit-scrollbar{display:none}
+ #manuale .sk{flex:0 0 68%;scroll-snap-align:center;padding:20px}
+ #manuale .sk svg{width:54px;height:54px;margin-top:24px}
+ #manuale .sk h3{font-size:26px}
+ #manuale .skf{font-size:10.5px}
+ #manuale .mrow img{flex-basis:62%}
+ #manuale .mp b{font-size:22px}
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
