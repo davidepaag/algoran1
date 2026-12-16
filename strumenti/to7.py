@@ -1372,3 +1372,21 @@ s=s.replace('Il 7 gennaio esce il manuale. Dentro','Sta per uscire il manuale. D
 s=s.replace('<b>Esce il 7 gennaio.</b> Chi è in lista','<b>Sta per uscire.</b> Chi è in lista',1)
 s=s.replace('<p>Il 7 gennaio ti scriviamo per primo, con il prezzo di lancio.</p>','<p>Quando esce ti scriviamo per primo, con il prezzo di lancio.</p>',1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# 00:32 prezzo manuale senza date + chiamata «ti mostriamo, non vendiamo»
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('<b>Sta per uscire.</b> Chi è in lista ha il prezzo di lancio per primo.','<b>97 € al lancio,</b> poi 147 €. Chi è in lista lo sa per primo.',1)
+s=s.replace('<p class="lead">Ci racconti la tua lista, ti spieghiamo come funziona e quanto costa nel tuo caso. Se il percorso non fa per te, te lo diciamo subito.</p>',
+ '<p class="lead">In chiamata non ti vendiamo niente: ti facciamo vedere. Prendi la prima voce della tua lista e la guardiamo insieme, dal vivo, finché ti accorgi di quanto è diventata semplice.</p>'
+ '<ul class="cpl"><li><b>Ci racconti la tua lista.</b>Anche se è solo un\'idea scritta male.</li><li><b>Ti mostriamo come si costruisce.</b>Sullo schermo, con la tua voce della lista, non con un esempio preparato.</li><li><b>Del percorso parliamo solo se lo chiedi tu.</b>E se non fa per te, te lo diciamo subito.</li></ul>',1)
+s=s.replace('<details><summary>Quanto costa?</summary>','<details><summary>In chiamata mi vendete qualcosa?</summary><p>No. La chiamata serve a farti vedere come si costruisce la prima voce della tua lista. Del percorso parliamo solo se sei tu a chiederlo.</p></details><details><summary>Quanto costa?</summary>',1)
+s=s.replace("/* domande */","""#prenota .cpl{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:14px;max-width:620px}
+#prenota .cpl li{position:relative;padding-left:22px;color:#a8a8a8;font-size:16px;line-height:24px}
+#prenota .cpl li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+#prenota .cpl b{display:block;color:#fff;font-weight:600}
+@media (max-width:899px){#prenota .cpl li{font-size:15px;line-height:22px}}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('    ("Quanto costa?",','    ("In chiamata mi vendete qualcosa?", "No. La chiamata serve a farti vedere come si costruisce la prima voce della tua lista. Del percorso parliamo solo se sei tu a chiederlo."),\n    ("Quanto costa?",',1)
+open('/tmp/w3/build7.py','w').write(s)

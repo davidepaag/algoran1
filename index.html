@@ -770,6 +770,11 @@ section#coda{padding-top:12px!important}
 #manuale .m3d{aspect-ratio:4/5;background:radial-gradient(80% 60% at 50% 45%,#2a0507 0%,#120203 55%,#0a0a0a 100%)}
 #manuale .m3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
 #manuale .m3d .mtag{z-index:2;pointer-events:none}
+#prenota .cpl{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:14px;max-width:620px}
+#prenota .cpl li{position:relative;padding-left:22px;color:#a8a8a8;font-size:16px;line-height:24px}
+#prenota .cpl li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+#prenota .cpl b{display:block;color:#fff;font-weight:600}
+@media (max-width:899px){#prenota .cpl li{font-size:15px;line-height:22px}}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
 details{border-bottom:1px solid var(--line)}
@@ -1028,7 +1033,7 @@ input,select{border-radius:14px}
    <img src="img/man/m5.webp" alt="Il sigillo di ceralacca e il timbro Riservato da vicino" loading="lazy" decoding="async">
   </div>
   <div class="mbox rv">
-   <div class="mpr"><p class="mp"><b>Sta per uscire.</b> Chi è in lista ha il prezzo di lancio per primo.</p><p class="small">Per usarlo servono gli abbonamenti agli strumenti: Claude, e Higgsfield per i video.</p></div>
+   <div class="mpr"><p class="mp"><b>97 € al lancio,</b> poi 147 €. Chi è in lista lo sa per primo.</p><p class="small">Per usarlo servono gli abbonamenti agli strumenti: Claude, e Higgsfield per i video.</p></div>
    <form class="mfm" novalidate><label class="mfl"><span>La tua email</span><input type="email" name="email" autocomplete="email" required placeholder="nome@email.it"></label>
     <label class="mck"><input type="checkbox" name="ok" required><span>Voglio ricevere l'avviso dell'uscita del manuale. Niente altro, e mi cancello quando voglio.</span></label>
     <button class="btn" type="submit">Avvisami quando esce</button><p class="merr" aria-live="polite"></p></form>
@@ -1043,7 +1048,7 @@ input,select{border-radius:14px}
  <div class="wrap form">
   <div class="rv">
    <p class="eyb">La chiamata</p><h2>Prenota la <em>chiamata.</em></h2>
-   <p class="lead">Ci racconti la tua lista, ti spieghiamo come funziona e quanto costa nel tuo caso. Se il percorso non fa per te, te lo diciamo subito.</p>
+   <p class="lead">In chiamata non ti vendiamo niente: ti facciamo vedere. Prendi la prima voce della tua lista e la guardiamo insieme, dal vivo, finché ti accorgi di quanto è diventata semplice.</p><ul class="cpl"><li><b>Ci racconti la tua lista.</b>Anche se è solo un'idea scritta male.</li><li><b>Ti mostriamo come si costruisce.</b>Sullo schermo, con la tua voce della lista, non con un esempio preparato.</li><li><b>Del percorso parliamo solo se lo chiedi tu.</b>E se non fa per te, te lo diciamo subito.</li></ul>
    <form id="f" class="wiz" novalidate>
     <div class="wbar"><span id="wn">1 di 3</span><i><b id="wb"></b></i></div>
     <fieldset class="st on" data-s="1">
@@ -1079,7 +1084,7 @@ input,select{border-radius:14px}
 <section class="alt stk" id="domande">
  <div class="wrap faq">
   <p class="eyb">Le domande</p><h2 class="rv">Le domande <em>di adesso.</em></h2>
-  <div class="rv"><details><summary>Quanto costa?</summary><p>Dipende da quante persone siete e da cosa vuoi costruire: in un posto entrano fino a 8 persone, che si dividono la spesa. Te lo diciamo in chiamata, con i numeri davanti.</p></details><details><summary>Devo saper programmare?</summary><p>No. Devi saper spiegare cosa vuoi, come lo spiegheresti a un collega bravo. Il resto lo impari facendo, sulla tua cosa.</p></details><details><summary>Ho già fatto un corso e non mi è servito</summary><p>Un corso ti spiega gli strumenti uno alla volta e poi ti lascia solo. Qui costruisci una cosa tua dall'inizio alla fine, con qualcuno accanto, finché non la sai rifare.</p></details><details><summary>Quanto tempo mi serve?</summary><p>Dipende dalla voce che scegli. Lo stabiliamo insieme in chiamata, con un calendario che sta dentro la tua settimana vera.</p></details><details><summary>E se non ci arrivo?</summary><p>All'inizio fissiamo insieme il traguardo e lo scriviamo. Se non ci arrivi, continuiamo con te finché non ci arrivi.</p></details><details><summary>Online o in sede?</summary><p>Online, affiancato sul tuo progetto, se sei da solo. In sede, nella tua azienda, se siete una squadra.</p></details><details><summary>Chi è Wairen?</summary><p>Un personaggio creato con l'intelligenza artificiale: viso, voce, video e foto. In chiamata e durante il percorso ti affiancano persone vere.</p></details></div>
+  <div class="rv"><details><summary>In chiamata mi vendete qualcosa?</summary><p>No. La chiamata serve a farti vedere come si costruisce la prima voce della tua lista. Del percorso parliamo solo se sei tu a chiederlo.</p></details><details><summary>Quanto costa?</summary><p>Dipende da quante persone siete e da cosa vuoi costruire: in un posto entrano fino a 8 persone, che si dividono la spesa. Te lo diciamo in chiamata, con i numeri davanti.</p></details><details><summary>Devo saper programmare?</summary><p>No. Devi saper spiegare cosa vuoi, come lo spiegheresti a un collega bravo. Il resto lo impari facendo, sulla tua cosa.</p></details><details><summary>Ho già fatto un corso e non mi è servito</summary><p>Un corso ti spiega gli strumenti uno alla volta e poi ti lascia solo. Qui costruisci una cosa tua dall'inizio alla fine, con qualcuno accanto, finché non la sai rifare.</p></details><details><summary>Quanto tempo mi serve?</summary><p>Dipende dalla voce che scegli. Lo stabiliamo insieme in chiamata, con un calendario che sta dentro la tua settimana vera.</p></details><details><summary>E se non ci arrivo?</summary><p>All'inizio fissiamo insieme il traguardo e lo scriviamo. Se non ci arrivi, continuiamo con te finché non ci arrivi.</p></details><details><summary>Online o in sede?</summary><p>Online, affiancato sul tuo progetto, se sei da solo. In sede, nella tua azienda, se siete una squadra.</p></details><details><summary>Chi è Wairen?</summary><p>Un personaggio creato con l'intelligenza artificiale: viso, voce, video e foto. In chiamata e durante il percorso ti affiancano persone vere.</p></details></div>
  </div>
 </section>
 
