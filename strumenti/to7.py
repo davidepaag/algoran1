@@ -1334,3 +1334,23 @@ s=s.replace("/* domande */","""#manuale .mrow{grid-template-columns:repeat(4,1fr
 }
 /* domande */""",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# 00:20 via le etichette dalle foto + spazi uguali tra le sezioni
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */",""".pin{display:none!important}
+section:not(.ch):not(#stanza){padding-top:var(--sp)!important;padding-bottom:var(--sp)!important}
+:root{--sp:80px}
+section:not(.ch):not(#stanza)>.wrap>:last-child,section:not(.ch):not(#stanza)>:last-child{margin-bottom:0!important}
+section:not(.ch):not(#stanza)>.mq:first-child{margin-top:calc(var(--sp)*-1)!important;margin-bottom:var(--sp)!important}
+@media (max-width:899px){:root{--sp:48px}}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */","""#vicino .vrow{margin-bottom:0!important}
+section#coda{padding-top:12px!important}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */","""@media (min-width:900px){#vicino .sbar{margin:0!important}}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)

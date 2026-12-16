@@ -758,6 +758,15 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;bac
  #manuale .mrow img{flex-basis:62%}
  #manuale .mp b{font-size:22px}
 }
+.pin{display:none!important}
+section:not(.ch):not(#stanza){padding-top:var(--sp)!important;padding-bottom:var(--sp)!important}
+:root{--sp:80px}
+section:not(.ch):not(#stanza)>.wrap>:last-child,section:not(.ch):not(#stanza)>:last-child{margin-bottom:0!important}
+section:not(.ch):not(#stanza)>.mq:first-child{margin-top:calc(var(--sp)*-1)!important;margin-bottom:var(--sp)!important}
+@media (max-width:899px){:root{--sp:48px}}
+#vicino .vrow{margin-bottom:0!important}
+section#coda{padding-top:12px!important}
+@media (min-width:900px){#vicino .sbar{margin:0!important}}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
 details{border-bottom:1px solid var(--line)}
