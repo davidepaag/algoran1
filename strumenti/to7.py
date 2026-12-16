@@ -1617,3 +1617,30 @@ _jj="{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}
 s=s.replace(_jj,_jj+"""
 {{document.querySelectorAll('#manuale .sk').forEach(c=>{{const t=()=>{{c.classList.toggle('fl');c.querySelector('.bk').setAttribute('aria-hidden',!c.classList.contains('fl'))}};c.addEventListener('click',t);c.addEventListener('keydown',e=>{{if(e.key==='Enter'||e.key===' '){{e.preventDefault();t()}}}})}});}}""",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# 09:28 Davide: ricaricando la pagina deve ripartire dall'inizio
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('<head>','<head>\n<script>try{{history.scrollRestoration="manual";var _n=performance.getEntriesByType("navigation")[0];if(!location.hash||(_n&&_n.type==="reload")){{if(location.hash)history.replaceState(null,"",location.pathname+location.search);window.scrollTo(0,0);addEventListener("load",function(){{window.scrollTo(0,0)}})}}}}catch(e){{}}</script>',1)
+open('/tmp/w3/build7.py','w').write(s)
+
+# 09:30 telefono: capitoli con scritte più alte, foto tagliata in alto
+s=open('/tmp/w3/build7.py').read()
+s=s.replace("/* domande */","""@media (max-width:899px){
+ .ch[data-v=a] .fr img{object-position:50% 78%!important}
+ .ch[data-v=a] .tx{bottom:calc(13svh + env(safe-area-inset-bottom,0px))!important}
+ .ch[data-v=a] .fr::after{background:linear-gradient(0deg,rgba(0,0,0,.97) 0,rgba(0,0,0,.9) 14%,rgba(0,0,0,.72) 36%,rgba(0,0,0,.3) 56%,transparent 70%),linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 18%)!important}
+}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
+
+# 16/12 09:30 via m2 (viso gonfio, «wairon») e via riga abbonamenti
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('   <img src="img/man/m2.webp" alt="Wairen con il dito sulle labbra tiene in mano il dossier" loading="lazy" decoding="async">\n','')
+s=s.replace('<p class="small">Per usarlo servono gli abbonamenti agli strumenti: Claude, più Higgsfield per i video.</p>','')
+s=s.replace('#manuale .mrow{grid-template-columns:repeat(4,1fr)}','#manuale .mrow{grid-template-columns:repeat(3,1fr)}')
+open('/tmp/w3/build7.py','w').write(s)
+
+# 16/12 09:33 pulsanti centrati anche su Safari
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('/* domande */','.btn,button.btn,a.btn{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1!important;padding-top:0;padding-bottom:0;box-sizing:border-box}\n.btn{text-box:trim-both cap alphabetic}\n/* domande */',1)
+open('/tmp/w3/build7.py','w').write(s)

@@ -11,13 +11,17 @@ html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
 #scena{position:fixed;inset:0;touch-action:pan-y;cursor:grab}
 #scena:active{cursor:grabbing}
 canvas{display:block}
-.nota{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font:500 12px/1 M,monospace;letter-spacing:.18em;
- text-transform:uppercase;color:#8a8a8a;pointer-events:none;transition:opacity .6s}
+.nota{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;
+ background:rgba(10,10,10,.72);border:1px solid rgba(255,255,255,.16);font:600 13px/1 system-ui,-apple-system,sans-serif;letter-spacing:.02em;color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.nota svg{width:30px;height:30px;flex:none;animation:sw 1.8s ease-in-out infinite}
+.nota .ar{color:#d7141e;font-size:15px;animation:ar 1.8s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:translateX(-7px) rotate(-8deg)}50%{transform:translateX(7px) rotate(8deg)}}
+@keyframes ar{0%,100%{opacity:.35}50%{opacity:1}}
 </style>
 </head>
 <body>
 <div id="scena"></div>
-<div class="nota" id="nota">Trascina per girarlo</div>
+<div class="nota" id="nota"><span class="ar">&larr;</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10V8.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4 15.5a1.5 1.5 0 0 1 2.3-1.9L9 16"/></svg><span id="ntx">Giralo col dito</span><span class="ar">&rarr;</span></div><script>if(matchMedia("(hover:hover)").matches)document.getElementById("ntx").textContent="Trascinalo per girarlo"</script>
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -150,7 +154,7 @@ box.addEventListener('pointermove',e=>{if(!trasc)return;const dx=e.clientX-px,dy
 const fine=()=>{trasc=false};box.addEventListener('pointerup',fine);box.addEventListener('pointercancel',fine);
 
 function misura(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;
- const stretto=w/h<.8;cam.position.set(0,.15,SOLO_LIBRO?(stretto?6.2:4.6):(stretto?9.5:6.6));cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+ const stretto=w/h<.8;cam.position.set(0,.1,SOLO_LIBRO?(stretto?4.9:3.55):(stretto?9.5:6.6));cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
 addEventListener('resize',misura);misura();
 
 /* entra dal buio */
