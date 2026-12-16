@@ -1644,3 +1644,17 @@ open('/tmp/w3/build7.py','w').write(s)
 s=open('/tmp/w3/build7.py').read()
 s=s.replace('/* domande */','.btn,button.btn,a.btn{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1!important;padding-top:0;padding-bottom:0;box-sizing:border-box}\n.btn{text-box:trim-both cap alphabetic}\n/* domande */',1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# 16/12 09:36 nuovo gancio scelto da Davide, via «Ti facciamo vedere come.»
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('<h1>La lista che rimandi, <em>costruiscila.</em></h1>','<h1>Smetti di pagare agenzie e abbonamenti <em>per cose che puoi costruire da solo.</em></h1>')
+s=s.replace('<title>Wairen · La lista che rimandi, costruiscila</title>','<title>Wairen · Smetti di pagare per cose che puoi costruire da solo</title>')
+s=s.replace('content="La lista che rimandi, costruiscila"','content="Smetti di pagare agenzie e abbonamenti per cose che puoi costruire da solo"')
+s=s.replace("impari a costruirli con l'intelligenza artificiale, e poi li gestisci da solo.","impari a costruirli con l'intelligenza artificiale, e poi li gestisci tu.")
+s=s.replace('<p class="hsafe">Ti facciamo vedere come. Non ti vendiamo niente.</p>','<p class="hsafe">Non ti vendiamo niente.</p>')
+open('/tmp/w3/build7.py','w').write(s)
+
+# 16/12 titolo più lungo: misure apertura
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('/* domande */','#stanza .hw h1{font-size:clamp(44px,4.6vw,76px)!important;max-width:14ch!important;line-height:.98}\n@media(max-width:700px){#stanza .hw h1{font-size:33px!important;max-width:13ch!important}}\n@media(max-width:380px){#stanza .hw h1{font-size:27px!important}}\n/* domande */',1)
+open('/tmp/w3/build7.py','w').write(s)
