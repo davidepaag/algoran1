@@ -1691,3 +1691,21 @@ s=open('/tmp/w3/build7.py').read()
 s=s.replace('/* domande */','#manuale .mp{margin:0!important}\n#manuale .merr:empty{display:none}\n@media(max-width:899px){#manuale .mbox{display:flex!important;flex-direction:column;align-items:stretch;gap:18px!important}#manuale .mbox>*{margin:0!important}}\n/* domande */',1)
 s=s.replace('<b>97 € al lancio,</b> poi 147 €','<b>97 € al lancio,</b>poi 147 €')
 open('/tmp/w3/build7.py','w').write(s)
+
+# 16/12 10:27 pulizia: via codice morto del trailer e del conto alla rovescia (data nel sorgente)
+s=open('/tmp/w3/build7.py').read()
+a=s.find("\n{{const t=document.querySelector('.trl video');");b=s.find("\n",a+1)
+if a>0:s=s[:a]+s[b:]
+a=s.find("const cd=document.getElementById('mcd');");b=s.find("\nconst fm=M.querySelector('.mfm')")
+if a>0 and b>a:s=s[:a]+s[b+1:]
+open('/tmp/w3/build7.py','w').write(s)
+
+# 16/12 10:30 regola «niente numeri grandi» (5·4·1): riga 4/8/1 del percorso diventa etichette
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('<div class="nums"><div><b>4</b><span>posti a gennaio</span></div><div><b>8</b><span>persone al massimo per posto</span></div><div><b>1</b><span>traguardo scritto insieme</span></div></div>','<div class="chips pchips"><span class="chip">4 posti a gennaio</span><span class="chip">Traguardo scritto insieme</span></div>')
+s=s.replace('/* domande */','#percorso .pchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;justify-content:flex-start}\n/* domande */',1)
+open('/tmp/w3/build7.py','w').write(s)
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('<div class="chips pchips"><span class="chip">4 posti a gennaio</span><span class="chip">Traguardo scritto insieme</span></div>','')
+s=s.replace('<li>Fino a 8 persone nello stesso posto, che si dividono la spesa</li>','<li>4 posti a gennaio, ognuno fino a 8 persone che si dividono la spesa</li>')
+open('/tmp/w3/build7.py','w').write(s)
