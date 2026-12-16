@@ -1450,5 +1450,5 @@ open('/tmp/w3/build7.py','w').write(s)
 
 # 00:56 titolo sicurezza (Davide)
 s=open('/tmp/w3/build7.py').read()
-s=s.replace('<h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruire.</em></h2>','<h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruire senza.</em></h2>',1)
+s=s.replace('<h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruire.</em></h2>','<h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruirla senza.</em></h2>',1)
 open('/tmp/w3/build7.py','w').write(s)
