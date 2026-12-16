@@ -767,6 +767,9 @@ section:not(.ch):not(#stanza)>.mq:first-child{margin-top:calc(var(--sp)*-1)!impo
 #vicino .vrow{margin-bottom:0!important}
 section#coda{padding-top:12px!important}
 @media (min-width:900px){#vicino .sbar{margin:0!important}}
+#manuale .m3d{aspect-ratio:4/5;background:radial-gradient(80% 60% at 50% 45%,#2a0507 0%,#120203 55%,#0a0a0a 100%)}
+#manuale .m3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+#manuale .m3d .mtag{z-index:2;pointer-events:none}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
 details{border-bottom:1px solid var(--line)}
@@ -1004,7 +1007,7 @@ input,select{border-radius:14px}
 <section class="stk" id="manuale">
  <div class="wrap">
   <div class="mg rv">
-   <figure class="mhero"><img src="img/man/m1.webp" alt="Il kit del manuale Tutto intero: il dossier nero col sigillo di ceralacca rossa, il telefono con Wairen e le carte delle skill" width="1200" height="1494" loading="lazy" decoding="async"><span class="mtag" id="mcd">Esce il 7 gennaio</span></figure>
+   <figure class="mhero m3d"><iframe src="manuale3d/?sfondo=trasparente&amp;vista=libro" loading="lazy" title="Il manuale Tutto intero in 3D: trascinalo per girarlo"></iframe><span class="mtag" id="mcd">Esce il 7 gennaio</span></figure>
    <div class="mtx">
     <p class="eyb">Il manuale</p><h2>Tutto <em>intero.</em></h2><p class="msub">Il manuale anti-fuffa sull'IA</p>
     <p class="lead">Il 7 gennaio esce il manuale. Dentro c'è il ragionamento che usiamo ogni giorno e le skill vere, pronte da installare. Non un pezzo da ricomprare tra sei mesi.</p>

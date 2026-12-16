@@ -1354,3 +1354,13 @@ s=open('/tmp/w3/build7.py').read()
 s=s.replace("/* domande */","""@media (min-width:900px){#vicino .sbar{margin:0!important}}
 /* domande */""",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# 00:25 manuale 3D (dall'altra chat) al posto della foto principale
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('<figure class="mhero"><img src="img/man/m1.webp" alt="Il kit del manuale Tutto intero: il dossier nero col sigillo di ceralacca rossa, il telefono con Wairen e le carte delle skill" width="1200" height="1494" loading="lazy" decoding="async">',
+ '<figure class="mhero m3d"><iframe src="manuale3d/?sfondo=trasparente&amp;vista=libro" loading="lazy" title="Il manuale Tutto intero in 3D: trascinalo per girarlo"></iframe>',1)
+s=s.replace("/* domande */","""#manuale .m3d{aspect-ratio:4/5;background:radial-gradient(80% 60% at 50% 45%,#2a0507 0%,#120203 55%,#0a0a0a 100%)}
+#manuale .m3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+#manuale .m3d .mtag{z-index:2;pointer-events:none}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutto intero. Il manuale anti-fuffa in 3D</title>
+<style>
+@font-face{font-family:B;src:url(bricolage-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:M;src:url(mono-500.woff2) format("woff2");font-weight:500}
+html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
+#scena{position:fixed;inset:0;touch-action:pan-y;cursor:grab}
+#scena:active{cursor:grabbing}
+canvas{display:block}
+.nota{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font:500 12px/1 M,monospace;letter-spacing:.18em;
+ text-transform:uppercase;color:#8a8a8a;pointer-events:none;transition:opacity .6s}
+</style>
+</head>
+<body>
+<div id="scena"></div>
+<div class="nota" id="nota">Trascina per girarlo</div>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from './jsm/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from './jsm/libs/meshopt_decoder.module.js';
+
+/* Impostazioni da cambiare per il sito:
+   ?sfondo=trasparente  -> niente sfondo, si appoggia sulla sezione
+   ?vista=libro|kit     -> solo il manuale, oppure manuale + 9 carte (predefinito kit) */
+const q=new URLSearchParams(location.search);
+const ROT0=parseFloat(q.get('rot')||'0');
+const TRASP=q.get('sfondo')==='trasparente';
+const FERMO=q.has("fermo");
+const SOLO_LIBRO=q.get('vista')==='libro'||(q.get('vista')!=='kit'&&innerWidth/innerHeight<.8);
+const ROSSO=0xd7141e;
+
+await Promise.all([document.fonts.load('700 40px B'),document.fonts.load('500 20px M')]).catch(()=>{});
+
+const box=document.getElementById('scena');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:TRASP,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+box.appendChild(renderer.domElement);
+if(TRASP){document.body.style.background='transparent';document.documentElement.style.background='transparent'}
+
+const scene=new THREE.Scene();
+if(!TRASP){scene.background=new THREE.Color(0x0a0a0a);scene.fog=new THREE.Fog(0x0a0a0a,7,14)}
+const cam=new THREE.PerspectiveCamera(32,1,.1,50);
+
+/* luci: chiave calda morbida, controluce rosso, riempimento freddo debole */
+scene.add(new THREE.HemisphereLight(0x9a9a9a,0x140404,.55));
+const key=new THREE.DirectionalLight(0xfff1e0,2.4);key.position.set(2.5,3.5,4);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-3;key.shadow.camera.right=3;key.shadow.camera.top=3;key.shadow.camera.bottom=-3;key.shadow.radius=6;
+scene.add(key);
+const rim=new THREE.PointLight(ROSSO,13,9,1.6);rim.position.set(-2.2,1.2,-1.8);scene.add(rim);
+const rim2=new THREE.PointLight(ROSSO,10,8,1.6);rim2.position.set(2.4,-.6,-1.6);scene.add(rim2);
+
+const tl=new THREE.TextureLoader();
+const tex=(u)=>{const t=tl.load(u);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+
+/* ---- il manuale: modello 3D fatto con Higgsfield (Hunyuan 3D) ---- */
+const libro=new THREE.Group();scene.add(libro);
+const gl=new GLTFLoader();gl.setMeshoptDecoder(MeshoptDecoder);
+/* Il modello di Higgsfield ha forma vera (dorso tondo, pagine, spessore) ma le scritte rovinate:
+   ci stampiamo sopra la copertina vera, il dorso e il retro, e teniamo la sua texture per pagine e bordi. */
+const dorsoTex=canvasTex(256,2048,(g,w,h)=>{
+ g.fillStyle='#0f0f0f';g.fillRect(0,0,w,h);
+ g.save();g.translate(w/2,h/2);g.rotate(Math.PI/2);
+ g.fillStyle='#f2f2f2';g.font='700 120px B';g.textAlign='center';g.textBaseline='middle';
+ g.fillText('Tutto intero',-80,6);const tw=g.measureText('Tutto intero').width;
+ g.fillStyle='#d7141e';g.beginPath();g.arc(-80+tw/2+24,34,15,0,7);g.fill();
+ g.fillStyle='#7c7c7c';g.font='500 38px M';g.fillText('DOSSIER N. 0001',690,6);
+ g.restore();g.fillStyle='#d7141e';g.fillRect(70,150,116,8);g.fillRect(70,h-158,116,8);
+});
+const retroTex=canvasTex(1024,1365,(g,w,h)=>{
+ g.fillStyle='#0f0f0f';g.fillRect(0,0,w,h);
+ g.fillStyle='#f2f2f2';g.font='700 64px B';g.textAlign='center';g.textBaseline='alphabetic';
+ g.fillText('wairen',w/2-12,h-150);const tw=g.measureText('wairen').width;
+ g.fillStyle='#d7141e';g.beginPath();g.arc(w/2-12+tw/2+14,h-158,9,0,7);g.fill();
+ g.fillStyle='#6f6f6f';g.font='500 22px M';g.fillText('COPIA RISERVATA · NON DIVULGARE',w/2,h-96);
+});
+const copTex=tex('tex/copertina.jpg');
+function ristampa(mesh){
+ let geo=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry.clone();
+ const P=geo.attributes.position,UV=geo.attributes.uv,N=geo.attributes.normal,Nn=P.count/3;
+ const cls=new Uint8Array(Nn),a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),n=new THREE.Vector3();
+ const mn={x:1e9,y:1e9,z:1e9},mx={x:-1e9,y:-1e9,z:-1e9};
+ for(let i=0;i<Nn;i++){a.fromBufferAttribute(P,i*3);b.fromBufferAttribute(P,i*3+1);c.fromBufferAttribute(P,i*3+2);
+  n.set(N.getX(i*3)+N.getX(i*3+1)+N.getX(i*3+2),N.getY(i*3)+N.getY(i*3+1)+N.getY(i*3+2),N.getZ(i*3)+N.getZ(i*3+1)+N.getZ(i*3+2)).normalize();
+  cls[i]=n.y>.6?1:n.y<-.6?2:n.x<-.6?3:0;
+  if(cls[i]===1)for(const v of [a,b,c])for(const k of 'xyz'){mn[k]=Math.min(mn[k],v[k]);mx[k]=Math.max(mx[k],v[k])}}
+ const ymn=geo.boundingBox?0:0;geo.computeBoundingBox();const B=geo.boundingBox;
+ const ord=[[],[],[],[]];for(let i=0;i<Nn;i++)ord[cls[i]].push(i);
+ const pos=new Float32Array(P.count*3),nor=new Float32Array(P.count*3),uv=new Float32Array(P.count*2);
+ let w=0;const out=new THREE.BufferGeometry();
+ for(let g=0;g<4;g++){const st=w;for(const t of ord[g]){for(let k=0;k<3;k++){const s=t*3+k;
+  const x=P.getX(s),y=P.getY(s),z=P.getZ(s);pos.set([x,y,z],w*3);nor.set([N.getX(s),N.getY(s),N.getZ(s)],w*3);
+  let u,v;
+  if(g===1){u=(x-mn.x)/(mx.x-mn.x);v=(-z-(-mx.z))/((mx.z-mn.z))}
+  else if(g===2){u=1-(x-B.min.x)/(B.max.x-B.min.x);v=(-z+B.max.z)/(B.max.z-B.min.z)}
+  else if(g===3){u=1-(y-B.min.y)/(B.max.y-B.min.y);v=1-(-z+B.max.z)/(B.max.z-B.min.z)}
+  else{u=UV.getX(s);v=UV.getY(s)}
+  uv.set([u,v],w*2);w++}}
+  out.addGroup(st,w-st,g)}
+ out.setAttribute('position',new THREE.BufferAttribute(pos,3));out.setAttribute('normal',new THREE.BufferAttribute(nor,3));
+ out.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+ const orig=mesh.material;orig.roughness=.75;orig.metalness=0;
+ const m=(map,r)=>new THREE.MeshStandardMaterial({map,roughness:r,metalness:.05});
+ copTex.wrapS=copTex.wrapT=THREE.ClampToEdgeWrapping;
+ mesh.geometry=out;mesh.material=[orig,m(copTex,.42),m(retroTex,.5),m(dorsoTex,.48)];
+}
+gl.load('manuale.glb',g=>{const m=g.scene;
+ m.traverse(o=>{if(o.isMesh){ristampa(o);o.castShadow=true;o.receiveShadow=true}});
+ m.updateMatrixWorld(true);
+ const bb=new THREE.Box3().setFromObject(m),sz=bb.getSize(new THREE.Vector3()),c=bb.getCenter(new THREE.Vector3());
+ const k=1.6/sz.y;m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(k);
+ piv.rotation.y=ROT0;libro.add(piv);pronto=true;t0=performance.now()});
+let pronto=false;
+/* ---- le 9 carte delle skill ---- */
+const carte=[];
+if(!SOLO_LIBRO){
+ const cw=.62,ch=.868;
+ const geo=new THREE.BoxGeometry(cw,ch,.008);
+ const retro=new THREE.MeshStandardMaterial({color:0x121212,roughness:.5});
+ for(let i=0;i<9;i++){
+  const m=new THREE.MeshStandardMaterial({map:tex(`tex/carta-${String(i+1).padStart(2,'0')}.jpg`),roughness:.38,metalness:.05});
+  const c=new THREE.Mesh(geo,[retro,retro,retro,retro,m,retro]);c.castShadow=true;
+  const a=Math.PI*(1.08+i*.105), r=2.1+(i%2)*.25;
+  c.userData={a,r,y:(i%3-1)*.62+(i%2?.1:-.1),sp:.06+(i%4)*.012,ph:i*1.7};
+  scene.add(c);carte.push(c);
+ }
+}
+
+/* ombra a terra */
+const terra=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.ShadowMaterial({opacity:.45}));
+terra.rotation.x=-Math.PI/2;terra.position.y=-1.45;terra.receiveShadow=true;scene.add(terra);
+
+/* ---- giro col dito / mouse, con inerzia ---- */
+let rotY=-.45,rotX=.06,vY=0,vX=0,trasc=false,px=0,py=0,mosso=false;
+const nota=document.getElementById('nota');
+box.addEventListener('pointerdown',e=>{trasc=true;px=e.clientX;py=e.clientY;box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointermove',e=>{if(!trasc)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;
+ vY=dx*.008;vX=dy*.004;rotY+=vY;rotX=Math.max(-.5,Math.min(.5,rotX+vX));if(!mosso){mosso=true;nota.style.opacity=0}});
+const fine=()=>{trasc=false};box.addEventListener('pointerup',fine);box.addEventListener('pointercancel',fine);
+
+function misura(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;
+ const stretto=w/h<.8;cam.position.set(0,.15,SOLO_LIBRO?(stretto?6.2:4.6):(stretto?9.5:6.6));cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+addEventListener('resize',misura);misura();
+
+/* entra dal buio */
+let t0=performance.now();
+const ferma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function giro(now){
+ const t=(now-t0)/1000;
+ if(!trasc){vY*=.94;vX*=.9;rotY+=vY+(ferma||FERMO?0:.0018);rotX+=(.06-rotX)*.02}
+ const ent=Math.min(1,t/1.6),e=1-Math.pow(1-ent,3);
+ libro.rotation.set(rotX,rotY,0);
+ libro.position.y=(ferma?0:Math.sin(t*.9)*.04)-(1-e)*.4;
+ libro.scale.setScalar(.85+.15*e);
+ renderer.toneMappingExposure=1.05*e;
+ for(const c of carte){const u=c.userData,a=u.a+t*u.sp*(ferma?0:1)+rotY*.35;
+  c.position.set(Math.cos(a)*u.r*1.15,u.y+(ferma?0:Math.sin(t*.8+u.ph)*.05),Math.sin(a)*u.r*.55-.35);
+  c.lookAt(cam.position.x*.4,c.position.y,cam.position.z);c.rotation.z=Math.sin(u.ph)*.08}
+ renderer.render(scene,cam);requestAnimationFrame(giro);
+}
+requestAnimationFrame(giro);
+</script>
+</body>
+</html>
