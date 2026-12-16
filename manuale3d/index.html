@@ -34,7 +34,7 @@ import {MeshoptDecoder} from './jsm/libs/meshopt_decoder.module.js';
 const q=new URLSearchParams(location.search);
 const ROT0=parseFloat(q.get('rot')||'0');
 const TRASP=q.get('sfondo')==='trasparente';
-const FERMO=q.has("fermo");
+const FERMO=q.has("fermo");const RY=q.has('ry')?parseFloat(q.get('ry')):null;
 const SOLO_LIBRO=q.get('vista')==='libro'||(q.get('vista')!=='kit'&&innerWidth/innerHeight<.8);
 const ROSSO=0xd7141e;
 
@@ -150,7 +150,7 @@ let rotY=-.45,rotX=.06,vY=0,vX=0,trasc=false,px=0,py=0,mosso=false;
 const nota=document.getElementById('nota');
 box.addEventListener('pointerdown',e=>{trasc=true;px=e.clientX;py=e.clientY;box.setPointerCapture(e.pointerId)});
 box.addEventListener('pointermove',e=>{if(!trasc)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;
- vY=dx*.008;vX=dy*.004;rotY+=vY;rotX=Math.max(-.5,Math.min(.5,rotX+vX));if(!mosso){mosso=true;nota.style.opacity=0}});
+ vY=dx*.008;vX=dy*.004;rotY=Math.max(-.8,Math.min(.2,rotY+vY));rotX=Math.max(-.5,Math.min(.5,rotX+vX));if(!mosso){mosso=true;nota.style.opacity=0}});
 const fine=()=>{trasc=false};box.addEventListener('pointerup',fine);box.addEventListener('pointercancel',fine);
 
 function misura(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;
@@ -162,7 +162,8 @@ let t0=performance.now();
 const ferma=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function giro(now){
  const t=(now-t0)/1000;
- if(!trasc){vY*=.94;vX*=.9;rotY+=vY+(ferma||FERMO?0:.0018);rotX+=(.06-rotX)*.02}
+ if(!trasc){vY*=.9;vX*=.9;const mira=-.38+(ferma||FERMO?0:Math.sin(t*.45)*.22);rotY+=vY+(mira-rotY)*.035;rotX+=(.06-rotX)*.03}
+ if(RY!==null)rotY=RY;
  const ent=Math.min(1,t/1.6),e=1-Math.pow(1-ent,3);
  libro.rotation.set(rotX,rotY,0);
  libro.position.y=(ferma?0:Math.sin(t*.9)*.04)-(1-e)*.4;

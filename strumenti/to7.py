@@ -1685,3 +1685,9 @@ for a,b in R:
     if a not in s: print('MANCA',a[:50])
     s=s.replace(a,b)
 open('/tmp/w3/build7.py','w').write(s)
+
+# 16/12 09:52 riquadro iscrizione manuale più compatto
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('/* domande */','#manuale .mp{margin:0!important}\n#manuale .merr:empty{display:none}\n@media(max-width:899px){#manuale .mbox{display:flex!important;flex-direction:column;align-items:stretch;gap:18px!important}#manuale .mbox>*{margin:0!important}}\n/* domande */',1)
+s=s.replace('<b>97 € al lancio,</b> poi 147 €','<b>97 € al lancio,</b>poi 147 €')
+open('/tmp/w3/build7.py','w').write(s)

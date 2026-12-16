@@ -859,6 +859,9 @@ section#coda{padding-top:12px!important}
 #stanza .hw h1{font-size:clamp(44px,4.6vw,76px)!important;max-width:14ch!important;line-height:.98}
 @media(max-width:700px){#stanza .hw h1{font-size:33px!important;max-width:13ch!important}}
 @media(max-width:380px){#stanza .hw h1{font-size:27px!important}}
+#manuale .mp{margin:0!important}
+#manuale .merr:empty{display:none}
+@media(max-width:899px){#manuale .mbox{display:flex!important;flex-direction:column;align-items:stretch;gap:18px!important}#manuale .mbox>*{margin:0!important}}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
 details{border-bottom:1px solid var(--line)}
@@ -1171,7 +1174,7 @@ input,select{border-radius:14px}
    <img src="img/man/m5.webp" alt="Il sigillo di ceralacca e il timbro Riservato da vicino" loading="lazy" decoding="async">
   </div>
   <div class="mbox rv">
-   <div class="mpr"><p class="mp"><b>97 € al lancio,</b> poi 147 €. Chi è in lista lo riceve per primo, al prezzo di lancio.</p></div>
+   <div class="mpr"><p class="mp"><b>97 € al lancio,</b>poi 147 €. Chi è in lista lo riceve per primo, al prezzo di lancio.</p></div>
    <form class="mfm" novalidate><label class="mfl"><span>La tua email</span><input type="email" name="email" autocomplete="email" required placeholder="nome@email.it"></label>
     <label class="mck"><input type="checkbox" name="ok" required><span>Voglio ricevere l'avviso dell'uscita del manuale. Niente altro, e mi cancello quando voglio.</span></label>
     <button class="btn" type="submit">Avvisami quando esce</button><p class="merr" aria-live="polite"></p></form>
