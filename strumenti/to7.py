@@ -1565,3 +1565,55 @@ open('/tmp/w3/build7.py','w').write(s)
 s=open('/tmp/w3/build7.py').read()
 s=s.replace("/* domande */","#prenota,#prenota *{visibility:visible!important}\n#prenota .wtop[style*=hidden]{visibility:hidden!important}\n/* domande */",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# 09:00 carte delle skill che si girano (idea 2, sì di Davide)
+import re as _re2
+s=open('/tmp/w3/build7.py').read()
+_ex=["Gli dai un reel che è andato fortissimo: ti smonta gancio, ritmo e montaggio, e ti dice come rifarlo.",
+"Una foto di un marchio che ami diventa lo stile di tutte le tue foto, con i tuoi prodotti dentro.",
+"Scrivi la tua idea: ti torna chi la vende già, a che prezzo e dove c'è ancora spazio.",
+"Da un tuo appunto scritto male a un testo pronto, con la tua voce e senza frasi da robot.",
+"Un argomento diventa un carosello completo: gancio, slide e parola da commentare.",
+"Lo stesso personaggio, uguale in ogni scena, dalla prima foto al video finito.",
+"Carichi le clip: tagli, sottotitoli e suono arrivano già a ritmo.",
+"Prima di ogni lavoro ti fa le domande giuste e sceglie quali altre skill usare.",
+"Un lavoro che rifai ogni settimana diventa una skill che lo fa con te."]
+_k=[0]
+def _flip(m):
+    i=_k[0];_k[0]+=1
+    a=m.group(0)
+    head=_re2.match(r'<article class="(sk[^"]*)" style="([^"]*)">',a)
+    inner=a[head.end():-len('</article>')]
+    skh=_re2.search(r'<p class="skh">.*?</p>',inner).group(0)
+    h3=_re2.search(r'<h3>(.*?)</h3>',inner).group(1)
+    back='<div class="bk" aria-hidden="true">'+skh+'<p class="bkl">Cosa fa per te</p><p class="bkt">'+_ex[i]+'</p><p class="bkf">Tocca per girarla</p></div>'
+    return '<article class="%s" style="%s" tabindex="0" role="button" aria-label="%s: tocca per vedere cosa fa"><div class="fi"><div class="fc">%s<p class="hint">↻</p></div>%s</div></article>'%(head.group(1),head.group(2),h3.replace("'","’"),inner,back)
+_a=s.find('<div class="skc rv">');_b=s.find('</div></div>',_a)
+_blk=s[_a:_b]
+_blk=_re2.sub(r'<article class="sk[^"]*" style="[^"]*">.*?</article>',_flip,_blk)
+s=s[:_a]+_blk+s[_b:]
+s=s.replace('<p class="skt">Le 9 skill del kit<span>Una carta per ognuna. Si installano e lavorano con te.</span></p>','<p class="skt">Le 9 skill del kit<span>Tocca una carta per vedere cosa fa per te.</span></p>',1)
+s=s.replace("/* domande */","""#manuale .sk{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;outline:none}
+#manuale .sk::after{display:none}
+#manuale .sk .fi{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+#manuale .sk.fl .fi{transform:rotateY(180deg)}
+#manuale .sk .fc,#manuale .sk .bk{position:absolute;inset:0;border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+ background:linear-gradient(160deg,#262626 0%,#161616 55%,#101010 100%);border:1px solid #2d2d2d;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+#manuale .sk.sr .fc{background:linear-gradient(160deg,#e0262f 0%,#b5121a 55%,#8e0c12 100%);border-color:#e0262f}
+#manuale .sk .bk{transform:rotateY(180deg);background:linear-gradient(160deg,#2a0b0d 0%,#170607 60%,#0e0405 100%);border-color:rgba(215,20,30,.55)}
+#manuale .sk:focus-visible .fc,#manuale .sk:focus-visible .bk{outline:2px solid #fff;outline-offset:3px}
+#manuale .skc.in .sk:hover{border:0!important;box-shadow:none!important}
+#manuale .skc.in .sk:hover .fc{border-color:#4a1013}
+#manuale .sk .hint{position:absolute;top:44px;right:22px;margin:0;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:15px;color:#ddd}
+#manuale .bk .skh span{color:#ff5a61!important}
+#manuale .bk .skh span:last-child{display:none}
+#manuale .bk .skh{display:block!important;width:100%}
+#manuale .bkl{margin:auto 0 10px;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#ff5a61}
+#manuale .bkt{margin:0;font:600 21px/1.25 var(--disp);letter-spacing:-.02em;color:#fff}
+#manuale .bkf{margin:auto 0 0;font-size:12.5px;color:#9a9a9a}
+@media (max-width:899px){#manuale .sk .fc,#manuale .sk .bk{padding:20px}#manuale .bkt{font-size:20px}#manuale .sk .hint{top:42px;right:20px}}
+/* domande */""",1)
+_jj="{{const d0=document.querySelector('#domande details');if(d0)d0.open=true;}}"
+s=s.replace(_jj,_jj+"""
+{{document.querySelectorAll('#manuale .sk').forEach(c=>{{const t=()=>{{c.classList.toggle('fl');c.querySelector('.bk').setAttribute('aria-hidden',!c.classList.contains('fl'))}};c.addEventListener('click',t);c.addEventListener('keydown',e=>{{if(e.key==='Enter'||e.key===' '){{e.preventDefault();t()}}}})}});}}""",1)
+open('/tmp/w3/build7.py','w').write(s)
