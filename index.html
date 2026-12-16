@@ -779,6 +779,17 @@ section#coda{padding-top:12px!important}
 #stanza .go .chips{order:3}
 #manuale .mpre{font-size:17px;line-height:26px;color:#bdbdbd;margin:0 0 12px}
 #tutto .head{margin-bottom:0}
+#posto{background:#070707}
+#posto .mf{display:grid;gap:clamp(22px,3vw,40px);max-width:1100px}
+#posto .mf p{margin:0;font-family:var(--disp);letter-spacing:-.04em;color:#fff}
+#posto .m1{max-width:none!important;font-weight:700;font-size:clamp(40px,6.4vw,96px);line-height:.98}
+#posto .m2{font-weight:600;font-size:clamp(26px,3.4vw,50px);line-height:1.08;max-width:24ch!important}
+#posto .mf p em{font-style:normal;color:var(--red)}
+#posto .mf p .w{color:#3a3a3a}
+#posto .mf p .w.on{color:#fff}
+#posto .mf p em .w.on{color:var(--red)}
+#posto .btn{justify-self:start;margin-top:8px}
+@media (max-width:899px){#posto .m1{font-size:42px}#posto .m2{font-size:27px;max-width:none}#posto .btn{width:100%;text-align:center}}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
 details{border-bottom:1px solid var(--line)}
@@ -903,6 +914,17 @@ input,select{border-radius:14px}
 <section class="ch" data-p="b" data-v="a"><div class="amb" style="background-image:url(img/w04.webp)"></div><div class="fr"><img src="img/w04.webp" alt="Wairen seduto tra scatole mai aperte con il cartellino del prezzo rosso e fatture per terra" width="1080" height="1920" decoding="async" loading="lazy" decoding="async"></div><div class="tx rv"><p class="disp">Ogni anno <em>un pezzo nuovo.</em></p><p>Il corso, il programma del momento, il preventivo dell'agenzia. E la lista resta uguale.</p></div></section>
 <section class="ch" data-p="b" data-v="b"><div class="amb" style="background-image:url(img/w16.webp)"></div><div class="fr"><img src="img/w16.webp" alt="Wairen davanti a una vetrina dove ogni pezzo si vende a parte, col suo cartellino rosso" width="1080" height="1920" decoding="async" loading="lazy" decoding="async"></div><div class="tx rv"><p class="disp">Non è colpa tua. <em>È il sistema dei pezzi.</em></p><p>Chi ti vende un pezzo alla volta guadagna proprio quando torni a ricomprarne un altro.</p></div></section>
 <section class="ch" data-p="t" data-v="c"><div class="amb" style="background-image:url(img/w05.webp)"></div><div class="fr"><img src="img/w05.webp" alt="Wairen in una galleria buia tra strumenti esposti e scollegati, con un cavo rosso staccato in mano" width="1080" height="1920" decoding="async" loading="lazy" decoding="async"></div><div class="tx rv"><p class="disp">Gli strumenti ci sono. <em>Nessuno li collega.</em></p><p>Quello che manca è sapere come si ragiona con l'IA e come si mettono in fila gli strumenti, fino al lavoro finito.</p></div></section>
+<section class="stk" id="posto">
+ <div class="wrap mf">
+  <p class="m1">Tutti ti vendono <em>un pezzo alla volta.</em></p>
+  <p class="m2">Il corso per i video. Quello per i siti. Quello per la pubblicità. Dopo sei mesi esce lo strumento nuovo, e si ricomincia da capo.</p>
+  <p class="m2">Ma tu vuoi fare video che fermano chi scorre. Siti in 3D. Un gioco. Un'app per la tua azienda. Qualsiasi cosa ti passi per la testa.</p>
+  <p class="m2">E vuoi sapere come si fa davvero. Tutto intero, non a pezzi.</p>
+  <p class="m1">Allora sei nel <em>posto giusto.</em></p>
+  <a class="btn" href="#prenota">Prenota la chiamata</a>
+ </div>
+</section>
+
 <section class="stk" id="lavori">
  <div class="wrap">
   <div class="head rv">
@@ -1201,7 +1223,7 @@ document.querySelectorAll('.ch+.ch,.ch+:not(.ch),#stanza+.ch').forEach((e,i)=>e.
  
  document.querySelectorAll('#tutto .tile2').forEach((t,i)=>t.style.setProperty('--i',i%4));}
 
-{const hs=[...document.querySelectorAll('section h2')];
+{const hs=[...document.querySelectorAll('section h2,#posto .mf p')];
  hs.forEach(h=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.appendChild(document.createTextNode(t));else{const sp=document.createElement('span');sp.className='w';sp.textContent=t;f.appendChild(sp)}});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(h);h.__w=[...h.querySelectorAll('.w')];h.classList.add('lit')});
  const lit=()=>{const vh=innerHeight;hs.forEach(h=>{const r=h.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const p=Math.min(1,Math.max(0,(vh*.9-r.top)/(vh*.4)));const k=Math.ceil(p*h.__w.length);h.__w.forEach((w,i)=>w.classList.toggle('on',i<k))})};
  let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;lit()})}},{passive:true});lit();}

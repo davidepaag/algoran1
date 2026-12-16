@@ -1417,3 +1417,33 @@ s=s.replace("/* domande */","""#stanza .hsafe{flex-basis:100%;order:2;margin:2px
 #tutto .head{margin-bottom:0}
 /* domande */""",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# 00:45 sezione «alla Cosentino»: tutti ti vendono un pezzo alla volta, sei nel posto giusto
+s=open('/tmp/w3/build7.py').read()
+_sec='''<section class="stk" id="posto">
+ <div class="wrap mf">
+  <p class="m1">Tutti ti vendono <em>un pezzo alla volta.</em></p>
+  <p class="m2">Il corso per i video. Quello per i siti. Quello per la pubblicità. Dopo sei mesi esce lo strumento nuovo, e si ricomincia da capo.</p>
+  <p class="m2">Ma tu vuoi fare video che fermano chi scorre. Siti in 3D. Un gioco. Un'app per la tua azienda. Qualsiasi cosa ti passi per la testa.</p>
+  <p class="m2">E vuoi sapere come si fa davvero. Tutto intero, non a pezzi.</p>
+  <p class="m1">Allora sei nel <em>posto giusto.</em></p>
+  <a class="btn" href="#prenota">Prenota la chiamata</a>
+ </div>
+</section>
+
+'''
+s=s.replace('<section class="stk" id="lavori">',_sec+'<section class="stk" id="lavori">',1)
+s=s.replace("{{const hs=[...document.querySelectorAll('section h2')];","{{const hs=[...document.querySelectorAll('section h2,#posto .mf p')];",1)
+s=s.replace("/* domande */","""#posto{background:#070707}
+#posto .mf{display:grid;gap:clamp(22px,3vw,40px);max-width:1100px}
+#posto .mf p{margin:0;font-family:var(--disp);letter-spacing:-.04em;color:#fff}
+#posto .m1{max-width:none!important;font-weight:700;font-size:clamp(40px,6.4vw,96px);line-height:.98}
+#posto .m2{font-weight:600;font-size:clamp(26px,3.4vw,50px);line-height:1.08;max-width:24ch!important}
+#posto .mf p em{font-style:normal;color:var(--red)}
+#posto .mf p .w{color:#3a3a3a}
+#posto .mf p .w.on{color:#fff}
+#posto .mf p em .w.on{color:var(--red)}
+#posto .btn{justify-self:start;margin-top:8px}
+@media (max-width:899px){#posto .m1{font-size:42px}#posto .m2{font-size:27px;max-width:none}#posto .btn{width:100%;text-align:center}}
+/* domande */""",1)
+open('/tmp/w3/build7.py','w').write(s)
