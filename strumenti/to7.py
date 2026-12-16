@@ -1447,3 +1447,8 @@ s=s.replace("/* domande */","""#posto{background:#070707}
 @media (max-width:899px){#posto .m1{font-size:42px}#posto .m2{font-size:27px;max-width:none}#posto .btn{width:100%;text-align:center}}
 /* domande */""",1)
 open('/tmp/w3/build7.py','w').write(s)
+
+# 00:56 titolo sicurezza (Davide)
+s=open('/tmp/w3/build7.py').read()
+s=s.replace('<h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruire.</em></h2>','<h2>Ti hanno venduto paura. <em>Noi ti insegniamo a costruire senza.</em></h2>',1)
+open('/tmp/w3/build7.py','w').write(s)
